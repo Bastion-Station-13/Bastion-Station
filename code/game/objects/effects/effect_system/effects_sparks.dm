@@ -78,20 +78,6 @@
 
 /datum/effect_system/spark_spread
 	effect_type = /obj/effect/particle_effect/sparks
-	step_delay = 0.35 SECONDS // chosen so we will always take at least the duration of our animation to finish
-
-/datum/effect_system/spark_spread/generate_effect()
-	var/obj/effect/particle_effect/sparks/spark = ..()
-	spark.decay_in(last_loop_length)
-
-/datum/effect_system/spark_spread/get_step_count()
-	return rand(2, 3) // never 1 cause 1 looks dumb
-
-/datum/effect_system/spark_spread/move_failed(datum/move_loop/loop, obj/effect/failed)
-	if(QDELETED(failed))
-		return
-	var/obj/effect/particle_effect/sparks/spark = failed
-	spark.decay_in(0.1 SECONDS)
 
 /datum/effect_system/spark_spread/quantum
 	effect_type = /obj/effect/particle_effect/sparks/quantum
@@ -109,5 +95,4 @@
 	icon_state = "quantum_sparks"
 
 /datum/effect_system/lightning_spread
-	delete_on_stop = TRUE
 	effect_type = /obj/effect/particle_effect/sparks/electricity

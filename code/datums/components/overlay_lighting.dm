@@ -80,7 +80,7 @@
 		return COMPONENT_INCOMPATIBLE
 
 	var/atom/movable/movable_parent = parent
-	if(!force && !IS_OVERLAY_LIGHT_SYSTEM(movable_parent.light_system))
+	if(!IS_OVERLAY_LIGHT_SYSTEM(movable_parent.light_system))
 		stack_trace("[type] added to [parent], with [movable_parent.light_system] value for the light_system var. Use [OVERLAY_LIGHT], [OVERLAY_LIGHT_DIRECTIONAL] or [MOVABLE_LIGHT_BEAM] instead.")
 		return COMPONENT_INCOMPATIBLE
 
