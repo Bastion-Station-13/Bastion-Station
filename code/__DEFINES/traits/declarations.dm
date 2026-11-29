@@ -1407,3 +1407,6 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 
 /// Trait applied to a mob when it gets a required "operational datum" (components/elements). Sends out the source as the type of the element.
 #define TRAIT_SUBTREE_REQUIRED_OPERATIONAL_DATUM "element-required"
+
+/// Objects that do not let overlay light holders shine through themselves
+#define TRAIT_BLOCKS_OVERLAY_LIGHT "blocks_overlay_light"

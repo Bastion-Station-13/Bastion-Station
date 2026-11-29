@@ -47,7 +47,11 @@
 #define COMSIG_ATOM_SET_LIGHT_RENDER_SOURCE "atom_set_light_render_source"
 ///Called right after the atom changes the value of light_render_source to a different one, from base of [/atom/proc/set_light_render_source]: (old_render_source)
 #define COMSIG_ATOM_UPDATE_LIGHT_RENDER_SOURCE "atom_update_light_render_source"
-///Called when an atom's overlay component applies visuals, from base of [/datum/component/overlay_lighting/proc/show_to_holder]: (atom/movable/light_holder)
+
+///Called when an atom's light_overlay datum applies visuals, from base of [/datum/light_overlay/proc/show_to_holder]: (image/mask, image/cone, atom/movable/light_holder)
 #define COMSIG_ATOM_OVERLAY_LIGHT_APPLIED "atom_overlay_light_applied"
-///Called when an atom's overlay component hides its visuals, from base of [/datum/component/overlay_lighting/proc/hide_from_holder]: (atom/movable/light_holder)
+///Called when an atom's light_overlay datum hides its visuals, from base of [/datum/light_overlay/proc/hide_from_holder]: (atom/movable/light_holder)
 #define COMSIG_ATOM_OVERLAY_LIGHT_REMOVED "atom_overlay_light_removed"
+
+///Called when a light_overlay datum has its holder changed, from base of [/datum/light_overlay/proc/set_holder] : (atom/movable/old_holder, atom/movable/new_holder)
+#define COMSIG_LIGHT_OVERLAY_UPDATE_HOLDER "light_overlay_update_holder"

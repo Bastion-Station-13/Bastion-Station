@@ -1,12 +1,3 @@
-///For switchable lights, is it on and currently emitting light?
-#define LIGHTING_ON (1<<0)
-///Is the parent attached to something else, its loc? Then we need to keep an eye of this.
-#define LIGHTING_ATTACHED (1<<1)
-
-#define GET_PARENT (parent_attached_to || parent)
-
-#define SHORT_CAST 2
-
 /**
  * Movable atom overlay-based lighting component.
  *
@@ -24,56 +15,14 @@
  * * For small objects this is good (you can't see them behind a wall), but for big ones this quickly becomes prety clumsy.
 */
 /datum/component/overlay_lighting
-	///How far the light reaches, float.
-	var/range = 1
-	///Ceiling of range, integer without decimal entries.
+	/// Ceiling of range, integer without decimal entries.
 	var/lumcount_range = 0
-	///How much this light affects the dynamic_lumcount of turfs.
+	/// How much this light affects the dynamic_lumcount of turfs.
 	var/lum_power = 0.5
-	///Transparency value.
-	var/set_alpha = 0
-	///For light sources that can be turned on and off.
-	var/overlay_lighting_flags = NONE
-
-	///Cache of the possible light overlays, according to size.
-	var/static/list/light_overlays = list(
-		"32" = 'icons/effects/light_overlays/light_32.dmi',
-		"64" = 'icons/effects/light_overlays/light_64.dmi',
-		"96" = 'icons/effects/light_overlays/light_96.dmi',
-		"128" = 'icons/effects/light_overlays/light_128.dmi',
-		"160" = 'icons/effects/light_overlays/light_160.dmi',
-		"192" = 'icons/effects/light_overlays/light_192.dmi',
-		"224" = 'icons/effects/light_overlays/light_224.dmi',
-		"256" = 'icons/effects/light_overlays/light_256.dmi',
-		"288" = 'icons/effects/light_overlays/light_288.dmi',
-		"320" = 'icons/effects/light_overlays/light_320.dmi',
-		"352" = 'icons/effects/light_overlays/light_352.dmi',
-		)
-
-	///Overlay effect to cut into the darkness and provide light.
-	var/image/visible_mask
-	///Lazy list to track the turfs being affected by our light, to determine their visibility.
-	var/list/turf/affected_turfs
-	///Movable atom currently holding the light. Parent might be a flashlight, for example, but that might be held by a mob or something else.
-	var/atom/movable/current_holder
-	///Movable atom the parent is attached to. For example, a flashlight into a helmet or gun. We'll need to track the thing the parent is attached to as if it were the parent itself.
-	var/atom/movable/parent_attached_to
-	///Whether we're a directional light
-	var/directional = FALSE
-	///Whether we're a beam light
-	var/beam = FALSE
-	///A cone overlay for directional light, it's alpha and color are dependant on the light
-	var/image/cone
-	/// Are we currently displaying light on our holder?
-	var/currently_displaying = FALSE
-	///Current tracked direction for the directional cast behaviour
-	var/current_direction
-	///Tracks current directional x offset so we dont update unecessarily
-	var/directional_offset_x
-	///Tracks current directional y offset so we dont update unecessarily
-	var/directional_offset_y
-	///Cast range for the directional cast (how far away the atom is moved)
-	var/cast_range = 2
+	/// Datum that actually creates the overlay we manage
+	var/datum/light_overlay/light
+	/// The turf we are currently displaying light on, if any
+	var/turf/luminosity_turf
 
 /datum/component/overlay_lighting/Initialize(_range, _power, _color, starts_on, is_directional, is_beam)
 	if(!ismovable(parent))
@@ -86,20 +35,8 @@
 
 	. = ..()
 
-	visible_mask = image('icons/effects/light_overlays/light_32.dmi', icon_state = "light")
-	SET_PLANE_EXPLICIT(visible_mask, O_LIGHTING_VISUAL_PLANE, movable_parent)
-	visible_mask.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
-	visible_mask.alpha = 0
-	if(is_directional)
-		directional = TRUE
-		cone = image('icons/effects/light_overlays/light_cone.dmi', icon_state = "light")
-		SET_PLANE_EXPLICIT(cone, O_LIGHTING_VISUAL_PLANE, movable_parent)
-		cone.appearance_flags = RESET_COLOR | RESET_ALPHA | RESET_TRANSFORM
-		cone.alpha = 110
-		cone.transform = cone.transform.Translate(-32, -32)
-		set_direction(movable_parent.dir)
-	if(is_beam)
-		beam = TRUE
+	light = new(parent, is_directional, is_beam)
+	RegisterSignal(light, COMSIG_LIGHT_OVERLAY_UPDATE_HOLDER, PROC_REF(on_holder_changed))
 	if(!isnull(_range))
 		movable_parent.set_light_range(_range, _range)
 	set_range(parent, movable_parent.light_inner_range, movable_parent.light_outer_range)
@@ -116,58 +53,36 @@
 
 /datum/component/overlay_lighting/RegisterWithParent()
 	. = ..()
-	if(directional)
-		RegisterSignal(parent, COMSIG_ATOM_DIR_CHANGE, PROC_REF(on_parent_dir_change))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_LIGHT_RANGE, PROC_REF(set_range))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_LIGHT_POWER, PROC_REF(set_power))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_LIGHT_COLOR, PROC_REF(set_color))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_LIGHT_ON, PROC_REF(on_toggle))
 	RegisterSignal(parent, COMSIG_ATOM_UPDATE_LIGHT_FLAGS, PROC_REF(on_light_flags_change))
 	RegisterSignal(parent, COMSIG_ATOM_SET_LIGHT_RENDER_SOURCE, PROC_REF(set_light_render_source))
-	RegisterSignal(parent, COMSIG_ATOM_USED_IN_CRAFT, PROC_REF(on_parent_crafted))
 	RegisterSignal(parent, COMSIG_LIGHT_EATER_QUEUE, PROC_REF(on_light_eater))
-	RegisterSignal(parent, COMSIG_MOVABLE_MOVED, PROC_REF(on_parent_moved))
-	RegisterSignal(parent, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_z_move))
-	RegisterSignal(parent, COMSIG_ITEM_BEFORE_PICKUP_ANIMATION, PROC_REF(on_pickup_anim))
 	var/atom/movable/movable_parent = parent
 	if(movable_parent.light_flags & LIGHT_ATTACHED)
-		overlay_lighting_flags |= LIGHTING_ATTACHED
-		set_parent_attached_to(ismovable(movable_parent.loc) ? movable_parent.loc : null)
-	check_holder()
+		light.overlay_lighting_flags |= LIGHTING_ATTACHED
+		light.set_parent_attached_to(ismovable(movable_parent.loc) ? movable_parent.loc : null)
 	if(movable_parent.light_on)
 		turn_on()
 
 
 /datum/component/overlay_lighting/UnregisterFromParent()
-	overlay_lighting_flags &= ~LIGHTING_ATTACHED
-	set_parent_attached_to(null)
-	set_holder(null)
 	clean_old_turfs()
 	UnregisterSignal(parent, list(
-		COMSIG_MOVABLE_MOVED,
-		COMSIG_MOVABLE_Z_CHANGED,
 		COMSIG_ATOM_UPDATE_LIGHT_RANGE,
 		COMSIG_ATOM_UPDATE_LIGHT_POWER,
 		COMSIG_ATOM_UPDATE_LIGHT_COLOR,
 		COMSIG_ATOM_UPDATE_LIGHT_ON,
 		COMSIG_ATOM_UPDATE_LIGHT_FLAGS,
-		COMSIG_ATOM_USED_IN_CRAFT,
+		COMSIG_ATOM_UPDATE_LIGHT_RENDER_SOURCE,
 		COMSIG_LIGHT_EATER_QUEUE,
 		))
-	if(directional)
-		UnregisterSignal(parent, COMSIG_ATOM_DIR_CHANGE)
-	if(overlay_lighting_flags & LIGHTING_ON)
-		turn_off()
 	return ..()
 
-
 /datum/component/overlay_lighting/Destroy()
-	set_parent_attached_to(null)
-	set_holder(null)
-	clean_old_turfs()
-	visible_mask = null
-	cone = null
-	parent_attached_to = null
+	QDEL_NULL(light)
 	return ..()
 
 

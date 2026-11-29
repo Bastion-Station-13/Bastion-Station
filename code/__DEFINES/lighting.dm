@@ -155,3 +155,9 @@ do { \
 #define IS_SOFTLY_LIT(turf) (turf.lighting_object && !(turf.luminosity || turf.dynamic_lumcount))
 /// Similar to turf.get_lumcount(), but it checks for soft lighting first, and just assumes the lumcount is 0 if it is.
 #define GET_SIMPLE_LUMCOUNT(turf) (IS_SOFTLY_LIT(turf) ? 0 : turf.get_lumcount())
+
+/// light_overlay flags
+/// For switchable lights, is it on and currently emitting light?
+#define LIGHTING_ON (1<<0)
+/// Is the parent attached to something else, its loc? Then we need to keep an eye of this.
+#define LIGHTING_ATTACHED (1<<1)
