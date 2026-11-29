@@ -673,6 +673,7 @@
 		'bastionstation/sound/generic_device/generic_device_drop3.ogg',
 		'bastionstation/sound/generic_device/generic_device_drop4.ogg',
 		'bastionstation/sound/generic_device/generic_device_drop5.ogg',
+)
 /datum/sound_effect/reel
 	key = SFX_REEL
 	file_paths = list(
