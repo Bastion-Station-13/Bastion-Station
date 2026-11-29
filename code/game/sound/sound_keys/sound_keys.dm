@@ -673,4 +673,19 @@
 		'bastionstation/sound/generic_device/generic_device_drop3.ogg',
 		'bastionstation/sound/generic_device/generic_device_drop4.ogg',
 		'bastionstation/sound/generic_device/generic_device_drop5.ogg',
+/datum/sound_effect/reel
+	key = SFX_REEL
+	file_paths = list(
+		'sound/items/reel/reel1.ogg',
+		'sound/items/reel/reel2.ogg',
+		'sound/items/reel/reel3.ogg',
+		'sound/items/reel/reel4.ogg',
+		'sound/items/reel/reel5.ogg',
+	)
+
+/datum/sound_effect/fish_pickup
+	key = SFX_FISH_PICKUP
+	file_paths = list(
+		'sound/mobs/non-humanoids/fish/fish_pickup1.ogg',
+		'sound/mobs/non-humanoids/fish/fish_pickup2.ogg',
 	)

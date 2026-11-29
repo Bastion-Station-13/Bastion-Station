@@ -188,8 +188,6 @@
 		if(mob_obstacle.move_resist <= move_force)
 			step(obstacle, dir)
 
-//Following procs are camera static update related and are basically ripped off of code\modules\mob\living\silicon\silicon_movement.dm
-
 //We only call a camera static update if we have successfully moved and have a camera installed
 /obj/vehicle/sealed/mecha/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)
 	. = ..()
