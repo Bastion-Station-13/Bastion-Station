@@ -18,7 +18,7 @@
 	var/obj/item/mecha_diagnostic/diagnostic_sheet = shipped
 	if(!diagnostic_sheet.mech_data)
 		CRASH("Diagnostic sheet submitted with no mech data contained!")
-	if(istype(diagnostic_sheet.mech_data, required_data))
+	if(ispath(diagnostic_sheet.mech_data, required_data))
 		return TRUE
 	return FALSE
 
