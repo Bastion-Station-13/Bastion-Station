@@ -15,6 +15,8 @@
 /// The highest upgrade level any power has. Level 1 is the base power.
 #define ARCFIEND_MAX_POWER_LEVEL 3
 
+/// How much power a new arcfiend starts with
+#define ARCFIEND_STARTING_POWER 300
 #define ARCFIEND_PROD_MAX_CHARGES 4
 #define ARCFIEND_PROD_ZAP_DELAY (2 SECONDS)
 

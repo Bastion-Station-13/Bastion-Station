@@ -536,10 +536,10 @@
 //////////////////////////////////////////////////////////////////////////
 //------------------------------Galvanic Prod---------------------------//
 //////////////////////////////////////////////////////////////////////////
-/// Emagged defib but shaped like a big shocky stick. Right-click to stun, left-click to beat for 15 burn.
+/// Emagged defib but shaped like a big shocky stick. Left-click to stun, right-click to beat for 15 burn.
 /obj/item/melee/arcfiend_prod
 	name = "galvanic prod"
-	desc = "A biometal prod that grew out of an arcfiend's arm. Left-click to whack, right-click to zap."
+	desc = "A biometal prod that grew out of an arcfiend's arm. Left-click to zap, right-click to whack."
 	icon = 'bastionstation/icons/obj/antags/arcfiend/arcfiend_galvanic_prod.dmi'
 	icon_state = "galvanic_prod"
 	inhand_icon_state = "galvanic_prod"
@@ -562,19 +562,22 @@
 	set_light_on(TRUE)
 
 /obj/item/melee/arcfiend_prod/attack(mob/living/target_mob, mob/living/user, list/modifiers, list/attack_modifiers)
+	// Right-click is the plain hit, so anything that reacts to melee hits, like Electrokinetic Smash, reacts to it
 	if(user.istate & ISTATE_SECONDARY)
-		var/datum/action/cooldown/arcfiend/grown_item/shock_prod/prod_action = locate() in user.actions
-		prod_action?.try_zap(target_mob, user, src)
-		user.changeNext_move(CLICK_CD_MELEE)
-		return TRUE
-	. = ..()
-	if(!.)
-		do_sparks(1, FALSE, target_mob)
+		. = ..()
+		if(!.)
+			do_sparks(1, FALSE, target_mob)
+		return
+	// Left-click is the zap, which is the stun
+	var/datum/action/cooldown/arcfiend/grown_item/shock_prod/prod_action = locate() in user.actions
+	prod_action?.try_zap(target_mob, user, src)
+	user.changeNext_move(CLICK_CD_MELEE)
+	return TRUE
 
 /datum/action/cooldown/arcfiend/grown_item/shock_prod
 	name = "Galvanic Prod"
 	desc = "A prod of biometal grows out of your arm, crackling with current."
-	shop_desc = "Grants you Galvanic Prod, which grows a prod out of your arm. It is free to summon and put away. Left-click hits for 15 burn at no cost, while right-click zaps like an emagged defibrillator, draining stamina, knocking the target down and making them drop what they are holding. Each zap costs power and one of its 4 charges, which regrow every 40 seconds, even while put away."
+	shop_desc = "Grants you Galvanic Prod, which grows a prod out of your arm. It is free to summon and put away. Left-click zaps like an emagged defibrillator, draining stamina, knocking the target down and making them drop what they are holding, while right-click hits for 15 burn at no cost. Each zap costs power and one of its 4 charges, which regrow every 40 seconds, even while put away."
 	button_icon = 'bastionstation/icons/mob/actions/arcfiend/action_galvanic_prod.dmi'
 	button_icon_state = "galvanic_prod"
 	shop_listed = TRUE
@@ -634,7 +637,7 @@
 
 /datum/action/cooldown/arcfiend/grown_item/shock_prod/on_grown(mob/living/user, obj/item/grown)
 	update_prod_look()
-	user.visible_message(span_warning("A crackling prod of biometal grows out of [user]'s arm!"), span_notice("You grow a galvanic prod. Left-click to hit with it, or right-click someone to zap them."))
+	user.visible_message(span_warning("A crackling prod of biometal grows out of [user]'s arm!"), span_notice("You grow a galvanic prod. Left-click someone to zap them, or right-click to hit them with it."))
 
 /// Zaps someone with the prod, using up one charge. Returns TRUE if they were zapped.
 /datum/action/cooldown/arcfiend/grown_item/shock_prod/proc/try_zap(mob/living/target, mob/living/user, obj/item/melee/arcfiend_prod/prod)

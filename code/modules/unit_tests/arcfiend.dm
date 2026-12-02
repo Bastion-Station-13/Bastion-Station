@@ -4,6 +4,8 @@
 	test_flags = UNIT_TEST_MAP_TEST
 	var/mob/living/carbon/human/user
 	var/datum/antagonist/arcfiend/antag
+	/// The power the test arcfiend was born with, before make_arcfiend() empties it so each test counts from zero
+	var/power_at_start
 
 /datum/unit_test/arcfiend/proc/make_arcfiend()
 	user = allocate(/mob/living/carbon/human/consistent)
@@ -12,6 +14,8 @@
 	if(!antag)
 		TEST_FAIL("Could not give the test human the arcfiend antag datum")
 		return FALSE
+	power_at_start = antag.power
+	antag.power = 0
 	return TRUE
 
 /// Every sprite the arcfiend code points at has to exist in its file, or the item or button is invisible
@@ -110,6 +114,7 @@
 	TEST_ASSERT_EQUAL(user.physiology.burn_mod, 1, "An arcfiend should take burn damage like anyone else")
 	TEST_ASSERT_EQUAL(user.physiology.stamina_mod, 1, "An arcfiend should take stamina damage like anyone else")
 	TEST_ASSERT_EQUAL(user.physiology.brute_mod, 1, "An arcfiend should not resist brute damage")
+	TEST_ASSERT_EQUAL(power_at_start, 300, "An arcfiend should start with 300 power")
 
 	for(var/power_type in list(/datum/action/cooldown/arcfiend/sap_power, /datum/action/cooldown/arcfiend/ride_lightning, /datum/action/cooldown/arcfiend/charge, /datum/action/cooldown/arcfiend/grown_item/shock_prod, /datum/action/cooldown/arcfiend/jumpstart))
 		TEST_ASSERT_NOTNULL(locate(power_type) in user.actions, "An arcfiend should start with [power_type]")
@@ -725,7 +730,7 @@
 	TEST_ASSERT(SEND_SIGNAL(user, COMSIG_KB_MOB_DROPITEM_DOWN) & COMSIG_KB_ACTIVATED, "The drop key should be taken by the prod")
 	TEST_ASSERT(QDELETED(prod), "The drop key should dispel the prod")
 
-/// A plain left-click with the galvanic prod is a free melee hit, and Electrokinetic Smash reacts to it like any other
+/// A plain right-click with the galvanic prod is a free melee hit, and Electrokinetic Smash reacts to it like any other. Left-click is the zap.
 /datum/unit_test/arcfiend/shock_prod_melee/Run()
 	if(!make_arcfiend())
 		return
@@ -738,7 +743,7 @@
 
 	// An ordinary hit
 	var/mob/living/carbon/human/victim = allocate(/mob/living/carbon/human/consistent)
-	user.istate &= ~ISTATE_SECONDARY
+	user.istate |= ISTATE_SECONDARY
 	prod.attack(victim, user)
 	TEST_ASSERT(victim.getFireLoss() >= 14, "A hit with the prod should burn for about 15, got [victim.getFireLoss()]")
 	TEST_ASSERT_EQUAL(antag.power, 1000, "A hit with the prod should be free")

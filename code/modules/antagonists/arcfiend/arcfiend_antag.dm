@@ -13,8 +13,8 @@
 	antag_hud_name = "arcfiend"
 	stinger_sound = ARCFIEND_SOUND_STINGER
 
-	/// Power currently stored. Spent on both abilities and upgrades.
-	var/power = 0
+	/// Power currently stored. Spent on both abilities and upgrades. Everyone starts with a little.
+	var/power = ARCFIEND_STARTING_POWER
 	/// The most power we can hold at once
 	var/power_cap = 2500
 	/// Everything we have ever absorbed into our pool, checked by the drain objective
