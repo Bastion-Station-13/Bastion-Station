@@ -94,7 +94,7 @@
 /datum/component/walk/shadow/can_walk(mob/living/user, turf/destination)
 	if(istype(destination, /turf/closed/mineral))
 		return DEFER_MOVE // if not asteroid rocks n shit
-	return (destination.get_lumcount() <= SHADOW_SPECIES_DIM_LIGHT ? MOVE_ALLOWED : DEFER_MOVE)
+	return (destination.check_lumcount_below(SHADOW_SPECIES_DIM_LIGHT) ? MOVE_ALLOWED : DEFER_MOVE)
 
 /datum/component/walk/shadow/preprocess_move(mob/living/user, turf/destination)
 	if(user.pulling)

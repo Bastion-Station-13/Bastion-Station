@@ -266,8 +266,7 @@
 			continue
 		var/turf/T = L.loc
 		if(istype(T))
-			var/light_amount = T.get_lumcount()
-			if(light_amount > SHADOW_SPECIES_DIM_LIGHT)
+			if(T.check_lumcount_above(SHADOW_SPECIES_DIM_LIGHT))
 				continue
 			L.heal_overall_damage(0.5 * delta_time, 0.5 * delta_time, 5 * delta_time, FALSE, TRUE)
 
