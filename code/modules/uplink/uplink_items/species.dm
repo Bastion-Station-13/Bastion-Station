@@ -26,6 +26,17 @@
 	restricted_species = list(SPECIES_MOTH, SPECIES_TUNDRA)
 	surplus = 0
 
+/datum/uplink_item/species_restricted/moth_gun
+	name = "Moth Gun"
+	desc = "We found this weird thing that shoots moths. We don't know what it does, but we think you might like it"
+	item = /obj/item/gun/energy/mothroach
+	cost = 4
+	restricted_species = list(SPECIES_MOTH, SPECIES_TUNDRA)
+	surplus = 10
+
+
+
+
 /datum/uplink_item/species_restricted/monkey_barrel
 	name = "Angry Monkey Barrel"
 	desc = "Expert Syndicate Scientists put pissed a couple monkeys off and put them in a barrel. It isn't that complicated, but it's very effective"
