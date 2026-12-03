@@ -28,9 +28,10 @@
 
 /datum/uplink_item/species_restricted/moth_gun
 	name = "Moth Gun"
-	desc = "We found this weird thing that shoots moths. We don't know what it does, but we think you might like it"
+	desc = "We found this weird thing that shoots moths. it seems to make weird moth critters when we try firing it \
+			and nothing else, Completely pointless but we suppose you might like it?"
 	item = /obj/item/gun/energy/mothroach
-	cost = 4
+	cost = 2
 	restricted_species = list(SPECIES_MOTH)
 	surplus = 10
 
