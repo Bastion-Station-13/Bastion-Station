@@ -69,6 +69,47 @@ PROCESSING_SUBSYSTEM_DEF(station)
 
 		if(initial(trait_typepath.trait_flags) & STATION_TRAIT_ABSTRACT)
 			continue //Dont add abstract ones to it
+<<<<<<< HEAD
+=======
+
+		// pick_weight() hands back the first entry when every weight left is 0, so weightless traits would still roll
+		if(initial(trait_typepath.weight) <= 0)
+			continue
+
+		if(!(initial(trait_typepath.trait_flags) & STATION_TRAIT_PLANETARY) && SSmapping.is_planetary()) // we're on a planet but we can't do planet ;_;
+			continue
+
+		if(!(initial(trait_typepath.trait_flags) & STATION_TRAIT_SPACE_BOUND) && !SSmapping.is_planetary()) //we're in space but we can't do space ;_;
+			continue
+
+		if((initial(trait_typepath.trait_flags) & STATION_TRAIT_REQUIRES_AI) && !CONFIG_GET(flag/allow_ai)) //can't have AI traits without AI
+			continue
+
+		// oshan and graveyard are planets too, but a snowstorm with no snowstorm levels to land on is a dead trait roll
+		// reads the map config, not z-levels, since nothing makes us init after mapping
+		if(ispath(trait_typepath, /datum/station_trait/storm))
+			var/datum/station_trait/storm/storm_trait = trait_typepath
+			var/datum/weather/storm_type = initial(storm_trait.storm_type)
+			var/storm_level_trait = initial(storm_type.target_trait)
+			var/storm_can_land = FALSE
+			for(var/list/level_traits as anything in SSmapping.current_map?.traits)
+				if(level_traits[storm_level_trait])
+					storm_can_land = TRUE
+					break
+			if(!storm_can_land)
+				continue
+
+		if(ispath(trait_typepath, /datum/station_trait/random_event_weight_modifier)) //Don't add event modifiers for events that can't occur on our map.
+			var/datum/station_trait/random_event_weight_modifier/random_trait_typepath = trait_typepath
+			var/datum/round_event_control/event_to_check = initial(random_trait_typepath.event_control_path)
+			if(event_to_check)
+				event_to_check = new event_to_check()
+				var/valid_for_map = event_to_check.valid_for_map()
+				qdel(event_to_check)
+				if(!valid_for_map)
+					continue
+
+>>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 		selectable_traits_by_types[initial(trait_typepath.trait_type)][trait_typepath] = initial(trait_typepath.weight)
 
 	var/positive_trait_count = pick(4;0, 3;1, 2;2, 1;3)

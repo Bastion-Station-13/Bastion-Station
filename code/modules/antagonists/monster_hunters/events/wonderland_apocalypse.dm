@@ -58,6 +58,19 @@ GLOBAL_VAR_INIT(wonderland_apocalypse, FALSE)
 			continue
 		addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living, apply_status_effect), /datum/status_effect/wonderland_district), rand(5 SECONDS, 10 SECONDS))
 	RegisterSignal(SSdcs, COMSIG_GLOB_MOB_CREATED, PROC_REF(apply_pressure_to_new_mob))
+<<<<<<< HEAD
+=======
+	SSweather.run_weather(/datum/weather/particle/wonderland)
+	var/list/white_rabbits = list()
+	for(var/mob/living/basic/wonderland_rabbit/rabbit in GLOB.mob_living_list)
+		white_rabbits += rabbit
+	shuffle_inplace(white_rabbits)
+	for(var/i in 1 to min(length(white_rabbits), 8))
+		addtimer(CALLBACK(white_rabbits[i], TYPE_PROC_REF(/mob/living/basic/wonderland_rabbit, turn_killer)), rand(10 SECONDS, 60 SECONDS))
+	addtimer(CALLBACK(src, PROC_REF(open_rabbit_holes)), 1 MINUTES, TIMER_LOOP)
+	dock_timer = addtimer(CALLBACK(src, PROC_REF(check_shuttle_docked)), 10 SECONDS, TIMER_LOOP | TIMER_STOPPABLE | TIMER_DELETE_ME)
+	seal_endings()
+>>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_WONDERLAND_APOCALYPSE)
 
 /datum/round_event/wonderlandapocalypse/proc/apply_pressure_to_new_mob(datum/source, mob/living/target)

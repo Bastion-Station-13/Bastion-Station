@@ -15,8 +15,16 @@
 #define PLANE_SPACE -25
 #define PLANE_SPACE_PARALLAX -20
 
+<<<<<<< HEAD
 #define GRAVITY_PULSE_PLANE -16
 #define GRAVITY_PULSE_RENDER_TARGET "*GRAVPULSE_RENDER_TARGET"
+=======
+#define WEATHER_MASK_PLANE -13
+#define WEATHER_MASK_RENDER_TARGET "*WEATHER_MASK_RENDER_TARGET"
+
+#define DISPLACEMENT_PLANE -12
+#define DISPLACEMENT_RENDER_TARGET "*DISPLACEMENT_RENDER_TARGET"
+>>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 #define RENDER_PLANE_TRANSPARENT -15 //Transparent plane that shows openspace underneath the floor
 
@@ -39,12 +47,21 @@
 
 #define DEFAULT_PLANE 0 //Marks out the default plane, even if we don't use it
 
+<<<<<<< HEAD
 #define WEATHER_PLANE 1
 #define AREA_PLANE 2
 #define MASSIVE_OBJ_PLANE 3
 #define GHOST_PLANE 4
 #define POINT_PLANE 5
 #define PLANE_NAME_TAGS 6
+=======
+#define PARTICLE_WEATHER_PLANE 1
+#define WEATHER_PLANE 2
+#define AREA_PLANE 3
+#define MASSIVE_OBJ_PLANE 4
+#define GHOST_PLANE 5
+#define POINT_PLANE 6
+>>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 //---------- LIGHTING -------------
 //monkestation begin
@@ -70,7 +87,29 @@
 #define EMISSIVE_SPACE_LAYER 3
 #define EMISSIVE_WALL_LAYER 4
 
+<<<<<<< HEAD
 #define RENDER_PLANE_LIGHTING 15
+=======
+#define RENDER_PLANE_EMISSIVE_BLOOM_MASK 15
+#define EMISSIVE_BLOOM_MASK_RENDER_TARGET "*RENDER_PLANE_EMISSIVE_BLOOM_MASK"
+#define RENDER_PLANE_EMISSIVE_BLOOM 16
+
+#define RENDER_PLANE_SPECULAR_MASK 17
+#define SPECULAR_MASK_RENDER_TARGET "*RENDER_PLANE_SPECULAR_MASK"
+
+#define RENDER_PLANE_PARTICLE_WEATHER 18
+#define RENDER_PLANE_EMISSIVE_PARTICLE_WEATHER 19
+
+//-------------------- Lighting ---------------------
+
+/// Main game plane to which everything renders, which then is multiplied by light
+/// Should not be lit directly as it is sourced for emissive bloom
+#define RENDER_PLANE_UNLIT_GAME 20
+
+#define RENDER_PLANE_O_LIGHTING 21
+
+#define RENDER_PLANE_LIGHTING 22
+>>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 /// Masks the lighting plane with turfs, so we never light up the void
 /// Failing that, masks emissives and the overlay lighting plane
