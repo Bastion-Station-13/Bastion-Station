@@ -101,6 +101,21 @@
 			current_hat++
 			. += hat_adding
 
+<<<<<<< HEAD
+=======
+/obj/item/clothing/head/get_worn_offsets(hand_index, bodyshape)
+	var/vector/offsets = ..()
+	if(hand_index || (flags_inv & HIDEHAIR) || !ishuman(loc))
+		return offsets
+	var/mob/living/carbon/human/user = loc
+	var/obj/item/bodypart/head/head = user.get_bodypart(BODY_ZONE_HEAD)
+	if(head.head_flags & HEAD_HAIR)
+		var/datum/sprite_accessory/hair/hair_style = SSaccessories.hairstyles_list[user.hairstyle]
+		if(hair_style?.vertical_offset)
+			offsets.y += hair_style.vertical_offset
+	return offsets
+
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 /obj/item/clothing/head/update_clothes_damaged_state(damaged_state = CLOTHING_DAMAGED)
 	..()
 	if(ismob(loc))
