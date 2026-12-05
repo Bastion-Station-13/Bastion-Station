@@ -13,7 +13,7 @@
 	/// The savefile_key of the preference this relates to. Used for the preferences UI.
 	var/preference
 	///With what DNA block do we mutate in mutate_feature() ? For genetics
-	var/dna_block
+	var/datum/dna_block/dna_block
 
 	///The overlay datum that actually draws stuff on the limb
 	var/datum/bodypart_overlay/mutant/bodypart_overlay
@@ -157,7 +157,8 @@
 
 	var/list/feature_list = bodypart_overlay.get_global_feature_list()
 
-	bodypart_overlay.set_appearance_from_name(feature_list[deconstruct_block(get_uni_feature_block(features, dna_block), feature_list.len)])
+	var/datum/dna_block/feature/feature_block = GLOB.dna_feature_blocks[dna_block]
+	bodypart_overlay.set_appearance_from_name(feature_list[deconstruct_block(feature_block.get_block(features), length(feature_list))])
 
 ///If you need to change an external_organ for simple one-offs, use this. Pass the accessory type : /datum/accessory/something
 /obj/item/organ/external/proc/simple_change_sprite(accessory_type)
@@ -195,26 +196,31 @@
 	slot = ORGAN_SLOT_EXTERNAL_HORNS
 
 	preference = "feature_lizard_horns"
-	dna_block = DNA_HORNS_BLOCK
+	dna_block = /datum/dna_block/feature/accessory/horn
 	restyle_flags = EXTERNAL_RESTYLE_ENAMEL
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/horns
 
 /datum/bodypart_overlay/mutant/horns
+<<<<<<< HEAD
 	layers = EXTERNAL_ADJACENT
 	feature_key = "horns"
+=======
+	layers = list(EXTERNAL_ADJACENT = BODY_ADJ_LAYER)
+	feature_key = FEATURE_HORNS
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 	offset_location = UPPER_BODY
+	draw_on_husks = HUSK_OVERLAY_NORMAL
 
-/datum/bodypart_overlay/mutant/horns/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/horns/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
 	if((human.head?.flags_inv & HIDEHAIR) || (human.wear_mask?.flags_inv & HIDEHAIR))
 		return FALSE
 	return TRUE
-
-/datum/bodypart_overlay/mutant/horns/get_global_feature_list()
-	return GLOB.horns_list
 
 ///The frills of a lizard (like weird fin ears)
 /obj/item/organ/external/frills
@@ -226,26 +232,40 @@
 	slot = ORGAN_SLOT_EXTERNAL_FRILLS
 
 	preference = "feature_lizard_frills"
-	dna_block = DNA_FRILLS_BLOCK
+	dna_block = /datum/dna_block/feature/accessory/frill
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/frills
 
 /datum/bodypart_overlay/mutant/frills
+<<<<<<< HEAD
 	layers = EXTERNAL_ADJACENT
 	feature_key = "frills"
+=======
+	layers = list(EXTERNAL_ADJACENT = BODY_ADJ_LAYER)
+	feature_key = FEATURE_FRILLS
+	color_source = ORGAN_COLOR_OVERRIDE
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 	offset_location = UPPER_BODY
 
-/datum/bodypart_overlay/mutant/frills/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/frills/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
+<<<<<<< HEAD
 	if(!(human.head?.flags_inv & HIDEEARS))
 		return TRUE
 	return FALSE
+=======
+	return !(human.obscured_slots & HIDEEARS)
 
-/datum/bodypart_overlay/mutant/frills/get_global_feature_list()
-	return GLOB.frills_list
+/datum/bodypart_overlay/mutant/frills/override_color(obj/item/bodypart/bodypart_owner)
+	if(bodypart_owner.owner?.get_organ_by_type(/obj/item/organ/external/tail/fish/cerulean)) //if we are fish frills
+		return bodypart_owner.owner.dna.features[FEATURE_TAIL_FISH_COLOR]
+	return bodypart_owner.draw_color
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 ///Guess what part of the lizard this is?
 /obj/item/organ/external/snout
@@ -259,7 +279,7 @@
 	preference = "feature_lizard_snout"
 	external_bodyshapes = BODYSHAPE_SNOUTED
 
-	dna_block = DNA_SNOUT_BLOCK
+	dna_block = /datum/dna_block/feature/accessory/snout
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/snout
@@ -284,20 +304,25 @@
 	return ..()
 
 /datum/bodypart_overlay/mutant/snout
+<<<<<<< HEAD
 	layers = EXTERNAL_ADJACENT
 	feature_key = "snout"
+=======
+	layers = list(EXTERNAL_ADJACENT = BODY_ADJ_LAYER)
+	feature_key = FEATURE_SNOUT
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 	offset_location = UPPER_BODY
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
 
-/datum/bodypart_overlay/mutant/snout/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/snout/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
 	if((human.head?.flags_inv & HIDESNOUT) || (human.wear_mask?.flags_inv & HIDESNOUT))
 		return FALSE
 	return TRUE
-
-/datum/bodypart_overlay/mutant/snout/get_global_feature_list()
-	return GLOB.snouts_list
 
 ///A moth's antennae
 /obj/item/organ/external/antennae
@@ -309,7 +334,7 @@
 	slot = ORGAN_SLOT_EXTERNAL_ANTENNAE
 
 	preference = "feature_moth_antennae"
-	dna_block = DNA_MOTH_ANTENNAE_BLOCK
+	dna_block = /datum/dna_block/feature/accessory/moth_antenna
 	restyle_flags = EXTERNAL_RESTYLE_FLESH
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/antennae
@@ -360,8 +385,18 @@
 
 ///Moth antennae datum, with full burning functionality
 /datum/bodypart_overlay/mutant/antennae
+<<<<<<< HEAD
 	layers = EXTERNAL_FRONT | EXTERNAL_BEHIND
 	feature_key = "moth_antennae"
+=======
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
+	feature_key = FEATURE_MOTH_ANTENNAE
+	palette = /datum/color_palette/generic_colors
+	palette_key = "antennae_color"
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 	offset_location = UPPER_BODY
 	///Accessory datum of the burn sprite
 	var/datum/sprite_accessory/burn_datum = /datum/sprite_accessory/moth_antennae/burnt_off
@@ -373,13 +408,12 @@
 
 	burn_datum = fetch_sprite_datum(burn_datum) //turn the path into the singleton instance
 
-/datum/bodypart_overlay/mutant/antennae/get_global_feature_list()
-	return GLOB.moth_antennae_list
-
 /datum/bodypart_overlay/mutant/antennae/get_base_icon_state()
 	return burnt ? burn_datum.icon_state : sprite_datum.icon_state
 
-/datum/bodypart_overlay/mutant/antennae/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/antennae/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
@@ -398,7 +432,7 @@
 	preference = "feature_pod_hair"
 	use_mob_sprite_as_obj_sprite = TRUE
 
-	dna_block = DNA_POD_HAIR_BLOCK
+	dna_block = /datum/dna_block/feature/accessory/pod_hair
 	restyle_flags = EXTERNAL_RESTYLE_PLANT
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/pod_hair
@@ -406,8 +440,14 @@
 ///Podperson bodypart overlay, with special coloring functionality to render the flowers in the inverse color
 /datum/bodypart_overlay/mutant/pod_hair
 	// layers = EXTERNAL_FRONT|EXTERNAL_ADJACENT monkestation edit - original
+<<<<<<< HEAD
 	layers = EXTERNAL_FRONT
 	feature_key = "pod_hair"
+=======
+	layers = list(EXTERNAL_FRONT = BODY_FRONT_LAYER)
+	feature_key = FEATURE_POD_HAIR
+	overlay_flags = NONE
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 	///This layer will be colored differently than the rest of the organ. So we can get differently colored flowers or something
 	var/color_swapped_layer = EXTERNAL_FRONT
@@ -418,11 +458,16 @@
 	palette_key = "pod_color"
 
 
+<<<<<<< HEAD
 /datum/bodypart_overlay/mutant/pod_hair/get_global_feature_list()
 	return GLOB.pod_hair_list
 
 /datum/bodypart_overlay/mutant/pod_hair/color_image(image/overlay, draw_layer, obj/item/bodypart/limb)
 	if(draw_layer != bitflag_to_layer(color_swapped_layer))
+=======
+/datum/bodypart_overlay/mutant/pod_hair/color_image(image/overlay, obj/item/bodypart/limb, layer_index)
+	if(layer_index != color_swapped_layer)
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 		return ..()
 
 	if(draw_color) // can someone explain to me why draw_color is allowed to EVER BE AN EMPTY STRING
@@ -431,7 +476,9 @@
 	else
 		overlay.color = null
 
-/datum/bodypart_overlay/mutant/pod_hair/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/pod_hair/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
@@ -450,8 +497,16 @@
 
 
 /datum/bodypart_overlay/mutant/ears
+<<<<<<< HEAD
 	layers = EXTERNAL_FRONT | EXTERNAL_ADJACENT
 	feature_key = "ears"
 
 /datum/bodypart_overlay/mutant/ears/get_global_feature_list()
 	return GLOB.ears_list
+=======
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+	)
+	feature_key = FEATURE_EARS
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
