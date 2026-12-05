@@ -16,6 +16,7 @@
 
 /obj/projectile/temp/on_hit(atom/target, blocked = 0, pierce_hit)
 	. = ..()
+<<<<<<< HEAD
 	if(isliving(target))
 		var/mob/living/M = target
 		var/temp_adjust = temperature_mod_per_shot * ((100-blocked) / 100) * (temperature)
@@ -23,6 +24,27 @@
 			M.apply_status_effect(/datum/status_effect/thermally_destabilized)
 
 		M.adjust_bodytemperature(temp_adjust, min, max, use_insulation = TRUE)
+=======
+	if(iscarbon(target))
+		var/mob/living/carbon/hit_mob = target
+		var/thermal_protection = 1 - hit_mob.get_insulation_protection(hit_mob.bodytemperature + temperature)
+
+		// The new body temperature is adjusted by the bullet's effect temperature
+		// Reduce the amount of the effect temperature change based on the amount of insulation the mob is wearing
+		hit_mob.adjust_bodytemperature((thermal_protection * temperature) + temperature)
+
+	else if(isliving(target))
+		var/mob/living/living_target = target
+		// the new body temperature is adjusted by the bullet's effect temperature
+		living_target.adjust_bodytemperature((1 - blocked) * temperature)
+
+	if(isobj(target))
+		var/obj/objectification = target
+
+		if(objectification.reagents)
+			var/datum/reagents/reagents = objectification.reagents
+			reagents?.expose_temperature(temperature)
+>>>>>>> 695070f8f (Nerf watchers (#13253))
 
 /obj/projectile/temp/hot
 	name = "heat beam"
