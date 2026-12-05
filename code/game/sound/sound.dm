@@ -179,6 +179,7 @@
 	set waitfor = FALSE
 	UNTIL(SSticker.login_music_done) //wait for SSticker init to set the login music // monkestation edit: fix-lobby-music
 	UNTIL(fully_created)
+	sleep(3 SECONDS) //Sometimes the lobby music decides to randomly not play on connect so maybe this will make it more consistent
 	var/list/channel_volume = prefs?.channel_volume
 	if("[CHANNEL_LOBBYMUSIC]" in channel_volume)
 		vol = channel_volume["[CHANNEL_LOBBYMUSIC]"]
