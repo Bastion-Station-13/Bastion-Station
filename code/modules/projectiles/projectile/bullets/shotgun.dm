@@ -330,6 +330,11 @@
 /obj/projectile/bullet/pellet/beeshot/proc/afterspawn(list/mob/spawned)
 	return
 
+/obj/projectile/bullet/pellet/beeshot/mothroach
+	name = "mothroach round"
+	damage = 0
+	spawner_type = /mob/living/basic/mothroach
+
 // Mech Scattershot
 
 /obj/projectile/bullet/scattershot
