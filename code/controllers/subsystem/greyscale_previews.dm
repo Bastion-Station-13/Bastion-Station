@@ -78,7 +78,7 @@ SUBSYSTEM_DEF(greyscale_previews)
 
 /datum/controller/subsystem/greyscale_previews/proc/ExportMapPreviewsForType(filename, atom/atom_typepath, list/type_blacklist)
 	var/list/handled_types = list()
-	var/list/icons = list()
+	var/icon/holder = icon('icons/testing/greyscale_error.dmi')
 	for(var/atom/atom_type as anything in typesof(atom_typepath))
 		if(type_blacklist && type_blacklist[atom_type])
 			continue
@@ -96,16 +96,12 @@ SUBSYSTEM_DEF(greyscale_previews)
 			stack_trace("GAGS configuration missing icon state needed to generate map preview graphic for '[atom_type]'. Make sure the right greyscale_config is set up.")
 			continue
 		map_icon = icon(map_icon, atom_type::icon_state)
-		icons["[atom_type]"] = map_icon
+		holder.Insert(map_icon, "[atom_type]")
 	#else // will be updated to use iconforge's new .dmi spritesheet generation instead
 		var/icon/map_icon = icon(SSgreyscale.GetColoredIconByType(greyscale_config, greyscale_colors))
 		map_icon = icon(map_icon, atom_type::icon_state)
-		icons["[atom_type]"] = map_icon
+		holder.Insert(map_icon, "[atom_type]")
 	#endif
-
-	var/icon/holder = icon('icons/testing/greyscale_error.dmi')
-	for(var/state in icons)
-		holder.Insert(icons[state], state)
 
 	var/filepath = "icons/map_icons/[filename].dmi"
 #ifdef UNIT_TESTS
