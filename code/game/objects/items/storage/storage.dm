@@ -47,6 +47,7 @@
 
 	create_storage(storage_type = storage_type)
 
+	ADD_TRAIT(src, TRAIT_BLOCKS_OVERLAY_LIGHT, INNATE_TRAIT)
 	PopulateContents()
 
 	for (var/obj/item/item in src)

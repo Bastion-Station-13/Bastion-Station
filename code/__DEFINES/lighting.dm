@@ -11,6 +11,11 @@
 /// Nonesensical value for light color, used for null checks.
 #define NONSENSICAL_VALUE -99999
 
+// Light systems that use the overlay light component
+#define IS_OVERLAY_LIGHT_SYSTEM(system) (system == OVERLAY_LIGHT || system == OVERLAY_LIGHT_DIRECTIONAL)
+// Light systems that use the cone image of the overlay light component
+#define IS_OVERLAY_CONE_LIGHT_SYSTEM(system) (system == OVERLAY_LIGHT_DIRECTIONAL)
+
 ///Is a movable light source attached to another movable (its loc), meaning that the lighting component should go one level deeper.
 #define LIGHT_ATTACHED (1<<0)
 
@@ -147,6 +152,12 @@ do { \
 //monkestation end
 
 /// /turf/proc/is_softly_lit() but inlined
-#define IS_SOFTLY_LIT(turf) (turf.lighting_object && !(turf.luminosity || turf.dynamic_lumcount))
+#define IS_SOFTLY_LIT(turf) (turf.lighting_object && !(turf.luminosity || turf.get_dynamic_lumcount()))
 /// Similar to turf.get_lumcount(), but it checks for soft lighting first, and just assumes the lumcount is 0 if it is.
 #define GET_SIMPLE_LUMCOUNT(turf) (IS_SOFTLY_LIT(turf) ? 0 : turf.get_lumcount())
+
+/// light_overlay flags
+/// For switchable lights, is it on and currently emitting light?
+#define LIGHTING_ON (1<<0)
+/// Is the parent attached to something else, its loc? Then we need to keep an eye of this.
+#define LIGHTING_ATTACHED (1<<1)

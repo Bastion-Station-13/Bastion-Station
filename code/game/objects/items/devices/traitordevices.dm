@@ -318,9 +318,7 @@ effective or pretty fucking useless.
 
 	var/turf/T = get_turf(src)
 	if(on)
-		var/lumcount = T.get_lumcount()
-
-		if(lumcount > 0.3)
+		if(T.check_lumcount_above(0.3))
 			charge = clamp(charge - 10, 0, max_charge)//Quick decrease in light
 
 		else
