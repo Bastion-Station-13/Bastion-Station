@@ -305,7 +305,7 @@
 
 /obj/item/clothing/neck/necklace/ashwalker/cursed
 	name = "cursed ashen necklace"
-	desc = "A decorativenecklace crafted from ash, connected to the Necropolis through the core of a Legion. Cannot be removed!"
+	desc = "A decorative necklace crafted from ash, connected to the Necropolis through the core of a Legion. Cannot be removed!"
 
 /obj/item/clothing/neck/necklace/ashwalker/cursed/Initialize(mapload)
 	. = ..()
