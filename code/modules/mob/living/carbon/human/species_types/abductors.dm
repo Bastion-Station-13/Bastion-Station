@@ -30,8 +30,10 @@
 	. = ..()
 	var/datum/atom_hud/abductor_hud = GLOB.huds[DATA_HUD_ABDUCTOR]
 	abductor_hud.show_to(C)
+	RegisterSignal(C, COMSIG_LIVING_OPERATING_ON, PROC_REF(add_abductor_surgeries))
 
 /datum/species/abductor/on_species_loss(mob/living/carbon/C)
 	. = ..()
 	var/datum/atom_hud/abductor_hud = GLOB.huds[DATA_HUD_ABDUCTOR]
 	abductor_hud.hide_from(C)
+	UnregisterSignal(C, COMSIG_LIVING_OPERATING_ON)

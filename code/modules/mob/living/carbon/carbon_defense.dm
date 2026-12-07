@@ -173,12 +173,9 @@
 					infect_disease(V, notes="(Skin Contact - (Bump), coming from [living])")
 
 
-	for(var/datum/surgery/operations as anything in surgeries)
-		if((user.istate & ISTATE_HARM))
-			break
-		if(body_position != LYING_DOWN && (operations.surgery_flags & SURGERY_REQUIRE_RESTING))
-			continue
-		if(operations.next_step(user, modifiers))
+	if(isliving(user) && !(user.istate & ISTATE_HARM) && HAS_TRAIT(src, TRAIT_READY_TO_OPERATE))
+		var/mob/living/surgeon = user
+		if(surgeon.perform_surgery(src, IMPLEMENT_HAND, surgeon.istate & ISTATE_SECONDARY))
 			return TRUE
 
 	for(var/datum/wound/wounds as anything in all_wounds)

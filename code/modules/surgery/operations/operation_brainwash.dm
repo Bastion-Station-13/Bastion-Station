@@ -119,6 +119,9 @@
 		"The cyborgs and the AI are stalking you. What are they planning?",
 	)
 
+/datum/surgery_operation/organ/brainwash/sleeper/state_check(obj/item/organ/internal/brain/organ)
+	return organ.owner.stat != DEAD
+
 /datum/surgery_operation/organ/brainwash/sleeper/pre_preop(obj/item/organ/internal/brain/organ, mob/living/surgeon, obj/item/tool, list/operation_args)
 	operation_args[OPERATION_OBJECTIVE] = pick(possible_objectives)
 	return TRUE
@@ -136,5 +139,6 @@
 /datum/surgery_operation/organ/brainwash/sleeper/on_brainwash(mob/living/carbon/brainwashed, mob/living/surgeon, obj/item/tool, list/operation_args)
 	. = ..()
 	brainwashed.gain_trauma(new /datum/brain_trauma/mild/phobia/conspiracies(), TRAUMA_RESILIENCE_LOBOTOMY)
+	SEND_SIGNAL(surgeon, COMSIG_LIVING_SLEEPER_AGENT_IMPLANTED, brainwashed)
 
 #undef OPERATION_OBJECTIVE

@@ -1,13 +1,12 @@
 /datum/unit_test/amputation/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent)
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/circular_saw/saw = allocate(/obj/item/circular_saw)
 
 	TEST_ASSERT_EQUAL(patient.get_missing_limbs().len, 0, "Patient is somehow missing limbs before surgery")
 
-	var/datum/surgery/amputation/surgery = new(patient, BODY_ZONE_R_ARM, patient.get_bodypart(BODY_ZONE_R_ARM))
-
-	var/datum/surgery_step/sever_limb/sever_limb = new
-	sever_limb.success(user, patient, BODY_ZONE_R_ARM, null, surgery)
+	var/datum/surgery_operation/limb/amputate/surgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(surgery.success(patient.get_bodypart(BODY_ZONE_R_ARM), user, saw, list()))
 
 	TEST_ASSERT_EQUAL(patient.get_missing_limbs().len, 1, "Patient did not lose any limbs")
 	TEST_ASSERT_EQUAL(patient.get_missing_limbs()[1], BODY_ZONE_R_ARM, "Patient is missing a limb that isn't the one we operated on")
@@ -20,9 +19,10 @@
 	TEST_ASSERT(patient.has_trauma_type(), "Patient does not have any traumas, despite being given one")
 
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/hemostat/hemostat = allocate(/obj/item/hemostat)
 
-	var/datum/surgery_step/fix_brain/fix_brain = new
-	fix_brain.success(user, patient)
+	var/datum/surgery_operation/organ/repair/brain/surgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(surgery.success(patient.get_organ_slot(ORGAN_SLOT_BRAIN), user, hemostat, list()))
 
 	TEST_ASSERT(!patient.has_trauma_type(), "Patient kept their brain trauma after brain surgery")
 	TEST_ASSERT(patient.get_organ_loss(ORGAN_SLOT_BRAIN) < 20, "Patient did not heal their brain damage after brain surgery")
@@ -56,9 +56,9 @@
 	TEST_ASSERT_EQUAL(bobs_head.real_name, "Bob", "Bob's head does not remember that it is from Bob")
 
 	// Put Bob's head onto Alice's body
-	var/datum/surgery_step/add_prosthetic/add_prosthetic = new
+	var/datum/surgery_operation/prosthetic_replacement/surgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
 	user.put_in_active_hand(bobs_head)
-	add_prosthetic.success(user, alice, BODY_ZONE_HEAD, bobs_head)
+	UNLINT(surgery.success(alice.get_bodypart(BODY_ZONE_CHEST), user, bobs_head, list()))
 
 	TEST_ASSERT(!isnull(alice.get_bodypart(BODY_ZONE_HEAD)), "Alice has no head after prosthetic replacement")
 	TEST_ASSERT_EQUAL(alice.get_visible_name(), "Bob", "Bob's head was transplanted onto Alice's body, but their name is not Bob")
@@ -72,23 +72,37 @@
 	var/mob/living/carbon/human/patient_zero = allocate(/mob/living/carbon/human/consistent)
 	var/mob/living/carbon/human/patient_one = allocate(/mob/living/carbon/human/consistent)
 
+	for(var/mob/living/carbon/human/patient as anything in list(patient_zero, patient_one))
+		patient.set_body_position(LYING_DOWN)
+		ADD_TRAIT(patient, TRAIT_READY_TO_OPERATE, TRAIT_SOURCE_UNIT_TESTS)
+		ADD_TRAIT(patient.get_bodypart(BODY_ZONE_CHEST), TRAIT_READY_TO_OPERATE, TRAIT_SOURCE_UNIT_TESTS)
+
 	var/obj/item/scalpel/scalpel = allocate(/obj/item/scalpel)
+	user.put_in_active_hand(scalpel)
 
-	var/datum/surgery_step/incise/surgery_step = new
-	var/datum/surgery/organ_manipulation/surgery_for_zero = new
+	ASYNC
+		user.perform_surgery(patient_zero, scalpel)
 
-	INVOKE_ASYNC(surgery_step, TYPE_PROC_REF(/datum/surgery_step, initiate), user, patient_zero, BODY_ZONE_CHEST, scalpel, surgery_for_zero)
-	TEST_ASSERT(surgery_for_zero.step_in_progress, "Surgery on patient zero was not initiated")
+	TEST_ASSERT(DOING_INTERACTION(user, DOAFTER_SOURCE_SURGERY), "Surgery on patient zero was not initiated")
 
-	var/datum/surgery/organ_manipulation/surgery_for_one = new
+	ASYNC
+		user.perform_surgery(patient_one, scalpel)
 
-	// Without waiting for the incision to complete, try to start a new surgery
-	TEST_ASSERT(!surgery_step.initiate(user, patient_one, BODY_ZONE_CHEST, scalpel, surgery_for_one), "Was allowed to start a second surgery without the rod of asclepius")
-	TEST_ASSERT(!surgery_for_one.step_in_progress, "Surgery for patient one is somehow in progress, despite not initiating")
+	TEST_ASSERT_EQUAL(DOING_INTERACTION(user, DOAFTER_SOURCE_SURGERY), 1, "Was allowed to start a second surgery without being a perfect surgeon")
 
-	user.apply_status_effect(/datum/status_effect/hippocratic_oath)
-	INVOKE_ASYNC(surgery_step, TYPE_PROC_REF(/datum/surgery_step, initiate), user, patient_one, BODY_ZONE_CHEST, scalpel, surgery_for_one)
-	TEST_ASSERT(surgery_for_one.step_in_progress, "Surgery on patient one was not initiated, despite having rod of asclepius")
+	var/mob/living/carbon/human/perfect_user = allocate(/mob/living/carbon/human/consistent)
+	ADD_TRAIT(perfect_user, TRAIT_PERFECT_SURGEON, TRAIT_SOURCE_UNIT_TESTS)
+	var/obj/item/scalpel/second_scalpel = allocate(/obj/item/scalpel)
+	perfect_user.put_in_active_hand(second_scalpel)
+
+	ASYNC
+		perfect_user.perform_surgery(patient_zero, second_scalpel)
+
+	ASYNC
+		perfect_user.perform_surgery(patient_one, second_scalpel)
+
+	TEST_ASSERT(DOING_INTERACTION(perfect_user, patient_zero), "A perfect surgeon is not operating on patient zero")
+	TEST_ASSERT(DOING_INTERACTION(perfect_user, patient_one), "A perfect surgeon could not operate on two patients at once")
 
 /// Ensures that the tend wounds surgery can be started
 /datum/unit_test/start_tend_wounds
@@ -96,27 +110,35 @@
 /datum/unit_test/start_tend_wounds/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent)
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/hemostat/hemostat = allocate(/obj/item/hemostat)
+	var/obj/item/bodypart/chest/chest = patient.get_bodypart(BODY_ZONE_CHEST)
 
-	var/datum/surgery/surgery = new /datum/surgery/healing/brute/basic
+	patient.set_body_position(LYING_DOWN)
+	ADD_TRAIT(patient, TRAIT_READY_TO_OPERATE, TRAIT_SOURCE_UNIT_TESTS)
+	ADD_TRAIT(chest, TRAIT_READY_TO_OPERATE, TRAIT_SOURCE_UNIT_TESTS)
 
-	if (!surgery.can_start(user, patient))
-		TEST_FAIL("Can't start basic tend wounds!")
+	var/datum/surgery_operation/basic/tend_wounds/surgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	patient.take_overall_damage(10, 10)
+	TEST_ASSERT(!surgery.check_availability(patient, patient, user, hemostat, BODY_ZONE_CHEST), "Tend wounds was available without an incision")
 
-	qdel(surgery)
+	chest.add_surgical_state(SURGERY_SKIN_OPEN|SURGERY_VESSELS_CLAMPED)
+	TEST_ASSERT(surgery.check_availability(patient, patient, user, hemostat, BODY_ZONE_CHEST), "Can't start basic tend wounds!")
 
 /datum/unit_test/tend_wounds/Run()
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent)
 	patient.take_overall_damage(100, 100)
 
 	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/hemostat/hemostat = allocate(/obj/item/hemostat)
+	var/list/brute_args = list("[OPERATION_BRUTE_HEAL]" = 5, "[OPERATION_BRUTE_MULTIPLIER]" = 0.07)
+	var/list/burn_args = list("[OPERATION_BURN_HEAL]" = 5, "[OPERATION_BURN_MULTIPLIER]" = 0.07)
 
 	// Test that tending wounds actually lowers damage
-	var/datum/surgery_step/heal/brute/basic/basic_brute_heal = new
-	basic_brute_heal.success(user, patient, BODY_ZONE_CHEST)
+	var/datum/surgery_operation/basic/tend_wounds/surgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	UNLINT(surgery.success(patient, user, hemostat, brute_args))
 	TEST_ASSERT(patient.getBruteLoss() < 100, "Tending brute wounds didn't lower brute damage ([patient.getBruteLoss()])")
 
-	var/datum/surgery_step/heal/burn/basic/basic_burn_heal = new
-	basic_burn_heal.success(user, patient, BODY_ZONE_CHEST)
+	UNLINT(surgery.success(patient, user, hemostat, burn_args))
 	TEST_ASSERT(patient.getFireLoss() < 100, "Tending burn wounds didn't lower burn damage ([patient.getFireLoss()])")
 
 	// Test that wearing clothing lowers heal amount
@@ -127,7 +149,42 @@
 	clothed_patient.equipOutfit(/datum/outfit/job/doctor, TRUE)
 	clothed_patient.take_overall_damage(100)
 
-	basic_brute_heal.success(user, naked_patient, BODY_ZONE_CHEST)
-	basic_brute_heal.success(user, clothed_patient, BODY_ZONE_CHEST)
+	UNLINT(surgery.success(naked_patient, user, hemostat, brute_args))
+	UNLINT(surgery.success(clothed_patient, user, hemostat, brute_args))
 
 	TEST_ASSERT(naked_patient.getBruteLoss() < clothed_patient.getBruteLoss(), "Naked patient did not heal more from wounds tending than a clothed patient")
+
+/// Checks all operations have a name and description
+/datum/unit_test/verify_surgery_setup
+
+/datum/unit_test/verify_surgery_setup/Run()
+	for(var/datum/surgery_operation/operation as anything in GLOB.operations.get_instances_from(subtypesof(/datum/surgery_operation), filter_replaced = FALSE))
+		if(isnull(operation.name))
+			TEST_FAIL("Surgery operation [operation.type] has no name set")
+		if(isnull(operation.desc))
+			TEST_FAIL("Surgery operation [operation.type] has no description set")
+
+/// Checks only the incision is offered on a fresh patient
+/datum/unit_test/incision_check
+
+/datum/unit_test/incision_check/Run()
+	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent)
+	var/mob/living/carbon/human/surgeon = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/scalpel/scalpel = allocate(/obj/item/scalpel)
+	var/obj/item/bodypart/chest/chest = patient.get_bodypart(BODY_ZONE_CHEST)
+
+	ADD_TRAIT(patient, TRAIT_READY_TO_OPERATE, TRAIT_SOURCE_UNIT_TESTS)
+	ADD_TRAIT(chest, TRAIT_READY_TO_OPERATE, TRAIT_SOURCE_UNIT_TESTS)
+	surgeon.put_in_active_hand(scalpel)
+
+	var/list/operations = surgeon.get_available_operations(patient, scalpel, BODY_ZONE_CHEST)
+	TEST_ASSERT_EQUAL(length(operations), 0, "Surgery operations were available on a standing patient")
+
+	patient.set_body_position(LYING_DOWN)
+	operations = surgeon.get_available_operations(patient, scalpel, BODY_ZONE_CHEST)
+	TEST_ASSERT_EQUAL(length(operations), 1, "Expected only the incision on a fresh patient")
+
+	var/list/found_operation_data = operations[operations[1]]
+	var/datum/surgery_operation/operation = found_operation_data[1]
+	TEST_ASSERT_EQUAL(operation.type, /datum/surgery_operation/limb/incise_skin, "The available surgery operation was not the incision")
+	TEST_ASSERT_EQUAL(found_operation_data[2], chest, "The available surgery operation was not on the chest")

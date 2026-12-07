@@ -39,7 +39,7 @@
 	return length(patient.diseases) > 0
 
 /datum/surgery_operation/basic/viral_bonding/tool_check(obj/item/tool)
-	return tool.get_temperature() > 0
+	return tool.tool_behaviour == TOOL_CAUTERY || tool.get_temperature() > 0
 
 /datum/surgery_operation/basic/viral_bonding/on_preop(mob/living/patient, mob/living/surgeon, obj/item/tool, list/operation_args)
 	display_results(

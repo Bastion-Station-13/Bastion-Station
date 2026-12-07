@@ -90,6 +90,11 @@
 /mob/living/proc/get_available_operations(mob/living/patient, potential_tool = IMPLEMENT_HAND, operating_zone = zone_selected)
 	// List of typepaths of operations we *can* do
 	var/list/possible_operations = GLOB.operations.unlocked.Copy()
+	if(HAS_MIND_TRAIT(src, TRAIT_ALL_SURGERIES))
+		possible_operations |= GLOB.operations.locked
+	var/obj/machinery/computer/operating/operating_computer = locate_operating_computer(patient)
+	if(operating_computer)
+		possible_operations |= operating_computer.advanced_surgeries
 	// Signals can add operation types to the list to unlock special ones
 	SEND_SIGNAL(src, COMSIG_LIVING_OPERATING_ON, patient, possible_operations)
 	SEND_SIGNAL(patient, COMSIG_LIVING_BEING_OPERATED_ON, patient, possible_operations)
@@ -213,6 +218,23 @@
 		operations_info += "[radial_slice]: [operation.name] on [operating_on]"
 
 	to_chat(surgeon, boxed_message(span_info("Available surgeries:<br><hr>[jointext(operations_info, "<br>")]")))
+
+/// Returns the powered operating computer linked to the table or stasis bed under the target
+/proc/locate_operating_computer(atom/movable/operating_on)
+	var/turf/operating_turf = get_turf(operating_on)
+	if(isnull(operating_turf))
+		return null
+
+	var/obj/structure/table/optable/operating_table = locate() in operating_turf
+	var/obj/machinery/computer/operating/operating_computer = operating_table?.computer
+	if(isnull(operating_computer))
+		var/obj/machinery/stasis/stasis_bed = locate() in operating_turf
+		operating_computer = stasis_bed?.op_computer
+
+	if(isnull(operating_computer) || (operating_computer.machine_stat & (NOPOWER|BROKEN)))
+		return null
+
+	return operating_computer
 
 /// Takes a target zone and returns a list of readable surgery states for that zone.
 /// Example output may be list("Skin is cut", "Blood vessels are unclamped", "Bone is sawed")
@@ -965,21 +987,6 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 /// For example in limb surgeries this would return the mob the limb is attached to.
 /datum/surgery_operation/proc/get_patient(atom/movable/operating_on) as /mob/living
 	return operating_on
-
-/// Helper for getting an operating compupter the patient is linked to
-/datum/surgery_operation/proc/locate_operating_computer(atom/movable/operating_on)
-	SHOULD_NOT_OVERRIDE(TRUE)
-	var/turf/operating_turf = get_turf(operating_on)
-	if(isnull(operating_turf))
-		return null
-
-	var/obj/structure/table/optable/operating_table = locate() in operating_turf
-	var/obj/machinery/computer/operating/operating_computer = operating_table?.computer
-
-	if(isnull(operating_computer) || (operating_computer.machine_stat & (NOPOWER|BROKEN)))
-		return null
-
-	return operating_computer
 
 /**
  * Called when the operation initiates

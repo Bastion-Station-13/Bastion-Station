@@ -823,8 +823,7 @@ Basically, we fill the time between now and 2s from now with hands based off the
 	if(!(methods & (TOUCH|VAPOR|PATCH)))
 		return
 
-	for(var/datum/surgery/surgery as anything in exposed_carbon.surgeries)
-		surgery.speed_modifier = max(0.3, surgery.speed_modifier)
+	exposed_carbon.add_surgery_speed_mod(SURGERY_SPEED_MOD_STERILIZED, 1 / 1.3, min(reac_volume * 1 MINUTES, 5 MINUTES))
 
 /datum/reagent/inverse/krokodil/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, times_fired)
 	. = ..()

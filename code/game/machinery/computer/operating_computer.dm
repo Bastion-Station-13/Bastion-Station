@@ -121,11 +121,11 @@
 /obj/machinery/computer/operating/ui_data(mob/user)
 	var/list/data = list()
 	var/list/all_surgeries = list()
-	for(var/datum/surgery/surgeries as anything in advanced_surgeries)
-		var/list/surgery = list()
-		surgery["name"] = initial(surgeries.name)
-		surgery["desc"] = initial(surgeries.desc)
-		all_surgeries += list(surgery)
+	for(var/datum/surgery_operation/operation as anything in GLOB.operations.get_instances_from(advanced_surgeries))
+		all_surgeries += list(list(
+			"name" = operation.rnd_name || capitalize(operation.name),
+			"desc" = operation.rnd_desc || operation.desc,
+		))
 	data["surgeries"] = all_surgeries
 
 	//If there's no patient just hop to it yeah?
@@ -169,27 +169,6 @@
 	data["patient"]["fireLoss"] = patient.getFireLoss()
 	data["patient"]["toxLoss"] = patient.getToxLoss()
 	data["patient"]["oxyLoss"] = patient.getOxyLoss()
-	data["procedures"] = list()
-	if(patient.surgeries.len)
-		for(var/datum/surgery/procedure in patient.surgeries)
-			var/datum/surgery_step/surgery_step = procedure.get_surgery_step()
-			var/chems_needed = surgery_step.get_chem_list()
-			var/alternative_step
-			var/alt_chems_needed = ""
-			if(surgery_step.repeatable)
-				var/datum/surgery_step/next_step = procedure.get_surgery_next_step()
-				if(next_step)
-					alternative_step = capitalize(next_step.name)
-					alt_chems_needed = next_step.get_chem_list()
-				else
-					alternative_step = "Finish operation"
-			data["procedures"] += list(list(
-				"name" = capitalize("[parse_zone(procedure.location)] [procedure.name]"),
-				"next_step" = capitalize(surgery_step.name),
-				"chems_needed" = chems_needed,
-				"alternative_step" = alternative_step,
-				"alt_chems_needed" = alt_chems_needed
-			))
 	return data
 
 /obj/machinery/computer/operating/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)

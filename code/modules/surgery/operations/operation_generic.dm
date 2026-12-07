@@ -175,7 +175,7 @@
 		var/obj/item/gun/energy/laser/lasergun = tool
 		return lasergun.cell?.charge > 0
 
-	return tool.get_temperature() > 0
+	return tool.tool_behaviour == TOOL_CAUTERY || tool.get_temperature() > 0
 
 /datum/surgery_operation/limb/close_skin/on_preop(obj/item/bodypart/limb, mob/living/surgeon, obj/item/tool, list/operation_args)
 	display_results(
@@ -190,7 +190,7 @@
 /datum/surgery_operation/limb/close_skin/on_success(obj/item/bodypart/limb, mob/living/surgeon, obj/item/tool, list/operation_args)
 	. = ..()
 	if(LIMB_HAS_SURGERY_STATE(limb, SURGERY_BONE_SAWED))
-		limb.heal_damage(40)
+		limb.heal_damage(90)
 	limb.remove_surgical_state(ALL_SURGERY_STATES_UNSET_ON_CLOSE)
 
 /datum/surgery_operation/limb/close_skin/abductor
@@ -391,7 +391,7 @@
 /datum/surgery_operation/limb/fix_bones/on_success(obj/item/bodypart/limb)
 	. = ..()
 	limb.remove_surgical_state(SURGERY_BONE_SAWED|SURGERY_BONE_DRILLED)
-	limb.heal_damage(40)
+	limb.heal_damage(90)
 
 /datum/surgery_operation/limb/drill_bones
 	name = "drill limb bone"

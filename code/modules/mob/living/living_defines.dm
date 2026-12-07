@@ -92,11 +92,7 @@
 	var/incorporeal_move = FALSE
 
 	var/list/quirks = list()
-	///a list of surgery datums. generally empty, they're added when the player wants them.
-	var/list/surgeries = list()
-	///Mob specific surgery speed modifier
-	var/mob_surgery_speed_mod = 1
-	/// Lazylist of surgery speed modifiers - id to number - 2 = 2x faster, 0.5x = 0.5x slower
+	/// Lazylist of surgery speed modifiers - id to number - 2 = takes twice as long, 0.5 = takes half as long
 	var/list/mob_surgery_speed_mods
 
 	/// Used by [living/Bump()][/mob/living/proc/Bump] and [living/PushAM()][/mob/living/proc/PushAM] to prevent potential infinite loop.

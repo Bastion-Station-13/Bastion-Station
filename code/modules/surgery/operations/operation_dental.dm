@@ -109,3 +109,17 @@
 		span_notice("[surgeon] carefully removes [yoinked] from [limb.owner]'s [limb.plaintext_zone]."),
 		span_notice("[surgeon] carefully removes something from [limb.owner]'s [limb.plaintext_zone]."),
 	)
+
+/datum/action/item_action/hands_free/activate_pill
+	name = "Activate Pill"
+
+/datum/action/item_action/hands_free/activate_pill/Trigger(trigger_flags)
+	if(!..())
+		return FALSE
+	var/obj/item/item_target = target
+	to_chat(owner, span_notice("You grit your teeth and burst the implanted [item_target.name]!"))
+	owner.log_message("swallowed an implanted pill, [target]", LOG_ATTACK)
+	if(item_target.reagents.total_volume)
+		item_target.reagents.trans_to(owner, item_target.reagents.total_volume, transferred_by = owner, methods = INGEST)
+	qdel(target)
+	return TRUE

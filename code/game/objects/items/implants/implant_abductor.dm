@@ -25,7 +25,13 @@
 		return FALSE
 
 	link_pad()
+	RegisterSignal(target, COMSIG_LIVING_OPERATING_ON, PROC_REF(add_abductor_surgeries), override = TRUE)
 	return TRUE
+
+/obj/item/implant/abductor/removed(mob/living/source, silent = FALSE, special = 0)
+	. = ..()
+	if(.)
+		UnregisterSignal(source, COMSIG_LIVING_OPERATING_ON)
 
 /**
  * Manages the process of linking a recall implant to an abductor pad

@@ -208,7 +208,7 @@
 	var/obj/item/borg/apparatus/organ_storage/storage = istype(tool, /obj/item/borg/apparatus/organ_storage) ? tool : null
 	if(isnull(storage))
 		surgeon.temporarilyRemoveItemFromInventory(organ, TRUE)
-	if(!organ.Insert(limb.owner))
+	if(!insert_organ(organ, limb.owner))
 		organ.forceMove(limb.owner.drop_location())
 		return
 	if(storage)
@@ -223,6 +223,9 @@
 		span_notice("[surgeon] successfully inserts something into [limb.owner]'s [limb.plaintext_zone]."),
 	)
 	display_pain(limb.owner, "Your [limb.plaintext_zone] throbs with pain as your new [organ.name] comes to life!")
+
+/datum/surgery_operation/limb/organ_manipulation/proc/insert_organ(obj/item/organ/organ, mob/living/carbon/patient)
+	return organ.Insert(patient)
 
 /datum/surgery_operation/limb/organ_manipulation/internal
 	name = "internal organ manipulation"
@@ -265,6 +268,11 @@
 
 /datum/surgery_operation/limb/organ_manipulation/internal/abductor/organ_check(obj/item/bodypart/limb, obj/item/organ/organ)
 	return (organ.slot == ORGAN_SLOT_HEART) || ..() // Hearts can always be removed, it doesn't check for bone state
+
+/datum/surgery_operation/limb/organ_manipulation/internal/abductor/insert_organ(obj/item/organ/organ, mob/living/carbon/patient)
+	if(istype(organ, /obj/item/organ/internal/heart/gland))
+		return organ.Insert(patient, 2)
+	return ..()
 
 // All external organ manipulation requires bones sawed
 /datum/surgery_operation/limb/organ_manipulation/external

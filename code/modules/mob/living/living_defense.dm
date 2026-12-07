@@ -443,13 +443,8 @@
 	if(.)
 		return TRUE
 
-	for(var/datum/surgery/operations as anything in surgeries)
-		if(user.istate & ISTATE_HARM)
-			break
-		if(IS_IN_INVALID_SURGICAL_POSITION(src, operations))
-			continue
-		if(operations.next_step(user, modifiers))
-			return TRUE
+	if(!(user.istate & ISTATE_HARM) && HAS_TRAIT(src, TRAIT_READY_TO_OPERATE) && user.perform_surgery(src, IMPLEMENT_HAND, user.istate & ISTATE_SECONDARY))
+		return TRUE
 
 	var/martial_result = user.apply_martial_art(src, modifiers)
 	if (martial_result != MARTIAL_ATTACK_INVALID)

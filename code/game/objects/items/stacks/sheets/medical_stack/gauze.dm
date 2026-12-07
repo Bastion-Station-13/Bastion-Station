@@ -151,6 +151,8 @@
 	custom_price = PAYCHECK_CREW * 2
 	absorption_rate = 0.125
 	absorption_capacity = 4
+	sanitization = 3
+	flesh_regeneration = 5
 	splint_factor = 0.7
 	burn_cleanliness_bonus = 0.35
 	merge_type = /obj/item/stack/medical/gauze
@@ -330,8 +332,8 @@
 	limb.apply_gauze(src)
 	if(wound_sanitization || wound_flesh_regeneration)
 		for(var/datum/wound/burn/flesh/wound in limb.wounds)
-			wound.sanitization += wound_sanitization
-			wound.flesh_healing += wound_flesh_regeneration
+			wound.sanitization += wound_sanitization * (wound.infestation > 0.1 ? 0.2 : 1)
+			wound.flesh_healing += wound_flesh_regeneration * (wound.infestation > 0.1 ? 0 : 1)
 			break
 	return TRUE
 
@@ -371,6 +373,8 @@
 	self_delay = 6 SECONDS
 	other_delay = 3 SECONDS
 	splint_factor = 0.85
+	sanitization = 1
+	flesh_regeneration = 3
 	burn_cleanliness_bonus = 0.7
 	absorption_rate = 0.075
 	absorption_capacity = 2
