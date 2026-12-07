@@ -13,6 +13,10 @@
 	ui_name = "AntagInfoNinja"
 	default_custom_objective = "Destroy vital station infrastructure, without being seen."
 	antag_count_points = 18
+<<<<<<< HEAD
+=======
+	desensitized_modifier = DESENSITIZED_THRESHOLD * 0.2
+>>>>>>> f827f348a (Ninjas don't care about people dying (#13254))
 	///Whether or not this ninja will obtain objectives
 	var/give_objectives = TRUE
 	///Whether or not this ninja receives the standard equipment
