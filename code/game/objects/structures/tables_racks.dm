@@ -807,6 +807,7 @@
 /obj/structure/table/optable/Destroy()
 	if(computer && computer.table == src)
 		computer.table = null
+		computer.swap_patient(patient, null)
 	patient = null
 	QDEL_NULL(air_tank)
 	if (breath_mask?.loc == src)
@@ -912,6 +913,7 @@
 		if (patient.external && patient.external == air_tank)
 			patient.close_externals()
 
+	computer?.swap_patient(patient, new_patient)
 	patient = new_patient
 	update_appearance()
 	if (!patient)

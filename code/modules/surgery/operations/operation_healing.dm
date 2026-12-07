@@ -137,7 +137,7 @@
 	for(var/obj/machinery/computer/computer in range(2, patient))
 		if(istype(computer, /obj/machinery/computer/operating))
 			var/obj/machinery/computer/operating/operating_computer = computer
-			if(operating_computer.table?.patient == patient)
+			if(operating_computer.get_patient() == patient)
 				return TRUE
 		if(istype(computer, /obj/machinery/computer/vitals_reader))
 			var/obj/machinery/computer/vitals_reader/vitals_reader = computer
