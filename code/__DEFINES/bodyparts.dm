@@ -35,6 +35,10 @@
 #define SURGERY_PROSTHETIC_UNSECURED (1<<8)
 /// Used for cavity implants
 #define SURGERY_CAVITY_WIDENED (1<<9)
+/// Used in synthetic surgery: The protective panels are pried off
+#define SURGERY_PLATING_PRIED (1<<10)
+/// Used in synthetic surgery: The inner panels are sliced out
+#define SURGERY_PLATING_CUT (1<<11)
 
 DEFINE_BITFIELD(surgery_state, list(
 	"SKIN CUT" = SURGERY_SKIN_CUT,
@@ -47,6 +51,8 @@ DEFINE_BITFIELD(surgery_state, list(
 	"PLASTIC APPLIED" = SURGERY_PLASTIC_APPLIED,
 	"PROSTHETIC UNSECURED" = SURGERY_PROSTHETIC_UNSECURED,
 	"CAVITY OPENED" = SURGERY_CAVITY_WIDENED,
+	"PLATING PRIED" = SURGERY_PLATING_PRIED,
+	"PLATING CUT" = SURGERY_PLATING_CUT,
 ))
 
 /// For use in translating bitfield to human readable strings. Keep in the correct order!
@@ -61,6 +67,8 @@ DEFINE_BITFIELD(surgery_state, list(
 	"Plastic is applied" = SURGERY_PLASTIC_APPLIED, \
 	"Prosthetic is unsecured" = SURGERY_PROSTHETIC_UNSECURED, \
 	"Cavity is opened wide" = SURGERY_CAVITY_WIDENED, \
+	"Plating is pried off" = SURGERY_PLATING_PRIED, \
+	"Inner plating is sliced" = SURGERY_PLATING_CUT, \
 )
 
 /// For use in translating bitfield to steps required for surgery. Keep in the correct order!
@@ -75,6 +83,8 @@ DEFINE_BITFIELD(surgery_state, list(
 	"plastic [must_must_not] be applied" = SURGERY_PLASTIC_APPLIED, \
 	"the prosthetic [must_must_not] be unsecured" = SURGERY_PROSTHETIC_UNSECURED, \
 	"the chest cavity [must_must_not] be opened wide" = SURGERY_CAVITY_WIDENED, \
+	"the plating [must_must_not] be pried off" = SURGERY_PLATING_PRIED, \
+	"the inner plating [must_must_not] be sliced" = SURGERY_PLATING_CUT, \
 )
 
 // Yes these are glorified bitflag manipulation macros, they're meant to make reading surgical operations a bit easier
@@ -97,7 +107,7 @@ DEFINE_BITFIELD(surgery_state, list(
 #define ALL_SURGERY_ORGAN_STATES (SURGERY_ORGANS_CUT)
 
 /// These states are automatically cleared when the surgery is closed for ease of use
-#define ALL_SURGERY_STATES_UNSET_ON_CLOSE (ALL_SURGERY_SKIN_STATES|ALL_SURGERY_VESSEL_STATES|ALL_SURGERY_BONE_STATES|ALL_SURGERY_ORGAN_STATES|SURGERY_CAVITY_WIDENED)
+#define ALL_SURGERY_STATES_UNSET_ON_CLOSE (ALL_SURGERY_SKIN_STATES|ALL_SURGERY_VESSEL_STATES|ALL_SURGERY_BONE_STATES|ALL_SURGERY_ORGAN_STATES|SURGERY_CAVITY_WIDENED|SURGERY_PLATING_PRIED|SURGERY_PLATING_CUT)
 /// Surgery state required for a limb with a certain zone to... be... fished... in...
 #define ALL_SURGERY_FISH_STATES(for_zone) (SURGERY_SKIN_OPEN|SURGERY_ORGANS_CUT|(for_zone == BODY_ZONE_CHEST ? SURGERY_BONE_SAWED : NONE))
 

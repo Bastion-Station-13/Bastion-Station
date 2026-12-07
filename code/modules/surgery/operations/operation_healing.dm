@@ -19,7 +19,7 @@
 	success_sound = 'sound/items/handling/surgery/retractor2.ogg'
 	failure_sound = 'sound/items/handling/surgery/organ2.ogg'
 	required_biotype = MOB_ORGANIC|MOB_HUMANOID
-	required_bodytype = NONE
+	required_bodytype = ~BODYTYPE_ROBOTIC
 	any_surgery_states_required = ALL_SURGERY_SKIN_STATES
 	replaced_by = /datum/surgery_operation/basic/tend_wounds/upgraded
 	/// Radial slice datums for every healing option we can provide

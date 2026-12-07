@@ -528,6 +528,60 @@
 	required_organ_flag = ORGAN_ROBOTIC
 	operation_flags = parent_type::operation_flags | OPERATION_MECHANIC
 
+/datum/surgery_operation/organ/repair/brain/mechanic/state_check(obj/item/organ/internal/brain/organ)
+	return !istype(organ, /obj/item/organ/internal/brain/synth)
+
+/datum/surgery_operation/organ/repair/splenorrhaphy
+	name = "cauterize damaged spleen"
+	rnd_name = "Splenorrhaphy (Spleen Surgery)"
+	desc = "Perform repairs to a patient's damaged spleen by cauterizing the damaged piece."
+	implements = list(
+		TOOL_CAUTERY = 1.05,
+		/obj/item/weldingtool = 1.8,
+		/obj/item/lighter = 2.85,
+	)
+	time = 5.2 SECONDS
+	preop_sound = 'sound/items/handling/surgery/scalpel1.ogg'
+	success_sound = 'sound/items/handling/surgery/organ1.ogg'
+	failure_sound = 'sound/items/handling/surgery/organ2.ogg'
+	target_type = /obj/item/organ/internal/spleen
+
+/datum/surgery_operation/organ/repair/splenorrhaphy/state_check(obj/item/organ/organ)
+	return organ.damage > 50 && !organ.operated
+
+/datum/surgery_operation/organ/repair/splenorrhaphy/on_preop(obj/item/organ/organ, mob/living/surgeon, obj/item/tool, list/operation_args)
+	display_results(
+		surgeon,
+		organ.owner,
+		span_notice("You begin to cauterize a damaged piece of [organ.owner]'s spleen..."),
+		span_notice("[surgeon] begins to make an incision in [organ.owner]."),
+		span_notice("[surgeon] begins to make an incision in [organ.owner]."),
+	)
+	display_pain(organ.owner, "Your abdomen burns in horrific stabbing pain!")
+
+/datum/surgery_operation/organ/repair/splenorrhaphy/on_success(obj/item/organ/organ, mob/living/surgeon, obj/item/tool, list/operation_args)
+	organ.set_organ_damage(10)
+	organ.operated = TRUE
+	display_results(
+		surgeon,
+		organ.owner,
+		span_notice("You successfully cauterize the damaged part of [organ.owner]'s spleen."),
+		span_notice("[surgeon] successfully cauterizes the damaged part of [organ.owner]'s spleen."),
+		span_notice("[surgeon] successfully cauterizes the damaged part of [organ.owner]'s spleen."),
+	)
+	display_pain(organ.owner, "The pain receeds slightly.")
+
+/datum/surgery_operation/organ/repair/splenorrhaphy/on_failure(obj/item/organ/organ, mob/living/surgeon, obj/item/tool, list/operation_args)
+	organ.apply_organ_damage(15)
+	display_results(
+		surgeon,
+		organ.owner,
+		span_warning("You burn an artery!! Woops!"),
+		span_warning("[surgeon] burns the wrong part of [organ.owner]'s spleen!"),
+		span_warning("[surgeon] burns the wrong part of [organ.owner]'s spleen!"),
+	)
+	display_pain(organ.owner, "You feel a sharp stab inside your abdomen!")
+
 /datum/surgery_operation/organ/repair/ears/mechanic
 	rnd_name = "Auditory Sensor Diagnostics (Ear surgery)"
 	required_organ_flag = ORGAN_ROBOTIC
