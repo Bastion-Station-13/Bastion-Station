@@ -235,11 +235,6 @@
 	ammo_type = /obj/item/ammo_casing/c46x30mm
 	max_ammo = 20
 
-/obj/item/ammo_box/c46x30mm/ap
-	name = "ammo box (4.6x30mm AP)"
-	ammo_type = /obj/item/ammo_casing/c46x30mm/ap
-
-
 /obj/item/ammo_box/c27_54cesarzowa
 	name = "ammo box (.27-54 Cesarzowa piercing)"
 	desc = "A box of .27-54 Cesarzowa piercing pistol rounds, holds eighteen cartridges."
@@ -549,11 +544,16 @@
 	max_ammo = 16
 
 /obj/item/ammo_box/advanced/s12gauge/incendiary
-	name = "incendiary Slug ammo box"
+	name = "incendiary slug ammo box"
 	desc = "A box of incendiary slug shells. These will ignite targets and leave a trail of fire behind them."
 	icon_state = "incendiary"
 	ammo_type = /obj/item/ammo_casing/shotgun/incendiary
 	max_ammo = 16
+
+/obj/item/ammo_box/advanced/s12gauge/incendiary/no_trail
+	name = "precision incendiary slug ammo box"
+	desc = "A box of incendiary slug shells. These will ignite targets, though a coating has been applied to prevent them from leaving a trail of fire."
+	ammo_type = /obj/item/ammo_casing/shotgun/incendiary/no_trail
 
 /obj/item/ammo_box/advanced/s12gauge/honkshot
 	name = "confetti Honkshot ammo box"

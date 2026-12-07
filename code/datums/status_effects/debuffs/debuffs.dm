@@ -56,7 +56,7 @@
 
 	// anti-drop logic (for shuttle dock or tripped)
 	if(prevent_drop)
-		for(var/obj/item/held_item in owner.held_items)
+		for(var/obj/item/held_item as anything in owner.get_held_items())
 			ADD_TRAIT(held_item, TRAIT_NODROP, TRAIT_STATUS_EFFECT(id))
 
 	// Apply floored trait so the mob falls over
@@ -67,7 +67,7 @@
 		addtimer(CALLBACK(src, PROC_REF(clear_prevent_drop)), 0)
 
 /datum/status_effect/incapacitating/knockdown/proc/clear_prevent_drop()
-	for(var/obj/item/held_item in owner.held_items)
+	for(var/obj/item/held_item as anything in owner.get_held_items())
 		REMOVE_TRAIT(held_item, TRAIT_NODROP, TRAIT_STATUS_EFFECT(id))
 
 /datum/status_effect/incapacitating/knockdown/on_remove()
@@ -181,6 +181,22 @@
 		tick_interval = STATUS_EFFECT_NO_TICK
 	else
 		ADD_TRAIT(owner, TRAIT_KNOCKEDOUT, TRAIT_STATUS_EFFECT(id))
+
+	// Taking a cozy nap in a bed makes us feel better
+	if((locate(/obj/structure/bed) in owner.loc))
+		var/coziness = 0
+		if(locate(/obj/item/bedsheet) in owner.loc)
+			coziness += 1
+		if(locate(/obj/item/pillow) in owner.loc)
+			coziness += 1
+		switch(coziness)
+			if(0)
+				owner.add_mood_event("nap", /datum/mood_event/nap)
+			if(1)
+				owner.add_mood_event("nap", /datum/mood_event/nap/cozy)
+			if(2)
+				owner.add_mood_event("nap", /datum/mood_event/nap/heavenly)
+
 	RegisterSignal(owner, SIGNAL_ADDTRAIT(TRAIT_SLEEPIMMUNE), PROC_REF(on_owner_insomniac))
 	RegisterSignal(owner, SIGNAL_REMOVETRAIT(TRAIT_SLEEPIMMUNE), PROC_REF(on_owner_sleepy))
 	RegisterSignal(owner, COMSIG_LIVING_DEATH, PROC_REF(on_owner_death))
@@ -344,7 +360,7 @@
 	alerttooltipstyle = "hisgrace"
 
 /datum/status_effect/his_wrath/tick()
-	for(var/obj/item/his_grace/HG in owner.held_items)
+	for(var/obj/item/his_grace/HG as anything in owner.get_held_items_of_type(/obj/item/his_grace))
 		qdel(src)
 		return
 	owner.adjustBruteLoss(0.1)
