@@ -71,8 +71,8 @@
 	display_results(
 		surgeon,
 		limb.owner,
-		span_notice("You alter [oldname]'s appearance completely, [limb.owner.p_they()] is now [newname]."),
-		span_notice("[surgeon] alters [oldname]'s appearance completely, [limb.owner.p_they()] is now [newname]!"),
+		span_notice("You alter [oldname]'s appearance completely, [limb.owner.p_they()] [limb.owner.p_are()] now [newname]."),
+		span_notice("[surgeon] alters [oldname]'s appearance completely, [limb.owner.p_they()] [limb.owner.p_are()] now [newname]!"),
 		span_notice("[surgeon] finishes the operation on [limb.owner]'s face."),
 	)
 	display_pain(limb.owner, "The pain fades, your face feels new and unfamiliar!")

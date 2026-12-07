@@ -390,7 +390,9 @@
 
 /datum/surgery_operation/limb/fix_bones/on_success(obj/item/bodypart/limb)
 	. = ..()
-	limb.remove_surgical_state(SURGERY_BONE_SAWED|SURGERY_BONE_DRILLED)
+	if(!LIMB_HAS_SKIN(limb))
+		limb.remove_surgical_state(ALL_SURGERY_STATES_UNSET_ON_CLOSE)
+	limb.remove_surgical_state(ALL_SURGERY_BONE_STATES)
 	limb.heal_damage(90)
 
 /datum/surgery_operation/limb/drill_bones

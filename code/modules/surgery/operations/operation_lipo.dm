@@ -67,6 +67,9 @@
 	var/removednutriment = limb.owner.nutrition
 	limb.owner.set_nutrition(NUTRITION_LEVEL_WELL_FED)
 	removednutriment -= NUTRITION_LEVEL_WELL_FED //whatever was removed goes into the meat
+	if(HAS_TRAIT_FROM(limb.owner, TRAIT_FAT, OBESITY))
+		to_chat(limb.owner, span_notice("You feel fit again!"))
+		REMOVE_TRAIT(limb.owner, TRAIT_FAT, OBESITY)
 
 	var/typeofmeat = /obj/item/food/meat/slab/human
 	if(limb.owner.flags_1 & HOLOGRAM_1)
