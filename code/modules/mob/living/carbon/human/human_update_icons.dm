@@ -474,6 +474,8 @@ There are several things that need to be remembered:
 		apply_height(head_overlay, UPPER_BODY)
 		overlays_standing[HEAD_LAYER] = head_overlay
 
+	update_worn_neck()
+
 	apply_overlay(HEAD_LAYER)
 	check_body_shape(BODYSHAPE_SNOUTED, ITEM_SLOT_HEAD)
 
@@ -1125,6 +1127,8 @@ generate/load female uniform sprites matching all previously decided variables
 			mask_icon = 'icons/effects/cut_96x48.dmi'
 		else if(icon_height == 64 && icon_width <= 64)
 			mask_icon = 'icons/effects/cut_64x64.dmi'
+		else if(icon_height == 32 && icon_width > 32 && icon_width <= 64) // like the 38 wide fish tail
+			mask_icon = 'icons/effects/cut_64x32.dmi'
 		else if(icon_height != 32 || icon_width > 32)
 			stack_trace("Bad dimensions (w[icon_width],h[icon_height]) for icon '[appearance.icon]'")
 

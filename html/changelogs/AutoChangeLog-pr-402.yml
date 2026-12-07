@@ -1,0 +1,5 @@
+author: "btcbuster"
+delete-after: True
+changes:
+  - rscadd: "Added more names to replace old monkestation ones"
+  - rscdel: "Removed old monkestation references."

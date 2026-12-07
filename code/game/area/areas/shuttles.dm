@@ -75,13 +75,20 @@
 
 /area/shuttle/hunter
 	name = "Hunter Shuttle"
-	static_lighting = FALSE
-	base_lighting_alpha = 255
+	requires_power = TRUE
+	area_limited_icon_smoothing = /area/shuttle/hunter
 
 /area/shuttle/hunter/russian
-	name = "Russian Cargo Hauler"
-	requires_power = TRUE
-	static_lighting = TRUE
+	name = "Russian Cargo Runner"
+
+/area/shuttle/hunter/spacepol
+	name = "Spacepol Cutter"
+
+/area/shuttle/hunter/bounty
+	name = "Bounty Hunter Frigate"
+
+/area/shuttle/hunter/psyker
+	name = "Psyker Ship"
 
 ////////////////////////////White Ship////////////////////////////
 
@@ -128,7 +135,7 @@
 	if(SSshuttle.arrivals?.mode == SHUTTLE_CALL)
 		var/atom/movable/screen/splash/Spl = new(null, null, boarder.client, TRUE)
 		Spl.Fade(TRUE)
-		boarder.playsound_local(get_turf(boarder), 'sound/announcer/duke/welcome/welcome2.ogg', 50) //MONKESTATION EDIT
+		boarder.playsound_local(get_turf(boarder), 'sound/announcer/default/welcome.ogg', 50)
 	boarder.update_parallax_teleport()
 
 

@@ -1,0 +1,5 @@
+author: "Mantlecrawler"
+delete-after: True
+changes:
+  - bugfix: "Signboards should work now"
+  - bugfix: "Disposal pipes should no longer leave a mystery clone of themselves when unwelded from the floor"
