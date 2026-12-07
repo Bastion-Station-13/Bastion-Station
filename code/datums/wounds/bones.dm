@@ -480,6 +480,8 @@
 
 /// Compound Fracture (Critical Blunt)
 /datum/wound/blunt/bone/critical
+	/// Tracks if a surgeon has reset the bone (part one of the surgical treatment process)
+	VAR_FINAL/reset = FALSE
 	name = "Compound Fracture"
 	undiagnosed_name = "Compound Fracture" // you can tell it's a compound fracture at a glance because of a skin breakage
 	desc = "Patient's bones have suffered multiple fractures, \

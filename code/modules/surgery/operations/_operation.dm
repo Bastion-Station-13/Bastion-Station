@@ -1,3 +1,4 @@
+
 /**
  * Attempts to perform a surgery with whatever tool is passed
  *
@@ -440,6 +441,11 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 	/// The default radial menu choice for this operation, lazily created on first use
 	/// Some subtypes won't have this set as they provide their own options
 	VAR_PRIVATE/datum/radial_menu_choice/main_option
+
+/datum/surgery_operation/New()
+	. = ..()
+	if(!(operation_flags & OPERATION_NO_SELF_SURGERY))
+		operation_flags |= OPERATION_SELF_OPERABLE
 
 /**
  * Checks to see if this operation can be performed
@@ -1209,6 +1215,13 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 /datum/surgery_operation/limb/get_patient(obj/item/bodypart/limb)
 	return limb.owner
 
+/// Returns the organs in this limb
+/obj/item/bodypart/proc/get_surgery_organs()
+	. = list()
+	for(var/obj/item/organ/organ as anything in owner?.organs)
+		if(deprecise_zone(organ.zone) == body_zone)
+			. += organ
+
 /obj/item/organ/proc/get_surgery_limb() as /obj/item/bodypart
 	return owner?.get_bodypart(deprecise_zone(zone))
 
@@ -1263,3 +1276,22 @@ GLOBAL_DATUM_INIT(operations, /datum/operation_holder, new)
 
 /datum/surgery_operation/organ/has_any_surgery_state(obj/item/organ/organ, state)
 	return LIMB_HAS_ANY_SURGERY_STATE(organ.get_surgery_limb(), state)
+
+GLOBAL_LIST_INIT(all_mechanical_tools, list(
+	TOOL_ANALYZER,
+	TOOL_CROWBAR,
+	TOOL_MULTITOOL,
+	TOOL_SCREWDRIVER,
+	TOOL_WELDER,
+	TOOL_WIRECUTTER,
+	TOOL_WRENCH,
+))
+
+GLOBAL_LIST_INIT(all_surgical_tools, list(
+	TOOL_BONESET,
+	TOOL_CAUTERY,
+	TOOL_HEMOSTAT,
+	TOOL_RETRACTOR,
+	TOOL_SAW,
+	TOOL_SCALPEL,
+))

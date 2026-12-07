@@ -130,6 +130,8 @@
 #define OPERATION_MECHANIC (1<<10)
 /// Hides the operation from autowiki generation
 #define OPERATION_NO_WIKI (1<<11)
+/// This operation cannot be performed on oneself
+#define OPERATION_NO_SELF_SURGERY (1<<12)
 
 DEFINE_BITFIELD(operation_flags, list(
 	"AFFECTS MOOD" = OPERATION_AFFECTS_MOOD,
