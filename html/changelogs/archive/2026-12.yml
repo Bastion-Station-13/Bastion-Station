@@ -45,3 +45,13 @@
 2026-12-05:
   Mantlecrawler:
   - sound: Mothroaches now share the same scream noise as moths
+2026-12-08:
+  Mantlecrawler:
+  - rscadd: Mothlet grenades now spawn mothroaches
+  - bugfix: Signboards should work now
+  - bugfix: Disposal pipes should no longer leave a mystery clone of themselves when
+      unwelded from the floor
+  btcbuster:
+  - balance: Buffed baseball bat, it now fits on your backpack slot.
+  - rscadd: Added more names to replace old monkestation ones
+  - rscdel: Removed old monkestation references.
