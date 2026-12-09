@@ -169,6 +169,7 @@
 		"boxcutter",
 		"cable_coil",
 		"cable_coil",
+		"cargotele",
 		"chicken_scanner",
 		"industrial_coil",
 		"crowbar",
