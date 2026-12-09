@@ -76,7 +76,12 @@ export const AntagInfoNightmare = (props) => {
                   Your twisted appendage. It will consume the light of what it
                   touches, be it victim or object. When unobstructed by bright
                   light, it&apos;ll lash out at anything dim in your vicinity,
+<<<<<<< HEAD
                   completely hiding you in the shadows.
+=======
+                  completely hiding you in the shadows. After 7 seconds of being
+                  in jaunt, stabbing a foe will stun them or do extra damage.
+>>>>>>> d42cd239 (update rspack + typescript, making tgui build MUCH faster (also useful in-game tgui crash reports) (#13304))
                 </LabeledList.Item>
               </LabeledList>
             </Section>

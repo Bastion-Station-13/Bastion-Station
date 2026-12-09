@@ -68,7 +68,11 @@ export const AtmosControlConsole = (props) => {
             )
           }
         >
+<<<<<<< HEAD
           {!!selectedChamber && !!selectedChamber.gasmix ? (
+=======
+          {selectedChamber?.gasmix ? (
+>>>>>>> d42cd239 (update rspack + typescript, making tgui build MUCH faster (also useful in-game tgui crash reports) (#13304))
             <GasmixParser
               gasmix={selectedChamber.gasmix}
               gasesOnClick={setActiveGasId}
