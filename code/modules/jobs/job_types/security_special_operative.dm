@@ -1,6 +1,6 @@
 /datum/job/security_special_operative
 	title = JOB_SECURITY_SPECIAL_OPERATIVE
-	description = "Reinforce station security during high-threat situations."
+	description = "Reinforce security with your cool gear. Rush in solo. Die and have your gear stolen."
 	var/midround_lock_round_start_time
 	auto_deadmin_role_flags = DEADMIN_POSITION_SECURITY
 	department_head = list(JOB_HEAD_OF_SECURITY)

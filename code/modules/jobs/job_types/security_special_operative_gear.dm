@@ -701,7 +701,7 @@
 	suit = /obj/item/clothing/suit/armor/vest/alt/sec
 	head = /obj/item/clothing/head/helmet/sec
 	back = /obj/item/mod/control/pre_equipped/security
-	belt = /obj/item/storage/belt/security
+	belt = /obj/item/storage/belt/security/full
 	ears = /obj/item/radio/headset/headset_sec/alt
 	glasses = /obj/item/clothing/glasses/hud/security/sunglasses
 	gloves = /obj/item/clothing/gloves/color/black/security
