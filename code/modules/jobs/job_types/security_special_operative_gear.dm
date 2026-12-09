@@ -15,8 +15,8 @@
 /obj/projectile/bullet/sso_herstal
 	name = "6.2mm bullet"
 	damage = 28
-	armour_penetration = 10
-	armour_ignorance = 10
+	armour_penetration = 20
+	armour_ignorance = 15
 	wound_bonus = 10
 	bare_wound_bonus = 10
 	embed_falloff_tile = -4

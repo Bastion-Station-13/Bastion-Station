@@ -1,6 +1,7 @@
 /datum/job/security_special_operative
 	title = JOB_SECURITY_SPECIAL_OPERATIVE
 	description = "Reinforce station security during high-threat situations."
+	var/midround_lock_round_start_time
 	auto_deadmin_role_flags = DEADMIN_POSITION_SECURITY
 	department_head = list(JOB_HEAD_OF_SECURITY)
 	faction = FACTION_STATION
@@ -23,7 +24,23 @@
 	antag_capacity_points = 3
 
 /datum/job/security_special_operative/special_check_latejoin(client/latejoin)
+	if(SSticker.round_start_time && midround_lock_round_start_time == SSticker.round_start_time)
+		return FALSE
 	return SSsecurity_level.get_current_level_as_number() >= SEC_LEVEL_RED
+
+/datum/antagonist/security_special_operative
+	name = "Security Special Operative"
+	job_rank = JOB_SECURITY_SPECIAL_OPERATIVE
+	antagpanel_category = "Security Special Operative"
+	ui_name = null
+	count_against_dynamic_roll_chance = FALSE
+
+/datum/antagonist/security_special_operative/greet()
+	to_chat(owner.current, span_boldnotice("You are a Security Special Operative, deployed to reinforce station security."))
+
+/datum/antagonist/security_special_operative/on_gain()
+	. = ..()
+	owner.special_role = JOB_SECURITY_SPECIAL_OPERATIVE
 
 /datum/outfit/job/security_special_operative
 	name = "Security Special Operative"
