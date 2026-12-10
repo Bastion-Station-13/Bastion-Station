@@ -4,7 +4,6 @@
 	star_colour = STARCOLOUR_ORANGESTAR
 	weight = 0
 	event_repetition_multiplier = 0.8
-	always_votable = TRUE
 	point_gains_multipliers = list(
 		EVENT_TRACK_MUNDANE = 1,
 		EVENT_TRACK_MODERATE = 1,
