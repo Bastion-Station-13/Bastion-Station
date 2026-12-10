@@ -55,3 +55,10 @@
   - balance: Buffed baseball bat, it now fits on your backpack slot.
   - rscadd: Added more names to replace old monkestation ones
   - rscdel: Removed old monkestation references.
+2026-12-10:
+  Aliceee2ch:
+  - map: Replaces the DIY teleporter in the library with a preset teleporter on Theseus.
+  HIDgamer:
+  - rscadd: Any normal or bulky sized item can be used as a prosthetic arm, instead
+      of just chainsaws.
+  - bugfix: Prosthetic item arms no longer stop you from ventcrawling
