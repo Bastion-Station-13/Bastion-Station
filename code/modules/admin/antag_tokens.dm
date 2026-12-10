@@ -50,9 +50,11 @@ ADMIN_VERB(adjust_players_antag_tokens, R_FUN, FALSE, "Adjust Antag Tokens", "Yo
 			message_admins("[key_name_admin(givermob)] adjusted the [tier] antag tokens of [key_name(c)] by [amount].")
 			BLACKBOX_LOG_ADMIN_VERB("Adjust Antag Tokens")
 			return
-	var/datum/json_savefile/savefile = new /datum/json_savefile("data/player_saves/[ckeytolookfor[1]]/[ckeytolookfor]/preferences.json")
-	if(!savefile)
+	var/path = "data/player_saves/[ckeytolookfor[1]]/[ckeytolookfor]/preferences.json"
+	if(!fexists(path))
 		to_chat(givermob, span_warning("Unable to fetch savefile for ckey!"))
+		return
+	var/datum/json_savefile/savefile = new /datum/json_savefile(path)
 	var/list/tokens = savefile.get_entry("saved_tokens", list("high_threat" = 0,"medium_threat" = 0,"low_threat" = 0,"event_tokens" = 0,"event_token_month" = 0,"donator" = 0,	"donator_token_month" = 0,))
 	var/listtier
 	switch(tier)
