@@ -28207,6 +28207,12 @@
 /obj/effect/landmark/start/hangover,
 /turf/open/floor/iron,
 /area/station/commons/fitness/recreation)
+"dGD" = (
+/obj/structure/chair/comfy/brown/ntr{
+	dir = 4
+	},
+/turf/open/floor/wood/large,
+/area/station/command/heads_quarters/blueshield)
 "dGR" = (
 /obj/structure/extinguisher_cabinet/directional/west,
 /obj/structure/chair{
@@ -121515,7 +121521,7 @@ xYB
 aAd
 aAd
 eGD
-xyZ
+dGD
 vdm
 aQK
 kAx

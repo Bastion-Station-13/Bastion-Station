@@ -229,6 +229,15 @@
 		overlays_from_child_procs = list(image('icons/obj/chairs.dmi', loc, "echair_over", pixel_x = -1))
 	. = ..()
 
+/obj/structure/chair/comfy/brown/ntr
+	name = "NTR chair"
+	desc = "The representative likes to just watch."
+
+/obj/structure/chair/comfy/brown/ntr/Initialize(mapload)
+	. = ..()
+
+	REGISTER_REQUIRED_MAP_ITEM(1, 1)
+
 /obj/structure/chair/comfy/shuttle/tactical
 	name = "tactical chair"
 
