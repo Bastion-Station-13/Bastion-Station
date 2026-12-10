@@ -1,4 +1,4 @@
-/mob/living/carbon/human/Initialize(mapload)
+/mob/living/carbon/human/Initialize(mapload, datum/species/species)
 	ASSIGN_GAME_VERB(src, /mob/living, mob_sleep)
 	add_verb(src, /mob/living/proc/toggle_resting)
 
@@ -8,7 +8,7 @@
 	// This needs to be called very very early in human init (before organs / species are created at the minimum)
 	setup_organless_effects()
 
-	create_dna()
+	create_dna(species)
 	dna.species.create_fresh_body(src)
 	setup_human_dna()
 
@@ -724,7 +724,16 @@
 	if(heal_flags & HEAL_NEGATIVE_MUTATIONS)
 		for(var/datum/mutation/existing_mutation in dna.mutations)
 			if(existing_mutation.quality != POSITIVE)
+<<<<<<< HEAD
 				dna.remove_mutation(existing_mutation.name, list(MUTATION_SOURCE_ACTIVATED, MUTATION_SOURCE_MUTATOR, MUTATION_SOURCE_TIMED_INJECTOR))
+=======
+				dna.remove_mutation(existing_mutation, GLOB.standard_mutation_sources)
+
+	if(heal_flags & HEAL_TEMP)
+		set_coretemperature(get_body_temp_normal(apply_change = FALSE))
+		heat_exposure_stacks = 0
+
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 	return ..()
 
 /mob/living/carbon/human/vomit(lost_nutrition = 10, blood = FALSE, stun = TRUE, distance = 1, message = TRUE, vomit_type = VOMIT_TOXIC, harm = TRUE, force = FALSE, purge_ratio = 0.1, knockdown = FALSE)
@@ -1021,10 +1030,8 @@
 	var/race = null
 	var/use_random_name = TRUE
 
-/mob/living/carbon/human/species/create_dna()
-	dna = new /datum/dna(src)
-	if (!isnull(race))
-		dna.species = new race
+/mob/living/carbon/human/species/create_dna(datum/species/species)
+	..(race) //Kind of shit but I'm brainfarting how to do this better right now.
 
 /mob/living/carbon/human/species/set_species(datum/species/mrace, icon_update, pref_load)
 	. = ..()
@@ -1148,6 +1155,38 @@
 /mob/living/carbon/human/species/ethereal
 	race = /datum/species/ethereal
 
+<<<<<<< HEAD
+=======
+#define COLOR_AMP_DARKER 0.33
+
+/mob/living/carbon/human/species/cerulean
+	race = /datum/species/human/cerulean
+
+/mob/living/carbon/human/species/cerulean/set_species(datum/species/mrace, icon_update, pref_load)
+	. = ..()
+	dna.features[FEATURE_FRILLS] = /datum/sprite_accessory/frills/aquatic::name
+	dna.species.external_organs[/obj/item/organ/external/frills] = /datum/sprite_accessory/frills/aquatic::name
+	dna.species.regenerate_organs(src, excluded_zones = (GLOB.all_body_zones - BODY_ZONE_HEAD))
+
+/mob/living/carbon/human/species/cerulean/abyss/set_species(datum/species/mrace, icon_update, pref_load)
+	. = ..()
+	dna.features[FEATURE_TAIL_FISH_COLOR] = sanitize_hexcolor(rgb(
+		min(255, hex2num(copytext(copytext(dna.features[FEATURE_TAIL_FISH_COLOR], 2), 1, 3)) * COLOR_AMP_DARKER),
+		min(255, hex2num(copytext(copytext(dna.features[FEATURE_TAIL_FISH_COLOR], 2), 3, 5)) * COLOR_AMP_DARKER),
+		min(255, hex2num(copytext(copytext(dna.features[FEATURE_TAIL_FISH_COLOR], 2), 5, 7)) * COLOR_AMP_DARKER),
+	))
+	dna.features[FEATURE_HORNS] = /datum/sprite_accessory/horns/angler::name
+	dna.species.mutantlungs = /obj/item/organ/internal/lungs/fish/amphibious
+	dna.species.external_organs = list(
+		/obj/item/organ/external/tail/fish/cerulean/abyss = /datum/sprite_accessory/tails/fish/cerulean::name,
+		/obj/item/organ/external/horns = /datum/sprite_accessory/horns/angler::name,
+		/obj/item/organ/external/frills = /datum/sprite_accessory/frills/aquatic::name,
+	)
+	dna.species.regenerate_organs(src, excluded_zones = GLOB.limb_zones)
+
+#undef COLOR_AMP_DARKER
+
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 /mob/living/carbon/human/species/moth
 	race = /datum/species/moth
 
@@ -1172,6 +1211,22 @@
 /mob/living/carbon/human/species/skeleton/fragile
 	race = /datum/species/skeleton/fragile
 
+<<<<<<< HEAD
+=======
+/mob/living/carbon/human/species/skeleton/cerulean/set_species(datum/species/mrace, icon_update, pref_load)
+	. = ..()
+	for(var/zone in GLOB.leg_zones)
+		dna.species.bodypart_overrides -= zone
+	dna.features[FEATURE_TAIL_FISH_COLOR] = "#fee5ca"
+	dna.features[FEATURE_TAIL_FISH] = /datum/sprite_accessory/tails/fish/cerulean/skeleton::name
+	dna.features[FEATURE_FRILLS] = /datum/sprite_accessory/frills/aquatic::name
+	dna.species.external_organs[/obj/item/organ/external/tail/fish/cerulean/skeletal] = /datum/sprite_accessory/tails/fish/cerulean/skeleton::name
+	dna.species.external_organs[/obj/item/organ/external/frills] = /datum/sprite_accessory/frills/aquatic::name
+	dna.species.regenerate_organs(src)
+	if(has_gravity() && !buckled)
+		set_resting(TRUE, silent = TRUE, instant = TRUE)
+
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 /mob/living/carbon/human/species/snail
 	race = /datum/species/snail
 

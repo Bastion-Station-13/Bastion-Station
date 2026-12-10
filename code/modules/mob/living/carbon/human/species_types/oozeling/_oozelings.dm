@@ -68,6 +68,11 @@
 /datum/species/oozeling/on_species_gain(mob/living/carbon/slime, datum/species/old_species, pref_load)
 	. = ..()
 	RegisterSignal(slime, COMSIG_ATOM_EXPOSE_REAGENTS, PROC_REF(on_reagent_expose))
+<<<<<<< HEAD
+=======
+	RegisterSignal(slime, COMSIG_ATOM_ITEM_INTERACTION, PROC_REF(on_item_interaction))
+	RegisterSignal(slime, COMSIG_LIVING_LIFE, PROC_REF(on_life))
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 	for(var/action_type in default_actions + extra_actions)
 		var/datum/action/action = new action_type(src)
 		action.Grant(slime)
@@ -77,7 +82,11 @@
 		slime.set_nutrition(rand(NUTRITION_LEVEL_FED, NUTRITION_LEVEL_START_MAX))
 
 /datum/species/oozeling/on_species_loss(mob/living/carbon/human/former_slime, datum/species/new_species, pref_load)
+<<<<<<< HEAD
 	UnregisterSignal(former_slime, COMSIG_ATOM_EXPOSE_REAGENTS)
+=======
+	UnregisterSignal(former_slime, list(COMSIG_ATOM_EXPOSE_REAGENTS, COMSIG_ATOM_ITEM_INTERACTION, COMSIG_LIVING_LIFE))
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 	QDEL_LIST(actions_given)
 	. = ..()
 	former_slime.blood_volume = clamp(former_slime.blood_volume, BLOOD_VOLUME_SAFE, BLOOD_VOLUME_NORMAL)
@@ -97,9 +106,9 @@
 		if(findname(.))
 			. = .(gender, TRUE, lastname, ++attempts)
 
-/datum/species/oozeling/spec_life(mob/living/carbon/human/slime, seconds_per_tick, times_fired)
-	. = ..()
-	if(HAS_TRAIT(slime, TRAIT_GODMODE) || slime.blood_volume <= 0)
+/datum/species/oozeling/proc/on_life(mob/living/carbon/human/slime, seconds_per_tick, times_fired)
+	SIGNAL_HANDLER
+	if(HAS_TRAIT(slime, TRAIT_STASIS) || HAS_TRAIT(slime, TRAIT_GODMODE) || slime.blood_volume <= 0)
 		return
 	if(!HAS_TRAIT(slime, TRAIT_NOHUNGER) && slime.nutrition <= NUTRITION_LEVEL_HUNGRY && !IS_BLOODSUCKER(slime)) // bloodsuckers have snowflake nutrition handling
 		spec_slime_hunger(slime, seconds_per_tick)

@@ -553,10 +553,6 @@
 	new_profile.socks = target.socks
 	new_profile.socks_color = target.socks_color //MONKESTATION EDIT
 
-	// Hair and facial hair gradients, alongside their colours.
-	new_profile.grad_style = LAZYLISTDUPLICATE(target.grad_style)
-	new_profile.grad_color = LAZYLISTDUPLICATE(target.grad_color)
-
 	// Grab skillchips they have
 	new_profile.skillchips = target.clone_skillchip_list(TRUE)
 
@@ -781,8 +777,12 @@
 	user.socks_color =chosen_profile.socks_color  //MONKESTATION EDIT
 	user.age = chosen_profile.age
 	user.physique = chosen_profile.physique
+<<<<<<< HEAD
 	user.grad_style = LAZYLISTDUPLICATE(chosen_profile.grad_style)
 	user.grad_color = LAZYLISTDUPLICATE(chosen_profile.grad_color)
+=======
+	user.mind?.set_level(/datum/skill/athletics, chosen_profile.athletics_level, silent = TRUE)
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 	chosen_dna.copy_dna(user.dna, COPY_DNA_SE|COPY_DNA_SPECIES)
 
@@ -948,10 +948,6 @@
 	var/physique
 	/// The quirks of the profile source.
 	var/list/quirks = list()
-	/// The hair and facial hair gradient styles of the profile source.
-	var/list/grad_style = list("None", "None")
-	/// The hair and facial hair gradient colours of the profile source.
-	var/list/grad_color = list(null, null)
 
 /datum/changeling_profile/Destroy()
 	qdel(dna)
@@ -989,8 +985,6 @@
 	new_profile.age = age
 	new_profile.physique = physique
 	new_profile.quirks = quirks.Copy()
-	new_profile.grad_style = LAZYLISTDUPLICATE(grad_style)
-	new_profile.grad_color = LAZYLISTDUPLICATE(grad_color)
 
 /datum/antagonist/changeling/roundend_report()
 	var/list/parts = list()
