@@ -1,4 +1,41 @@
 //MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aab" = (
+/obj/effect/turf_decal/bot,
+/obj/machinery/requests_console/auto_name/directional/north,
+/obj/machinery/quantumpad{
+	map_pad_id = "123tele";
+	map_pad_link_id = "321tele"
+	},
+/turf/open/floor/carpet/grimey,
+/area/station/service/library)
+"aac" = (
+/obj/machinery/power/apc/auto_name/directional/west,
+/obj/machinery/light/warm/directional/west{
+	light_outer_range = 8
+	},
+/obj/structure/cable,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/wood/large,
+/area/station/service/library/private)
+"aad" = (
+/obj/machinery/door/window/right/directional/north{
+	base_state = "left";
+	icon_state = "left";
+	name = "Library Desk Door";
+	req_access = list("library")
+	},
+/obj/structure/cable,
+/obj/machinery/firealarm/directional/west{
+	pixel_y = 3
+	},
+/obj/machinery/light_switch/directional/west{
+	pixel_y = -6
+	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/turf/open/floor/wood/large,
+/area/station/service/library/private)
 "aae" = (
 /obj/item/kirbyplants{
 	icon_state = "plant-22"
@@ -6,6 +43,15 @@
 /obj/effect/turf_decal/delivery,
 /turf/open/floor/iron,
 /area/station/hallway/secondary/entry)
+"aaf" = (
+/obj/effect/spawner/structure/window,
+/turf/open/floor/plating,
+/area/station/service/library/private)
+"aag" = (
+/obj/effect/turf_decal/bot,
+/obj/machinery/cassette_library,
+/turf/open/floor/wood,
+/area/station/service/library)
 "aah" = (
 /obj/structure/bed,
 /obj/item/bedsheet,
@@ -15,6 +61,18 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
 /turf/open/floor/iron,
 /area/station/security/brig)
+"aai" = (
+/obj/effect/spawner/structure/window,
+/turf/open/floor/plating,
+/area/station/service/library)
+"aaj" = (
+/obj/structure/disposalpipe/segment{
+	dir = 4;
+	invisibility = 101
+	},
+/obj/structure/cable,
+/turf/open/floor/wood,
+/area/station/service/library)
 "aak" = (
 /obj/effect/turf_decal/tile/neutral/half/contrasted{
 	dir = 4
@@ -34,6 +92,54 @@
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4,
 /turf/open/floor/carpet,
 /area/station/science/breakroom)
+"aam" = (
+/obj/machinery/door/airlock/public/glass{
+	name = "Library"
+	},
+/obj/effect/landmark/navigate_destination/library,
+/obj/machinery/door/firedoor,
+/obj/structure/disposalpipe/segment{
+	dir = 4;
+	invisibility = 101
+	},
+/obj/structure/cable,
+/turf/open/floor/wood,
+/area/station/service/library)
+"aan" = (
+/obj/effect/turf_decal/tile/darkest_green/half/contrasted{
+	dir = 8
+	},
+/obj/structure/disposalpipe/segment{
+	dir = 4;
+	invisibility = 101
+	},
+/obj/structure/cable,
+/turf/open/floor/iron,
+/area/station/hallway/primary/central/aft)
+"aao" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
+/obj/structure/disposalpipe/segment{
+	dir = 4;
+	invisibility = 101
+	},
+/obj/structure/cable,
+/turf/open/floor/iron,
+/area/station/hallway/primary/central/aft)
+"aaq" = (
+/obj/effect/turf_decal/trimline/darkest_green/filled/line{
+	dir = 1
+	},
+/obj/machinery/light/directional/north,
+/obj/effect/turf_decal/bot{
+	dir = 1
+	},
+/obj/machinery/quantumpad{
+	map_pad_id = "321tele";
+	map_pad_link_id = "123tele"
+	},
+/turf/open/floor/iron/dark,
+/area/station/service/library/upper)
 "aaB" = (
 /turf/open/floor/iron,
 /area/station/hallway/secondary/command)
@@ -13772,25 +13878,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/ai_monitored/turret_protected/aisat_interior)
-"edh" = (
-/obj/effect/turf_decal/trimline/darkest_green/filled/line{
-	dir = 1
-	},
-/obj/machinery/light/directional/north,
-/obj/effect/turf_decal/bot{
-	dir = 1
-	},
-/obj/item/mcobject/teleporter,
-/obj/item/mcobject/teleporter,
-/obj/item/mcobject/messaging/button,
-/obj/item/mcobject/messaging/button,
-/obj/structure/closet{
-	name = "warp network supplies"
-	},
-/obj/item/wrench,
-/obj/item/multitool,
-/turf/open/floor/iron/dark,
-/area/station/service/library/upper)
 "edl" = (
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 4
@@ -16332,16 +16419,6 @@
 /obj/effect/spawner/structure/window/reinforced,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
-"eUh" = (
-/obj/effect/turf_decal/tile/darkest_green/half/contrasted{
-	dir = 8
-	},
-/obj/structure/disposalpipe/segment{
-	dir = 4;
-	invisibility = 101
-	},
-/turf/open/floor/iron,
-/area/station/hallway/primary/central/aft)
 "eUi" = (
 /obj/effect/spawner/random/maintenance/three,
 /turf/open/floor/plating,
@@ -26885,18 +26962,6 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/station/ai_monitored/security/armory)
-"hWH" = (
-/obj/machinery/door/airlock/public/glass{
-	name = "Library"
-	},
-/obj/effect/landmark/navigate_destination/library,
-/obj/machinery/door/firedoor,
-/obj/structure/disposalpipe/segment{
-	dir = 4;
-	invisibility = 101
-	},
-/turf/open/floor/wood,
-/area/station/service/library)
 "hWJ" = (
 /obj/structure/transit_tube/curved/flipped{
 	dir = 1
@@ -37336,12 +37401,6 @@
 /obj/structure/cable,
 /turf/open/floor/iron,
 /area/station/maintenance/central)
-"kVu" = (
-/obj/effect/spawner/structure/window,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/turf/open/floor/plating,
-/area/station/service/library/private)
 "kVz" = (
 /obj/structure/table,
 /obj/item/stack/medical/mesh{
@@ -52678,13 +52737,6 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/medical/pathology)
-"pqO" = (
-/obj/structure/cable,
-/obj/effect/turf_decal/tile/darkest_green/half/contrasted{
-	dir = 8
-	},
-/turf/open/floor/iron,
-/area/station/hallway/primary/central/aft)
 "prb" = (
 /obj/structure/chair/office{
 	dir = 8
@@ -57854,15 +57906,6 @@
 /obj/structure/disposalpipe/segment,
 /turf/open/floor/iron,
 /area/station/security/brig)
-"qQd" = (
-/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
-/obj/structure/disposalpipe/segment{
-	dir = 4;
-	invisibility = 101
-	},
-/turf/open/floor/iron,
-/area/station/hallway/primary/central/aft)
 "qQn" = (
 /obj/machinery/power/port_gen/pacman/pre_loaded,
 /turf/open/floor/plating,
@@ -58160,11 +58203,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/general/visible,
 /turf/open/floor/circuit/telecomms/server,
 /area/station/science/server)
-"qTZ" = (
-/obj/effect/spawner/structure/window,
-/obj/structure/cable,
-/turf/open/floor/plating,
-/area/station/service/library)
 "qUa" = (
 /obj/effect/decal/cleanable/dirt,
 /obj/machinery/atmospherics/components/binary/pump/on{
@@ -63442,12 +63480,6 @@
 /obj/machinery/bouldertech/refinery,
 /turf/open/floor/iron,
 /area/station/cargo/miningfoundry)
-"svf" = (
-/obj/effect/turf_decal/bot,
-/obj/item/mcobject/teleporter,
-/obj/machinery/requests_console/auto_name/directional/north,
-/turf/open/floor/carpet/grimey,
-/area/station/service/library)
 "svn" = (
 /obj/effect/turf_decal/trimline/brown/filled/line,
 /obj/effect/turf_decal/trimline/brown/filled/line{
@@ -67349,22 +67381,6 @@
 /obj/machinery/door/firedoor,
 /turf/open/floor/plating,
 /area/station/security/courtroom)
-"tyv" = (
-/obj/machinery/door/window/right/directional/north{
-	base_state = "left";
-	icon_state = "left";
-	name = "Library Desk Door";
-	req_access = list("library")
-	},
-/obj/structure/cable,
-/obj/machinery/firealarm/directional/west{
-	pixel_y = 3
-	},
-/obj/machinery/light_switch/directional/west{
-	pixel_y = -6
-	},
-/turf/open/floor/wood/large,
-/area/station/service/library/private)
 "tyx" = (
 /obj/structure/closet/emcloset/anchored,
 /obj/effect/turf_decal/stripes/line{
@@ -78409,13 +78425,6 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/iron/white,
 /area/station/service/theater)
-"wKz" = (
-/obj/structure/disposalpipe/segment{
-	dir = 4;
-	invisibility = 101
-	},
-/turf/open/floor/wood,
-/area/station/service/library)
 "wKA" = (
 /obj/effect/turf_decal/bot,
 /obj/machinery/disposal/bin,
@@ -80251,14 +80260,6 @@
 /obj/structure/table/wood,
 /turf/open/floor/carpet,
 /area/station/command/meeting_room/council)
-"xii" = (
-/obj/machinery/power/apc/auto_name/directional/west,
-/obj/machinery/light/warm/directional/west{
-	light_outer_range = 8
-	},
-/obj/structure/cable,
-/turf/open/floor/wood/large,
-/area/station/service/library/private)
 "xio" = (
 /obj/effect/decal/cleanable/blood/oil/slippery,
 /turf/open/floor/plating,
@@ -81272,12 +81273,6 @@
 	},
 /turf/open/floor/iron/dark,
 /area/station/engineering/atmos)
-"xwz" = (
-/obj/effect/turf_decal/bot,
-/obj/structure/cable,
-/obj/machinery/cassette_library,
-/turf/open/floor/wood,
-/area/station/service/library)
 "xwE" = (
 /obj/structure/chair{
 	dir = 1
@@ -89982,7 +89977,7 @@ jns
 jns
 jns
 jns
-edh
+aaq
 gQd
 rOK
 fel
@@ -110658,8 +110653,8 @@ bwX
 bwX
 gck
 kdH
-tyv
-xii
+aad
+aac
 lTe
 jUu
 nNA
@@ -110915,7 +110910,7 @@ gzr
 iLO
 wqR
 vnu
-kVu
+aaf
 vth
 sOp
 jUu
@@ -111421,7 +111416,7 @@ cYm
 pTe
 ege
 vOY
-svf
+aab
 ifR
 iMW
 lQE
@@ -112195,8 +112190,8 @@ vOY
 uAA
 mud
 xMH
-wKz
-xwz
+aaj
+aag
 xGH
 qZs
 xvc
@@ -112452,8 +112447,8 @@ vOY
 aTQ
 aTQ
 aTQ
-hWH
-qTZ
+aam
+aai
 bCC
 aTQ
 aTQ
@@ -112709,8 +112704,8 @@ keF
 fgz
 kdF
 uxU
-eUh
-pqO
+aan
+kdF
 wbY
 lfN
 saP
@@ -112966,8 +112961,8 @@ eas
 eas
 eas
 eas
-qQd
-gAT
+aao
+eas
 rhL
 bvz
 rFR
