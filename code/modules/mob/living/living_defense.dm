@@ -90,6 +90,9 @@
 /mob/living/proc/is_pepper_proof(check_flags = ALL)
 	return null
 
+/mob/living/proc/is_location_accessible(location, excluded_slots = NONE)
+	return get_location_accessible(src, location, excluded_slots)
+
 /// Checks if the mob's ears (BOTH EARS, BOWMANS NEED NOT APPLY) are covered by something.
 /// Returns the atom covering the mob's ears, or null if their ears are uncovered.
 /mob/living/proc/is_ears_covered()
@@ -440,13 +443,8 @@
 	if(.)
 		return TRUE
 
-	for(var/datum/surgery/operations as anything in surgeries)
-		if(user.istate & ISTATE_HARM)
-			break
-		if(IS_IN_INVALID_SURGICAL_POSITION(src, operations))
-			continue
-		if(operations.next_step(user, modifiers))
-			return TRUE
+	if(!(user.istate & ISTATE_HARM) && HAS_TRAIT(src, TRAIT_READY_TO_OPERATE) && user.perform_surgery(src, IMPLEMENT_HAND, user.istate & ISTATE_SECONDARY))
+		return TRUE
 
 	var/martial_result = user.apply_martial_art(src, modifiers)
 	if (martial_result != MARTIAL_ATTACK_INVALID)

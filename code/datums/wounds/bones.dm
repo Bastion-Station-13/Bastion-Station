@@ -480,6 +480,8 @@
 
 /// Compound Fracture (Critical Blunt)
 /datum/wound/blunt/bone/critical
+	/// Tracks if a surgeon has reset the bone (part one of the surgical treatment process)
+	VAR_FINAL/reset = FALSE
 	name = "Compound Fracture"
 	undiagnosed_name = "Compound Fracture" // you can tell it's a compound fracture at a glance because of a skin breakage
 	desc = "Patient's bones have suffered multiple fractures, \
@@ -611,6 +613,9 @@
 	taped = TRUE
 	processes = TRUE
 	return TRUE
+
+/datum/wound/blunt/bone/item_can_treat(obj/item/potential_treater, mob/user)
+	return ..() && !HAS_TRAIT(limb, TRAIT_READY_TO_OPERATE)
 
 /datum/wound/blunt/bone/treat(obj/item/I, mob/user)
 	if(istype(I, /obj/item/stack/medical/bone_gel))
