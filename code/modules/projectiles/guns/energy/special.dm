@@ -415,6 +415,16 @@
 	/// The cooldown for regenning coins
 	COOLDOWN_DECLARE(coin_regen_cd)
 
+/obj/item/gun/energy/mothroach
+	name = "moth gun"
+	desc = "A weird moth-shaped thing that shoots mothroach cubes then rapidly salinates them, what is the point of this?"
+	ammo_type = list(/obj/item/ammo_casing/energy/mothroach)
+	pin = /obj/item/firing_pin
+	icon = 'bastionstation/icons/obj/weapons/guns/energy.dmi'
+	icon_state = "moth_gun"
+
+
+
 /obj/item/gun/energy/marksman_revolver/Initialize(mapload)
 	. = ..()
 	coin_count = max_coins
