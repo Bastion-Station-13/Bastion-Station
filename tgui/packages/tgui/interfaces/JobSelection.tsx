@@ -42,6 +42,9 @@ type Data = {
   selected_character?: string;
 };
 
+const SECURITY_SPECIAL_OPERATIVE_BACKGROUND =
+  'linear-gradient(90deg, #CB0000 50%, #1a6ab4 50%)';
+
 export const JobEntry: React.FC<{
   jobName: string;
   job: Job;
@@ -51,20 +54,28 @@ export const JobEntry: React.FC<{
   const jobName = data.jobName;
   const job = data.job;
   const department = data.department;
+  const isSecuritySpecialOperative =
+    jobName === 'Security Special Operative';
   const jobIcon = JOB2ICON[jobName] || null;
+  const buttonTextColor = isSecuritySpecialOperative
+    ? 'white'
+    : job.unavailable_reason
+      ? '#616161' // Dark grey font
+      : Color.fromHex(department.color).darken(90).toString();
   return (
     <Button
       fluid
       style={{
+        backgroundImage: isSecuritySpecialOperative
+          ? SECURITY_SPECIAL_OPERATIVE_BACKGROUND
+          : undefined,
         // Try not to think too hard about this one.
         backgroundColor: job.unavailable_reason
           ? '#949494' // Grey background
           : job.prioritized
             ? '#16fc0f' // Bright green background
             : Color.fromHex(department.color).darken(10).toString(),
-        color: job.unavailable_reason
-          ? '#616161' // Dark grey font
-          : Color.fromHex(department.color).darken(90).toString(),
+        color: buttonTextColor,
         fontSize: '1.1rem',
         cursor: job.unavailable_reason ? 'initial' : 'pointer',
       }}
