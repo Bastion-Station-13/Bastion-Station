@@ -1,0 +1,5 @@
+author: "JupiterJaeden"
+delete-after: True
+changes:
+  - rscadd: "Adds a very special chair for the NTR (nanotrasen representative)."
+  - map: "Updates the names of the curator radio satellite teleporters on Theseus to be more descriptive."
