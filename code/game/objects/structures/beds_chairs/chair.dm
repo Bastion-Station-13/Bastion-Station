@@ -232,10 +232,10 @@
 /obj/structure/chair/comfy/brown/ntr
 	name = "NTR chair"
 	desc = "The representative likes to just watch."
+	spawn_blacklisted = TRUE
 
 /obj/structure/chair/comfy/brown/ntr/Initialize(mapload)
 	. = ..()
-
 	REGISTER_REQUIRED_MAP_ITEM(1, 1)
 
 /obj/structure/chair/comfy/shuttle/tactical
