@@ -4771,6 +4771,7 @@
 #include "code\modules\events\shuttle_catastrophe.dm"
 #include "code\modules\events\shuttle_insurance.dm"
 #include "code\modules\events\spider_infestation.dm"
+#include "code\modules\events\sso_midround.dm"
 #include "code\modules\events\stray_cargo.dm"
 #include "code\modules\events\supermatter_surge.dm"
 #include "code\modules\events\tram_malfunction.dm"

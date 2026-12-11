@@ -11,6 +11,12 @@ SUBSYSTEM_DEF(sso_midround)
 	var/polling_for_sso = FALSE
 
 /datum/controller/subsystem/sso_midround/fire()
+	try_spawn()
+
+/datum/controller/subsystem/sso_midround/proc/force_spawn()
+	try_spawn(force = TRUE)
+
+/datum/controller/subsystem/sso_midround/proc/try_spawn(force = FALSE)
 	if(!SSticker.IsRoundInProgress())
 		return
 	if(polling_for_sso)
@@ -24,10 +30,13 @@ SUBSYSTEM_DEF(sso_midround)
 
 	var/list/crew_counts = count_crew()
 	var/chance = calculate_spawn_chance(crew_counts["dead"], crew_counts["total"], SSsecurity_level.get_current_level_as_number() >= SEC_LEVEL_RED)
-	if(chance <= 0 || !prob(chance))
+	if(!force && (chance <= 0 || !prob(chance)))
 		return
 
-	log_game("A midround Security Special Operative deployment has rolled at [chance]% chance.")
+	if(force)
+		log_game("An admin/gm has tried to force-spawn a Security Special Operative!")
+	else
+		log_game("A midround Security Special Operative deployment has rolled at [chance]% chance.")
 	polling_for_sso = TRUE
 	INVOKE_ASYNC(src, PROC_REF(poll_and_deploy), operative_job, SSticker.round_start_time)
 
