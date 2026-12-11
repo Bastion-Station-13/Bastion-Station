@@ -86,7 +86,74 @@
 #define DNA_MUTATION_BLOCKS 8
 #define DNA_UNIQUE_ENZYMES_LEN 32
 
+<<<<<<< HEAD
 ///flag for the transfer_flag argument from dna/proc/copy_dna(). This one makes it so the SE is copied too.
+=======
+//Features - No more magic strings
+//These can't just simply use dna block paths like identities, because there's keys that aren't tied to blocks
+
+// Block tied
+#define FEATURE_MUTANT_COLOR "mcolor"
+#define FEATURE_TAIL_FISH_COLOR "fish_tail_color"
+#define FEATURE_EARS "ears"
+#define FEATURE_TAIL_CAT "tail_cat"
+#define FEATURE_TAIL_LIZARD "tail_lizard"
+#define FEATURE_TAIL_FISH "fish_tail"
+#define FEATURE_SNOUT "snout"
+#define FEATURE_LIZARD_MARKINGS "marking_lizard"
+#define FEATURE_HORNS "horns"
+#define FEATURE_FRILLS "frills"
+#define FEATURE_SPINES "spines"
+#define FEATURE_MOTH_WINGS "moth_wings"
+#define FEATURE_MOTH_ANTENNAE "moth_antennae"
+#define FEATURE_MOTH_MARKINGS "moth_markings"
+#define FEATURE_MUSH_CAP "caps"
+#define FEATURE_POD_HAIR "pod_hair"
+#define FEATURE_ETHEREAL_COLOR "ethcolor"
+#define FEATURE_ARM_WINGS "arm_wings"
+#define FEATURE_EARS_AVIAN "ears_avian"
+#define FEATURE_TAIL_AVIAN "tail_avian"
+#define FEATURE_IPC_SCREEN "ipc_screen"
+
+// Other
+#define FEATURE_WINGS "wings"
+#define FEATURE_WINGS_OPEN "wingsopen"
+#define FEATURE_TAIL_MONKEY "tail_monkey"
+#define FEATURE_LEGS "legs"
+#define FEATURE_ARM_WINGS_OPEN "arm_wingsopen"
+#define FEATURE_TAIL_SHADEKIN "tail_shadekin"
+#define FEATURE_EARS_SHADEKIN "ears_shadekin"
+#define FEATURE_ETHEREAL_HORNS "ethereal_horns"
+#define FEATURE_ETHEREAL_TAIL "ethereal_tail"
+#define FEATURE_APID_ANTENNA "apid_antenna"
+#define FEATURE_APID_WINGS "apid_wings"
+#define FEATURE_IPC_ANTENNA "ipc_antenna"
+#define FEATURE_IPC_CHASSIS "ipc_chassis"
+#define FEATURE_ANIME_TOP "anime_top"
+#define FEATURE_ANIME_MIDDLE "anime_middle"
+#define FEATURE_ANIME_BOTTOM "anime_bottom"
+#define FEATURE_ANIME_HALO "anime_halo"
+#define FEATURE_ARACHNID_APPENDAGES "arachnid_appendages"
+#define FEATURE_ARACHNID_CHELICERAE "arachnid_chelicerae"
+#define FEATURE_GOBLIN_EARS "goblin_ears"
+#define FEATURE_GOBLIN_NOSE "goblin_nose"
+#define FEATURE_FLORAN_LEAVES "floran_leaves"
+#define FEATURE_SATYR_FLUFF "satyr_fluff"
+#define FEATURE_SATYR_TAIL "satyr_tail"
+#define FEATURE_SATYR_HORNS "satyr_horns"
+#define FEATURE_ONI_TAIL "oni_tail"
+#define FEATURE_ONI_WINGS "oni_wings"
+#define FEATURE_ONI_HORNS "oni_horns"
+#define FEATURE_FUR "fur"
+#define FEATURE_HEADSHOT "headshot"
+#define FEATURE_ANIME_COLOR "animecolor"
+#define FEATURE_ANIME_HALO_COLOR "animehalocolor"
+#define FEATURE_ORIGINAL_MOTH_WINGS "original_moth_wings"
+#define FEATURE_ORIGINAL_MOTH_ANTENNAE "original_moth_antennae"
+
+// flag for the transfer_flag argument from dna/proc/copy_dna().
+/// Copies SE (mob's innate mutations)
+>>>>>>> 1e7b81b3 (Character Art/Headshots (#12958))
 #define COPY_DNA_SE (1<<0)
 ///flag for the transfer_flag argument from dna/proc/copy_dna(). This one copies the species.
 #define COPY_DNA_SPECIES (1<<1)
