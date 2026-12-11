@@ -427,7 +427,7 @@
 	projectile_type = /obj/projectile/energy/security_special_operative/debilitating
 	fire_sound = 'sound/items/weapons/gun/hmg/hmg.ogg'
 	firing_effect_type = null
-	e_cost = STANDARD_CELL_CHARGE * 0.65
+	e_cost = STANDARD_CELL_CHARGE * 0.5
 	harmful = FALSE
 
 /obj/item/ammo_casing/energy/disabler/security_special_operative/transverse

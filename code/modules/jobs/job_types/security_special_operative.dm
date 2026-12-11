@@ -28,6 +28,14 @@
 		return FALSE
 	return SSsecurity_level.get_current_level_as_number() >= SEC_LEVEL_RED
 
+/datum/job/security_special_operative/after_latejoin_spawn(mob/living/spawning)
+	. = ..()
+	if(!ishuman(spawning))
+		return
+
+	var/operative_alias = spawning.client?.prefs?.read_preference(/datum/preference/name/operative_alias) || pick(GLOB.operative_aliases)
+	spawning.fully_replace_character_name(spawning.real_name, "Operative [operative_alias]")
+
 /datum/antagonist/security_special_operative
 	name = "Security Special Operative"
 	job_rank = JOB_SECURITY_SPECIAL_OPERATIVE
