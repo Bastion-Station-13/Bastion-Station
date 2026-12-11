@@ -42,6 +42,18 @@
 			return ITEM_INTERACT_SUCCESS
 	return .
 
+<<<<<<< HEAD
+=======
+/// Keeps us flying through whatever we just hit, at the same speed, for the rest of the throw
+/mob/living/carbon/proc/fly_past(atom/hit_atom, datum/thrownthing/flight)
+	var/fly_dir = get_dir(flight.starting_turf, hit_atom) || flight.init_dir
+	var/range = max(flight.maxrange - flight.dist_travelled, 1) + 2
+	var/turf/throw_target = get_ranged_target_turf(hit_atom, fly_dir, range)
+	var/old_pass_flags = pass_flags
+	pass_flags |= PASSMOB
+	addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, throw_at), throw_target, range + 1, flight.speed, flight.thrower, FALSE, FALSE, VARSET_CALLBACK(src, pass_flags, old_pass_flags)), 1)
+
+>>>>>>> 4df481a31 (Botching a tackle will no longer get you Omnislashed. (#13322))
 /mob/living/carbon/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	. = ..()
 	if(HAS_TRAIT(src, TRAIT_IMPACTIMMUNE))
