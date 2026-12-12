@@ -62,3 +62,12 @@
   - rscadd: Any normal or bulky sized item can be used as a prosthetic arm, instead
       of just chainsaws.
   - bugfix: Prosthetic item arms no longer stop you from ventcrawling
+2026-12-12:
+  JupiterJaeden:
+  - rscadd: Adds a very special chair for the NTR (nanotrasen representative).
+  - map: Updates the names of the curator radio satellite teleporters on Theseus to
+      be more descriptive.
+  btcbuster:
+  - config: Made it possible to configure lone op population requirements via nuke
+      disk
+  - balance: 15 pop minimum for automatic lone op
