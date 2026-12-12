@@ -1,5 +1,0 @@
-author: "btcbuster"
-delete-after: True
-changes:
-  - config: "Made it possible to configure lone op population requirements via nuke disk"
-  - balance: "15 pop minimum for automatic lone op"
