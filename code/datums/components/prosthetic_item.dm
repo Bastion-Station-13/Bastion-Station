@@ -102,13 +102,23 @@
 		return
 	qdel(parent) // which nulls all the references and signals
 
+<<<<<<< HEAD
 /// When the bodypart is removed, we will drop the item on the ground. Removing a pseudopart deletes it afterwards.
+=======
+/// When the bodypart is removed, we will drop the item on the ground, and then delete the the real limb.
+>>>>>>> d3ea6832b ([PORT] Any item can be a prosthetic arm (#13269))
 /datum/component/item_as_prosthetic_limb/proc/clear_comp(datum/source, mob/living/carbon/owner)
 	SIGNAL_HANDLER
 
 	UnregisterSignal(owner, list(COMSIG_MOB_ITEM_ATTACK, COMSIG_LIVING_UNARMED_ATTACK))
+<<<<<<< HEAD
 	if(item_limb.loc == owner)
 		UnregisterSignal(item_limb, COMSIG_MOVABLE_MOVED) // we are the ones moving it
+=======
+	// drop_limb() deletes pseudoparts once it's done, deleting it here leaves drop_limb() without an owner
+	UnregisterSignal(item_limb, COMSIG_MOVABLE_MOVED)
+	if(item_limb.loc == owner)
+>>>>>>> d3ea6832b ([PORT] Any item can be a prosthetic arm (#13269))
 		item_limb.forceMove(owner.drop_location())
 
 /// Attacking with the fake limb (the item) can cause it to fall off, which in turn will result in the real limb being deleted.
@@ -123,7 +133,11 @@
 	var/obj/item/bodypart/bodyparent = parent
 	source.visible_message(
 		span_warning("As [source] attempts to swing with [source.p_their()] [bodyparent.name], it falls right off!"),
+<<<<<<< HEAD
 		span_warning("As you attempt to swing with your [bodyparent.name], it falls right off!"),
+=======
+		span_warning("As you attempt to swing with [source.p_their()] [bodyparent.name], it falls right off!"),
+>>>>>>> d3ea6832b ([PORT] Any item can be a prosthetic arm (#13269))
 	)
 	bodyparent.dismember(silent = TRUE) // which removes the limb, which qdels us (which nulls all the references and signals)
 	return COMPONENT_CANCEL_ATTACK_CHAIN
@@ -134,6 +148,12 @@
  * Returns the created pseudopart
  */
 /mob/living/carbon/proc/make_item_prosthetic(obj/item/some_thing, target_zone = BODY_ZONE_R_ARM, fall_prob = 0)
+<<<<<<< HEAD
+=======
+	if(HAS_TRAIT_FROM(some_thing, TRAIT_NODROP, HAND_REPLACEMENT_TRAIT))
+		CRASH("make_item_prosthetic given an item that is already a prosthetic limb!")
+
+>>>>>>> d3ea6832b ([PORT] Any item can be a prosthetic arm (#13269))
 	var/obj/item/bodypart/existing = get_bodypart(target_zone)
 	existing?.drop_limb(special = TRUE)
 
