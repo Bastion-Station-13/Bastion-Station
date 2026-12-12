@@ -19,7 +19,11 @@
 	types_to_check -= typesof(/mob/living/simple_animal/hostile/megafauna) // no
 	types_to_check -= typesof(/mob/living/basic/mouse) // qdel themselves on death; why dont they use DEL_ON_DEATH you might ask. I-unno
 	types_to_check -= typesof(/mob/living/basic/slime) // if they roll the 50% chance to spawn as an adult, they can just at random split and qdel themselves
+<<<<<<< HEAD
 	types_to_check -= /mob/living/simple_animal/hostile/darkspawn_progenitor // explodes on death, the blast wrecks the test room
+=======
+	types_to_check -= typesof(/mob/living/basic/darkspawn_progenitor) // they fucking explode
+>>>>>>> 54b230341 (fix darkspawn progenitors nuking the unit test area (#13329))
 
 	for(var/mob/living/type as anything in types_to_check)
 		var/mob/living/target = allocate_new_target(type)
