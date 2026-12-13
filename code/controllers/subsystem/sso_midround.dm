@@ -58,12 +58,12 @@ SUBSYSTEM_DEF(sso_midround)
 	return FALSE
 
 /datum/controller/subsystem/sso_midround/proc/calculate_spawn_chance(dead_crew, total_crew, red_alert)
-	var/chance = red_alert ? 3 : 0
+	var/chance = red_alert ? 2 : 0
 	if(total_crew > 0)
-		// Add one point per nine dead-crew percentage points above 15%
+		// after 25% of the crew is dead we start increasing the chance of a midround SSO spawn by 1% for every 12% of the crew that is dead (and red alert is a base 2% added onto that if its active)
 		var/dead_percentage = round(dead_crew * 100 / total_crew)
-		if(dead_percentage > 15)
-			chance += CEILING((dead_percentage - 15) / 9, 1)
+		if(dead_percentage >= 25)
+			chance += CEILING((dead_percentage - 24) / 12, 1)
 	return chance
 
 /datum/controller/subsystem/sso_midround/proc/poll_and_deploy(datum/job/security_special_operative/operative_job, roll_round_start_time)
