@@ -71,3 +71,11 @@
   - config: Made it possible to configure lone op population requirements via nuke
       disk
   - balance: 15 pop minimum for automatic lone op
+2026-12-14:
+  JupiterJaeden:
+  - bugfix: Fixes storyteller not gaining any points on tracks with a config multiplier
+      below 1. Due to our server config, this included the moderate, major, and roleset
+      tracks.
+  - config: Removes some unused variables from the repo version of the storyteller.txt
+      config (leaves some for later implementation) and updates some defaults to match
+      code defaults.
