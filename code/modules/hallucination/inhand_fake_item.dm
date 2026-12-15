@@ -114,6 +114,17 @@
 
 	return hallucinated_item
 
+/datum/hallucination/fake_item/bike_horn
+	template_item_type = /obj/item/bikehorn
+	valid_slots = ITEM_SLOT_HANDS|ITEM_SLOT_LPOCKET|ITEM_SLOT_RPOCKET
+
+/datum/hallucination/fake_item/bike_horn/gold
+	template_item_type = /obj/item/bikehorn/golden
+
+/datum/hallucination/fake_item/pie_cannon
+	template_item_type = /obj/item/pneumatic_cannon/pie/selfcharge
+	valid_slots = ITEM_SLOT_HANDS
+
 /obj/item/hallucinated
 	name = "mirage"
 	plane = ABOVE_HUD_PLANE
