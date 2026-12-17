@@ -50,6 +50,7 @@ jobs:
             SQL/tgstation_schema.sql
             SQL/tgstation_schema_prefixed.sql
             tools/ci/install_byond.sh
+            tools/ci/install_datum_refscanner.sh
             tools/ci/install_dreamluau.sh
             tools/ci/install_rust_g.sh
             tools/ci/mysql_config.cnf
@@ -69,6 +70,11 @@ jobs:
           path: |
             ~/.byond/bin/librust_g.so
             ~/.byond/bin/libdreamluau.so
+<<<<<<< HEAD
+=======
+            ~/.byond/bin/libnavmap_pathfinder.so
+            ~/.byond/bin/libdatum_refscanner.so
+>>>>>>> 554f9c480 (adds the native refscanner to CI (#13374))
           key: ${{ runner.os }}-native-libraries-${{ hashFiles('dependencies.sh') }}
 
       - parallel:
@@ -85,6 +91,19 @@ jobs:
           run: |
             bash tools/ci/install_dreamluau.sh
 
+<<<<<<< HEAD
+=======
+        - name: Install navmap-pathfinder
+          if: ${{ steps.native_libraries_cache.outputs.cache-hit != 'true' }}
+          run: |
+            bash tools/ci/install_navmap_pathfinder.sh
+
+        - name: Install datum refscanner
+          if: ${{ steps.native_libraries_cache.outputs.cache-hit != 'true' }}
+          run: |
+            bash tools/ci/install_datum_refscanner.sh
+
+>>>>>>> 554f9c480 (adds the native refscanner to CI (#13374))
       # Excluded from the above parallel group because it reads event.json as it loads, and the runner empties and rewrites that file whenever another step starts (actions/runner#4641)
       - name: Download build artifact
         uses: actions/download-artifact@v8
