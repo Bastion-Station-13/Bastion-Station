@@ -96,6 +96,14 @@ GLOBAL_LIST_INIT(em_block_color, EM_BLOCK_COLOR)
 /// A globaly cached version of [EM_MASK_MATRIX] for quick access.
 GLOBAL_LIST_INIT(em_mask_matrix, EM_MASK_MATRIX)
 
+<<<<<<< HEAD
+=======
+/// Maximum selectable value for emissive bloom, minimum being 0 which just disables it outright
+#define MAXIMUM_EMISSIVE_BLOOM_SIZE 5
+/// Default value for emissive bloom
+#define DEFAULT_EMISSIVE_BLOOM_SIZE 2
+
+>>>>>>> a9e030627 (Revert "white stations and dark maints part 2: the return of lighting bloom" (#13311))
 /// Parse the hexadecimal color into lumcounts of each perspective.
 #define PARSE_LIGHT_COLOR(source) \
 do { \
