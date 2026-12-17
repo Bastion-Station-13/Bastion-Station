@@ -153,7 +153,11 @@
 	//Slippery components don't transfer due to callbacks
 	qdel(O.GetComponent(/datum/component/slippery))
 
+<<<<<<< HEAD
 /datum/component/wet_floor/PostTransfer()
+=======
+/datum/component/wet_floor/PostTransfer(datum/new_parent)
+>>>>>>> a9e030627 (Revert "white stations and dark maints part 2: the return of lighting bloom" (#13311))
 	if(!isopenturf(parent))
 		return COMPONENT_INCOMPATIBLE
 	var/turf/T = parent

@@ -80,7 +80,14 @@
 ///Things that should render ignoring lighting
 #define ABOVE_LIGHTING_PLANE 17
 
+<<<<<<< HEAD
 #define WEATHER_GLOW_PLANE 18
+=======
+/// Things that should render ignoring lighting
+#define ABOVE_LIGHTING_PLANE 25
+
+#define WEATHER_GLOW_PLANE 26
+>>>>>>> a9e030627 (Revert "white stations and dark maints part 2: the return of lighting bloom" (#13311))
 
 ///---------------- MISC -----------------------
 
