@@ -254,6 +254,7 @@
 	},
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/ferry)
+<<<<<<< HEAD
 "aaL" = (
 /obj/effect/turf_decal/tile/neutral/fourcorners,
 /obj/machinery/atmospherics/components/unary/vent_pump/on{
@@ -266,6 +267,8 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aaM" = (
 /obj/structure/hedge,
 /obj/machinery/light/floor/has_bulb,
@@ -1053,7 +1056,11 @@
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 1
 	},
+<<<<<<< HEAD
 /turf/open/floor/mineral/plastitanium/red,
+=======
+/turf/open/floor/carpet,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "acO" = (
 /obj/structure/statue/uranium/nuke,
@@ -1576,6 +1583,7 @@
 /obj/effect/turf_decal/tile/bar/opposingcorners,
 /turf/open/floor/iron,
 /area/centcom/syndicate_mothership/control)
+<<<<<<< HEAD
 "aec" = (
 /obj/structure/railing{
 	dir = 4;
@@ -1591,6 +1599,8 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aed" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 5
@@ -2305,6 +2315,7 @@
 /obj/machinery/atmospherics/components/unary/portables_connector/visible,
 /turf/open/floor/mineral/plastitanium/red,
 /area/centcom/syndicate_mothership/expansion_bombthreat)
+<<<<<<< HEAD
 "agq" = (
 /obj/structure/railing{
 	dir = 8;
@@ -2319,6 +2330,8 @@
 	},
 /turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/supply)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "agr" = (
 /obj/structure/chair/sofa/right{
 	color = "#e6a7b9";
@@ -5310,6 +5323,13 @@
 /obj/structure/table/glass,
 /turf/open/floor/iron/dark/small,
 /area/centcom/central_command_areas/botany)
+"aoo" = (
+/obj/machinery/light/directional/east,
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "aop" = (
 /obj/structure/window/reinforced/spawner/directional/north{
 	color = "#008000";
@@ -6569,6 +6589,7 @@
 /obj/effect/baseturf_helper/asteroid/snow,
 /turf/closed/indestructible/syndicate,
 /area/centcom/syndicate_mothership/expansion_bioterrorism)
+<<<<<<< HEAD
 "arW" = (
 /obj/structure/railing{
 	dir = 8;
@@ -6583,6 +6604,21 @@
 /obj/effect/turf_decal/siding/dark/corner,
 /turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/supply)
+=======
+"arV" = (
+/obj/structure/fans/tiny/invisible,
+/obj/effect/turf_decal/trimline/yellow/filled/shrink_ccw{
+	dir = 8
+	},
+/obj/effect/turf_decal/trimline/yellow/filled/shrink_cw{
+	dir = 4
+	},
+/obj/machinery/door/airlock/centcom{
+	name = "IS Containment Cell"
+	},
+/turf/open/floor/iron/white/textured,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "arX" = (
 /obj/structure/railing/wood{
 	dir = 4
@@ -6646,6 +6682,13 @@
 	},
 /turf/open/lava/plasma/ice_moon,
 /area/centcom/syndicate_mothership/control)
+<<<<<<< HEAD
+=======
+"ash" = (
+/obj/item/kirbyplants/random,
+/turf/open/floor/mineral/titanium/white,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "asj" = (
 /obj/structure/hedge,
 /obj/effect/turf_decal/siding/wood{
@@ -6732,6 +6775,7 @@
 /obj/structure/filingcabinet/filingcabinet,
 /turf/open/floor/iron,
 /area/centcom/central_command_areas/ferry)
+<<<<<<< HEAD
 "asw" = (
 /obj/structure/railing{
 	dir = 8;
@@ -6748,6 +6792,8 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "asx" = (
 /obj/item/kirbyplants{
 	icon_state = "plant-21"
@@ -6978,6 +7024,7 @@
 	},
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/borbop)
+<<<<<<< HEAD
 "atf" = (
 /obj/machinery/conveyor_switch/oneway{
 	id = "XCCQMLoad2";
@@ -6995,6 +7042,8 @@
 	},
 /turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/supply)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "atg" = (
 /obj/effect/turf_decal/siding/wideplating/dark,
 /obj/structure/chair/sofa/bench/left,
@@ -7344,8 +7393,13 @@
 /obj/effect/turf_decal/siding/white{
 	dir = 1
 	},
+<<<<<<< HEAD
 /turf/open/floor/plating/airless,
 /area/centcom/central_command_areas/admin)
+=======
+/turf/open/floor/wood/large,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "atY" = (
 /obj/structure/railing/wood{
 	dir = 1
@@ -8957,10 +9011,13 @@
 	},
 /turf/open/floor/iron/white/textured,
 /area/centcom/central_command_areas/medical)
+<<<<<<< HEAD
 "ayp" = (
 /obj/structure/girder/reinforced,
 /turf/open/floor/plating/airless,
 /area/centcom/central_command_areas/admin)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "ayq" = (
 /obj/structure/hedge,
 /obj/effect/turf_decal/siding/dark{
@@ -11146,6 +11203,18 @@
 /mob/living/basic/cow,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/hall)
+<<<<<<< HEAD
+=======
+"aEA" = (
+/obj/machinery/computer/records/security/laptop,
+/obj/structure/table/wood,
+/obj/effect/turf_decal/siding/dark{
+	dir = 1
+	},
+/obj/machinery/light/directional/north,
+/turf/open/floor/iron/dark,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aEB" = (
 /obj/structure/table/reinforced,
 /turf/open/floor/iron/white/corner{
@@ -12020,6 +12089,13 @@
 "aGW" = (
 /turf/open/floor/carpet,
 /area/centcom/central_command_areas/admin_hangout)
+<<<<<<< HEAD
+=======
+"aGY" = (
+/obj/structure/table/wood/fancy/purple,
+/turf/open/floor/plating/abductor,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aHa" = (
 /obj/machinery/door/airlock/external/ruin,
 /obj/structure/cable,
@@ -12365,6 +12441,7 @@
 /obj/machinery/computer/security/telescreen,
 /turf/open/floor/iron/dark,
 /area/centcom/tdome/observation)
+<<<<<<< HEAD
 "aHZ" = (
 /obj/structure/railing{
 	dir = 6;
@@ -12380,6 +12457,8 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aIa" = (
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 1
@@ -13459,6 +13538,7 @@
 	dir = 8
 	},
 /area/centcom/syndicate_mothership/control)
+<<<<<<< HEAD
 "aKX" = (
 /obj/structure/railing{
 	layer = 3.1
@@ -13468,6 +13548,8 @@
 	},
 /turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/supply)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aKY" = (
 /obj/structure/railing/wood,
 /obj/structure/railing/wood{
@@ -13672,6 +13754,7 @@
 /obj/structure/flora/bush/fullgrass,
 /turf/open/misc/grass,
 /area/centcom)
+<<<<<<< HEAD
 "aLz" = (
 /obj/structure/railing{
 	dir = 10;
@@ -13687,6 +13770,8 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/evacuation/ship)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aLA" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 8
@@ -13921,6 +14006,7 @@
 "aMc" = (
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
 "aMd" = (
 /obj/structure/railing{
 	layer = 3.1
@@ -13930,6 +14016,8 @@
 	},
 /turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/supply)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aMe" = (
 /obj/structure/mineral_door/wood/large_gate,
 /turf/open/floor/wood/large,
@@ -14155,9 +14243,12 @@
 /obj/structure/table/reinforced/plastitaniumglass,
 /turf/open/floor/glass/reinforced/plasma,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "aMJ" = (
 /turf/open/floor/plating/airless,
 /area/centcom/central_command_areas/admin)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "aMK" = (
 /obj/effect/turf_decal/tile/dark/opposingcorners,
 /obj/structure/railing/wood,
@@ -19053,6 +19144,17 @@
 /obj/machinery/light/small/directional/west,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/adminroom)
+"bbv" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Vacant Office";
+	dir = 8
+	},
+/obj/machinery/door/poddoor/shutters/indestructible/preopen{
+	id = "donutstealthisid";
+	dir = 8
+	},
+/turf/open/indestructible/dark,
+/area/centcom/central_command_areas/adminroom)
 "bcU" = (
 /obj/structure/closet/cabinet,
 /obj/item/clothing/mask/hheart,
@@ -19072,14 +19174,6 @@
 "bdR" = (
 /obj/effect/turf_decal/sand/plating,
 /turf/open/misc/asteroid,
-/area/centcom/central_command_areas/admin)
-"beN" = (
-/obj/structure/bed/maint{
-	desc = "An old grubby mattress. It appears to have had coffee spilled all over it."
-	},
-/obj/structure/closet/secure_closet/personal/wall/directional/north,
-/obj/item/clothing/under/rank/centcom/intern,
-/turf/open/misc/dirt,
 /area/centcom/central_command_areas/admin)
 "bfA" = (
 /obj/structure/flora/bush/fullgrass/style_random,
@@ -19154,6 +19248,7 @@
 /obj/machinery/light/street_lamp,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/retirement_yard)
+<<<<<<< HEAD
 "bjV" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 4
@@ -19162,6 +19257,14 @@
 	dir = 8
 	},
 /turf/open/floor/wood/parquet,
+=======
+"bjS" = (
+/obj/structure/sink/directional/south,
+/obj/effect/turf_decal/siding{
+	dir = 9
+	},
+/turf/open/floor/iron/white/herringbone,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "bkY" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
@@ -19533,6 +19636,17 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/medical)
+"bGZ" = (
+/obj/structure/closet/crate/bin{
+	name = "Bin";
+	pixel_y = 11
+	},
+/obj/machinery/light/small/directional/north,
+/obj/effect/turf_decal/siding{
+	dir = 1
+	},
+/turf/open/floor/iron/white/herringbone,
+/area/centcom/central_command_areas/adminroom)
 "bHb" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -19668,12 +19782,15 @@
 /obj/vehicle/sealed/mecha/clarke,
 /turf/open/floor/iron/recharge_floor,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "bTM" = (
 /obj/structure/slime_pen_post/premade{
 	dir = 9
 	},
 /turf/open/floor/circuit/red/off,
 /area/centcom/syndicate_mothership/expansion_bioterrorism)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "bTX" = (
 /obj/effect/turf_decal/tile/blue,
 /turf/open/floor/iron/white/small,
@@ -19959,6 +20076,15 @@
 /obj/machinery/light/cold/directional/east,
 /turf/open/floor/engine,
 /area/centcom/syndicate_mothership/expansion_bioterrorism)
+"cox" = (
+/obj/structure/closet/secure_closet/nanotrasen_consultant,
+/obj/item/clothing/head/hats/centcom_cap,
+/obj/item/clothing/head/hats/warden/drill/centcom_admiral,
+/obj/effect/turf_decal/siding/wood{
+	dir = 10
+	},
+/turf/open/floor/wood/large,
+/area/centcom/central_command_areas/adminroom)
 "coC" = (
 /obj/structure/sign/poster/quirk/engineering_slogan,
 /turf/closed/wall/mineral/titanium/nodiagonal,
@@ -20006,9 +20132,27 @@
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/firebase_trident)
+<<<<<<< HEAD
 "ctu" = (
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/mentor)
+=======
+"crx" = (
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
+	},
+/obj/machinery/light/directional/east{
+	dir = 8
+	},
+/turf/open/floor/iron/white/textured,
+/area/centcom/central_command_areas/admin)
+"csX" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 2
+	},
+/turf/open/floor/wood/large,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "ctK" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 1
@@ -20158,6 +20302,19 @@
 /obj/structure/falsewall/reinforced{
 	desc = "Effectively impervious to conventional methods of destruction.";
 	name = "wall"
+<<<<<<< HEAD
+=======
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt/dust,
+/turf/open/floor/plating,
+/area/centcom/central_command_areas/adminroom)
+"cDd" = (
+/obj/structure/chair/office{
+	dir = 8
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 	},
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -20175,6 +20332,19 @@
 "cEh" = (
 /obj/structure/flora/grass/jungle/b/style_4,
 /turf/open/floor/sandy_dirt,
+/area/centcom/central_command_areas/adminroom)
+"cEM" = (
+/obj/structure/sign/poster/contraband/lusty_xenomorph/directional/north{
+	name = "poster - Lusty Xenomorph"
+	},
+/obj/structure/table/wood,
+/obj/item/kirbyplants/random{
+	pixel_y = 10
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
+	},
+/turf/open/floor/wood/large,
 /area/centcom/central_command_areas/adminroom)
 "cFh" = (
 /obj/structure/railing/wood{
@@ -20675,12 +20845,15 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
 "dpw" = (
 /obj/effect/turf_decal/siding/thinplating_new/light{
 	dir = 9
 	},
 /turf/open/floor/iron/dark/small,
 /area/centcom/central_command_areas/adminroom)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "dpR" = (
 /obj/effect/spawner/random/entertainment/arcade{
 	dir = 8
@@ -20797,9 +20970,25 @@
 /obj/structure/flora/bush/large/style_3,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/retirement_yard)
+<<<<<<< HEAD
 "dxp" = (
 /obj/effect/turf_decal/lunar_sand,
 /turf/open/floor/iron/dark,
+=======
+"dxs" = (
+/obj/effect/turf_decal/trimline/yellow/filled/corner{
+	dir = 1
+	},
+/turf/open/floor/iron/white/textured,
+/area/centcom/central_command_areas/admin)
+"dxv" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Bedroom";
+	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/any/admin/captain,
+/turf/open/floor/wood/tile,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "dxL" = (
 /obj/machinery/vending/cigarette/syndicate,
@@ -20967,6 +21156,13 @@
 /obj/structure/flora/bush/reed/style_2,
 /turf/open/water/arena,
 /area/centcom/central_command_areas/admin)
+"dNz" = (
+/obj/machinery/button/door/directional/east{
+	name = "Emergency Assistants Fuck Off Button";
+	req_access = "cent_captain"
+	},
+/turf/open/floor/wood/large,
+/area/centcom/central_command_areas/admin)
 "dNQ" = (
 /obj/structure/table/greyscale,
 /obj/machinery/fax/messageadmins{
@@ -20992,10 +21188,6 @@
 /obj/effect/turf_decal/raven/seven,
 /turf/open/floor/circuit/green,
 /area/centcom/central_command_areas/adminroom)
-"dPt" = (
-/obj/item/reagent_containers/cup/bucket/wooden,
-/turf/open/misc/dirt,
-/area/centcom/central_command_areas/admin)
 "dPS" = (
 /obj/structure/stone_tile/surrounding_tile{
 	dir = 8
@@ -21152,6 +21344,9 @@
 /obj/structure/canister_frame/machine/finished_canister_frame,
 /turf/open/misc/asteroid,
 /area/centcom/syndicate_mothership/firebase_trident)
+"dZC" = (
+/turf/open/indestructible/dark,
+/area/centcom/central_command_areas/adminroom)
 "edh" = (
 /obj/structure/table/reinforced/rglass,
 /obj/item/kirbyplants/organic/plant8{
@@ -21200,6 +21395,14 @@
 "egY" = (
 /turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/evacuation)
+"ehI" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Bathroom";
+	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/any/admin/captain,
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "eit" = (
 /obj/machinery/door/airlock/centcom{
 	name = "Shuttle Control Office"
@@ -21504,10 +21707,24 @@
 /obj/structure/drain,
 /turf/open/floor/iron/freezer,
 /area/centcom/central_command_areas/prison)
+<<<<<<< HEAD
 "eGF" = (
 /obj/machinery/light,
 /obj/structure/flora/bush/large/style_2,
 /turf/open/floor/grass,
+=======
+"eHd" = (
+/obj/structure/sign/poster/contraband/babel_device/directional/east{
+	name = "poster - Linguafacile Babel Device"
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/obj/structure/sign/poster/contraband/babel_device/directional/east{
+	name = "poster - Linguafacile Babel Device"
+	},
+/turf/open/floor/wood/tile,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "eHz" = (
 /turf/closed/indestructible/fakeglass,
@@ -21718,6 +21935,7 @@
 	dir = 4
 	},
 /turf/open/floor/iron/dark,
+<<<<<<< HEAD
 /area/centcom/central_command_areas/adminroom)
 "eWT" = (
 /obj/structure/showcase/horrific_experiment{
@@ -21734,6 +21952,16 @@
 	dir = 4
 	},
 /turf/open/floor/mineral/plastitanium,
+=======
+/area/centcom/central_command_areas/admin)
+"eWh" = (
+/obj/effect/spawner/structure/window/reinforced,
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/evacuation)
+"eWP" = (
+/obj/machinery/light/directional/north,
+/turf/open/floor/wood/large,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "eXc" = (
 /obj/effect/turf_decal/tile/brown/half/contrasted{
@@ -21906,6 +22134,7 @@
 /obj/structure/flora/bush/fullgrass/style_2,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/retirement_yard)
+<<<<<<< HEAD
 "fgC" = (
 /obj/effect/turf_decal/siding/thinplating_new/light{
 	dir = 6
@@ -21919,6 +22148,14 @@
 	},
 /turf/open/floor/iron/dark/small,
 /area/centcom)
+=======
+"fgg" = (
+/obj/effect/turf_decal/siding{
+	dir = 10
+	},
+/turf/open/floor/iron/white/herringbone,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "fgR" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 8
@@ -22003,6 +22240,38 @@
 	},
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/firebase_trident/hangar)
+<<<<<<< HEAD
+=======
+"fpI" = (
+/obj/structure/closet/crate/bin{
+	name = "Bin"
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+"fqs" = (
+/obj/effect/turf_decal/trimline/red/real_red/filled/line{
+	dir = 1
+	},
+/obj/effect/turf_decal/trimline/red/real_red/filled/line,
+/obj/machinery/door/airlock/centcom{
+	name = "Vault Checkpoint"
+	},
+/turf/open/floor/iron/dark,
+/area/centcom/central_command_areas/admin)
+"fqB" = (
+/obj/effect/turf_decal/trimline/yellow/filled/corner,
+/obj/effect/turf_decal/trimline/yellow/filled/corner{
+	dir = 4
+	},
+/turf/open/floor/iron/white/textured,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "frv" = (
 /obj/structure/bed/dogbed{
 	name = "Milos Bed"
@@ -22019,6 +22288,27 @@
 	},
 /turf/open/floor/wood/parquet,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
+=======
+"ftT" = (
+/obj/structure/table/reinforced,
+/obj/machinery/coffeemaker/impressa{
+	pixel_y = 6;
+	pixel_x = 2
+	},
+/turf/open/floor/carpet/orange,
+/area/centcom/central_command_areas/admin)
+"ftV" = (
+/obj/structure/chair/sofa/corp/corner{
+	dir = 4
+	},
+/obj/machinery/light/directional/north,
+/obj/effect/turf_decal/siding/wood{
+	dir = 9
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "fuy" = (
 /obj/machinery/light/neon_lining{
 	icon_state = "pink2_1"
@@ -22353,6 +22643,10 @@
 /area/centcom/central_command_areas/admin)
 "fXa" = (
 /turf/open/misc/dirt/jungle/dark/arena,
+/area/centcom/central_command_areas/admin)
+"fXf" = (
+/obj/item/kirbyplants/organic/plant16,
+/turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/admin)
 "fXF" = (
 /obj/machinery/computer/upload/ai{
@@ -22796,6 +23090,13 @@
 /obj/effect/spawner/random/entertainment/dice,
 /turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/evacuation)
+"gCQ" = (
+/obj/structure/chair/sofa/corp,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "gEk" = (
 /obj/item/mod/control/pre_equipped/enchanted,
 /obj/structure/table/wood/fancy/royalblue,
@@ -22872,6 +23173,7 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/central_command_areas/medical)
+<<<<<<< HEAD
 "gJy" = (
 /obj/structure/closet/crate/secure,
 /obj/item/clothing/mask/cigarette/cigar{
@@ -22961,6 +23263,13 @@
 	},
 /obj/machinery/light/directional/north,
 /turf/open/floor/plating,
+=======
+"gIS" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 2
+	},
+/turf/open/floor/wood/tile,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "gJI" = (
 /obj/effect/turf_decal/weather/dirt{
@@ -22995,6 +23304,15 @@
 /obj/item/food/grown/coconut,
 /turf/open/misc/beach/sand,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
+=======
+"gMa" = (
+/obj/machinery/light/directional/east{
+	dir = 1
+	},
+/turf/open/floor/iron/white/textured,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "gMl" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 6
@@ -23159,6 +23477,20 @@
 /obj/effect/spawner/random/trash/cigbutt,
 /obj/effect/spawner/random/trash/mess,
 /turf/open/floor/plating/rust,
+/area/centcom/central_command_areas/adminroom)
+"gUy" = (
+/obj/structure/chair/comfy/lime{
+	dir = 1
+	},
+/obj/machinery/button/door/directional/north{
+	name = "Emergency Assistants Fuck Off Button";
+	pixel_x = -9;
+	pixel_y = 40;
+	req_access = "cent_captain";
+	id = "donutstealthisid"
+	},
+/obj/machinery/light/floor/has_bulb,
+/turf/open/floor/wood/tile,
 /area/centcom/central_command_areas/adminroom)
 "gWc" = (
 /obj/effect/turf_decal/caution/red{
@@ -23504,6 +23836,24 @@
 /obj/structure/flora/bush/large/style_3,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/admin)
+"hpY" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Rigel's Office";
+	dir = 8
+	},
+/obj/machinery/door/poddoor/shutters/indestructible/preopen{
+	id = "donutstealthisid";
+	dir = 4
+	},
+/obj/effect/mapping_helpers/airlock/access/any/admin/captain{
+	name = "Rigel's Office"
+	},
+/obj/machinery/door/poddoor/shutters/indestructible/preopen{
+	id = "donutstealthisid";
+	dir = 4
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "hqj" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4
@@ -24150,6 +24500,27 @@
 	},
 /turf/open/floor/wood/parquet,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
+=======
+"ido" = (
+/obj/structure/bookcase/random,
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+"idO" = (
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/machinery/atmospherics/components/unary/vent_pump/on{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/railing{
+	dir = 6
+	},
+/turf/open/floor/iron/dark,
+/area/centcom/central_command_areas/evacuation/ship)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "iee" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 4;
@@ -24192,8 +24563,19 @@
 	},
 /turf/open/floor/carpet/red,
 /area/centcom/syndicate_mothership/golden_eye)
+<<<<<<< HEAD
 "igV" = (
 /turf/open/floor/circuit/green/anim,
+=======
+"igK" = (
+/obj/structure/chair/sofa/corp{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood/tile,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "ihy" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
@@ -24203,6 +24585,19 @@
 	dir = 8
 	},
 /area/centcom/central_command_areas/evacuation)
+"iia" = (
+/obj/structure/filingcabinet/employment{
+	pixel_x = 11
+	},
+/obj/structure/filingcabinet/security,
+/obj/structure/filingcabinet/medical{
+	pixel_x = -11
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 10
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "iiK" = (
 /obj/structure/table/reinforced,
 /obj/item/tank/jetpack/harness{
@@ -24394,6 +24789,17 @@
 "iwE" = (
 /obj/machinery/door/airlock/centcom{
 	name = "AM Office Block"
+<<<<<<< HEAD
+=======
+	},
+/obj/effect/mapping_helpers/airlock/access/any/admin/captain,
+/turf/open/floor/carpet/lone,
+/area/centcom/central_command_areas/adminroom)
+"ixP" = (
+/obj/structure/rack,
+/obj/effect/turf_decal/trimline/red/real_red/filled/line{
+	dir = 6
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 	},
 /obj/effect/mapping_helpers/airlock/access/any/admin/captain,
 /turf/open/floor/carpet/lone,
@@ -24416,6 +24822,11 @@
 /obj/structure/sign/warning/secure_area,
 /turf/open/floor/grass,
 /area/centcom/central_command_areas/admin)
+"iAg" = (
+/obj/machinery/light/directional/south,
+/obj/structure/bookcase/random,
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "iCr" = (
 /obj/structure/chair/sofa/corp/right{
 	dir = 4
@@ -24745,6 +25156,7 @@
 /obj/structure/mirror/magic/badmin,
 /turf/closed/indestructible/riveted,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "iXF" = (
 /obj/effect/turf_decal/stripes/red/line{
 	dir = 4
@@ -24754,6 +25166,12 @@
 	},
 /turf/open/floor/engine/insulation,
 /area/centcom/central_command_areas/adminroom)
+=======
+"iXo" = (
+/obj/structure/table/wood,
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "iYs" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
 	dir = 8
@@ -24851,6 +25269,7 @@
 	},
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "jeQ" = (
 /obj/effect/turf_decal/siding/thinplating_new/light{
 	dir = 4
@@ -24864,6 +25283,8 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/iron/herringbone,
 /area/centcom/central_command_areas/mentor)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "jhk" = (
 /obj/structure/marker_beacon/teal,
 /turf/open/misc/asteroid,
@@ -24945,6 +25366,14 @@
 "jmZ" = (
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/evacuation)
+"jnv" = (
+/obj/structure/bed,
+/obj/item/bedsheet/nanotrasen,
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/turf/open/floor/wood/large,
+/area/centcom/central_command_areas/adminroom)
 "jnx" = (
 /obj/machinery/atmospherics/components/unary/portables_connector/visible{
 	dir = 8
@@ -24966,9 +25395,12 @@
 	},
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "jpu" = (
 /turf/open/floor/carpet,
 /area/centcom/central_command_areas/adminroom)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "jpy" = (
 /obj/effect/baseturf_helper/asteroid,
 /turf/closed/indestructible/syndicate,
@@ -24990,6 +25422,14 @@
 /obj/item/clothing/suit/costume/gumball_wizard_robe,
 /obj/item/highfrequencyblade/wizard,
 /turf/open/floor/grass,
+/area/centcom/central_command_areas/admin)
+"jrC" = (
+/obj/machinery/button/door/directional/south{
+	name = "Emergency Assistants Fuck Off Button";
+	req_access = "cent_captain";
+	id = "donutstealthisid"
+	},
+/turf/open/floor/wood/large,
 /area/centcom/central_command_areas/admin)
 "jsm" = (
 /obj/effect/turf_decal/siding/dark{
@@ -25582,6 +26022,22 @@
 	},
 /turf/open/floor/plastic,
 /area/centcom/central_command_areas/admin)
+"klx" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/box/coffeepack/robusta{
+	pixel_x = 6;
+	pixel_y = -3
+	},
+/obj/item/storage/box/coffeepack/robusta{
+	pixel_x = -7;
+	pixel_y = -3
+	},
+/obj/item/reagent_containers/cup/coffeepot/bluespace{
+	pixel_x = 5;
+	pixel_y = 9
+	},
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
 "klF" = (
 /obj/effect/turf_decal/stripes/line,
 /obj/structure/window/reinforced/unanchored/spawner/directional/north{
@@ -25616,6 +26072,9 @@
 /obj/machinery/light/directional/south,
 /turf/open/floor/carpet/neon/simple/green/nodots,
 /area/centcom/central_command_areas/admin)
+"knx" = (
+/turf/open/floor/catwalk_floor/iron_dark,
+/area/centcom/central_command_areas/adminroom)
 "kow" = (
 /obj/effect/turf_decal/tile/blue/half/contrasted{
 	dir = 1
@@ -25677,9 +26136,25 @@
 /obj/structure/sign/poster/official/no_erp,
 /turf/closed/indestructible/riveted,
 /area/centcom/central_command_areas/medical)
+"krT" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 6
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "ksD" = (
 /turf/open/floor/engine,
 /area/centcom/syndicate_mothership/expansion_bioterrorism)
+"ksI" = (
+/obj/structure/toilet/snappop{
+	dir = 8;
+	icon_state = "toilet10"
+	},
+/obj/effect/turf_decal/siding{
+	dir = 6
+	},
+/turf/open/floor/iron/white/herringbone,
+/area/centcom/central_command_areas/adminroom)
 "kti" = (
 /turf/open/floor/sandy_dirt,
 /area/centcom/central_command_areas/adminroom)
@@ -26143,6 +26618,12 @@
 	},
 /turf/open/misc/dirt/station,
 /area/centcom/central_command_areas/admin)
+"kYs" = (
+/obj/structure/chair/comfy/brown{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
 "kZM" = (
 /obj/structure/flora/bush/sparsegrass/style_2,
 /obj/effect/turf_decal/sand/plating,
@@ -26199,6 +26680,18 @@
 /obj/structure/marker_beacon/yellow,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/firebase_trident/hangar)
+"lfk" = (
+/obj/structure/table/bronze,
+/obj/item/paper_bin{
+	pixel_x = 7;
+	pixel_y = 3
+	},
+/obj/item/paper_bin/carbon{
+	pixel_x = -7;
+	pixel_y = 3
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "lgW" = (
 /turf/open/misc/sandy_dirt,
 /area/centcom/central_command_areas/admin)
@@ -26234,12 +26727,25 @@
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/briefing)
+<<<<<<< HEAD
 "liJ" = (
 /obj/machinery/light/directional/east,
 /obj/effect/turf_decal/stripes/line{
 	dir = 1
 	},
 /turf/open/floor/iron/dark/smooth_large,
+=======
+"lhS" = (
+/obj/effect/mapping_helpers/airlock/access/any/admin/captain,
+/obj/effect/turf_decal/siding/wood,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/obj/machinery/door/airlock/centcom{
+	name = "Trisk's Quarters"
+	},
+/turf/open/floor/wood/large,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "ljD" = (
 /obj/effect/turf_decal/siding/thinplating_new/dark{
@@ -26255,12 +26761,6 @@
 	name = "RIP Karissa Sep '99 - Apr '16"
 	},
 /turf/open/floor/sandy_dirt,
-/area/centcom/central_command_areas/admin)
-"ljM" = (
-/obj/machinery/light/cold/dim/directional/west{
-	use_power = 0
-	},
-/turf/open/misc/dirt,
 /area/centcom/central_command_areas/admin)
 "lki" = (
 /obj/effect/turf_decal/trimline/dark_blue/line,
@@ -26602,6 +27102,12 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/syndicate_mothership/firebase_trident)
+"lNb" = (
+/obj/effect/turf_decal/siding/wood{
+	dir = 4
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "lNd" = (
 /obj/machinery/light/cold/directional/south,
 /turf/open/floor/carpet/neon/simple/blue/nodots,
@@ -26919,6 +27425,7 @@
 /obj/effect/spawner/random/trash/garbage,
 /turf/open/floor/plating/rust,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "msR" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/floor/iron,
@@ -26944,6 +27451,26 @@
 	},
 /obj/machinery/light/directional/north,
 /turf/open/floor/iron/dark,
+=======
+"mtp" = (
+/obj/structure/table/reinforced,
+/obj/machinery/coffeemaker/impressa{
+	pixel_x = -1;
+	pixel_y = 3
+	},
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
+"mui" = (
+/obj/structure/chair/sofa/corp/left,
+/obj/structure/sign/poster/contraband/borg_fancy_2/directional/north{
+	name = "poster - Borg Fancy v2"
+	},
+/obj/machinery/light/floor/has_bulb,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood/tile,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "mvd" = (
 /obj/effect/decal/cleanable/blood/gibs/limb{
@@ -27171,6 +27698,24 @@
 /obj/effect/turf_decal/stripes/line,
 /turf/open/misc/dirt/station,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
+=======
+"mNJ" = (
+/obj/structure/chair/office{
+	dir = 8
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/centcom/central_command_areas/adminroom)
+"mNW" = (
+/obj/structure/table/wood,
+/obj/machinery/computer/camera_advanced{
+	icon_state = "television";
+	name = "old television"
+	},
+/obj/machinery/light/floor/has_bulb,
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "mNY" = (
 /obj/structure/railing/wooden_fence,
 /obj/effect/turf_decal/siding/wood{
@@ -27232,6 +27777,7 @@
 	},
 /turf/open/floor/plastic,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
 "mRN" = (
 /obj/structure/closet/secure_closet{
 	icon = 'monkestation/code/modules/blueshift/icons/obj/closet.dmi';
@@ -27242,6 +27788,18 @@
 /obj/item/card/id/advanced/chameleon/black,
 /obj/effect/turf_decal/bot_white,
 /turf/open/floor/plating/abductor2,
+=======
+"mRu" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Vacant Office";
+	dir = 8
+	},
+/obj/machinery/door/poddoor/shutters/indestructible/preopen{
+	id = "donutstealthisid";
+	dir = 4
+	},
+/turf/open/floor/wood/large,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "mSk" = (
 /obj/effect/turf_decal/siding/red{
@@ -27313,10 +27871,20 @@
 /obj/machinery/light/directional/west,
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "mWF" = (
 /obj/structure/table/reinforced/titaniumglass,
 /turf/open/floor/iron/diagonal,
 /area/centcom/central_command_areas/mentor)
+=======
+"mYT" = (
+/obj/structure/chair/office,
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood/parquet,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "mZX" = (
 /obj/effect/turf_decal/tile/hot_pink/full{
 	color = "#e6a7b9"
@@ -27516,6 +28084,7 @@
 /obj/machinery/stove,
 /turf/open/misc/beach/sand,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "npc" = (
 /turf/open/floor/iron/dark/smooth_large,
 /area/centcom/central_command_areas/mentor)
@@ -27544,6 +28113,12 @@
 /obj/effect/turf_decal/box/red,
 /obj/effect/turf_decal/sand/volcanic,
 /turf/open/floor/plating,
+=======
+"nor" = (
+/obj/structure/table/wood,
+/obj/item/banhammer,
+/turf/open/floor/wood/tile,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "npG" = (
 /obj/effect/turf_decal/box/corners{
@@ -27722,6 +28297,15 @@
 	},
 /turf/open/floor/carpet/executive,
 /area/centcom/central_command_areas/adminroom)
+"nFJ" = (
+/obj/structure/table/reinforced,
+/obj/item/storage/fancy/donut_box/random{
+	icon_state = "donutbox_inner";
+	pixel_y = 7
+	},
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
 "nFO" = (
 /obj/machinery/button/door/directional/north{
 	name = "talking time button";
@@ -27805,9 +28389,21 @@
 /obj/structure/closet/secure_closet/freezer/fridge,
 /turf/open/misc/beach/sand,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "nOx" = (
 /obj/structure/chair{
 	dir = 4
+=======
+"nNA" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Vault G-07"
+	},
+/obj/machinery/door/poddoor/shutters/indestructible{
+	id = "vaultg7"
+	},
+/obj/effect/turf_decal/trimline/yellow/filled/line{
+	dir = 8
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 	},
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/adminroom)
@@ -27858,6 +28454,16 @@
 	},
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/golden_eye)
+<<<<<<< HEAD
+=======
+"nUT" = (
+/obj/machinery/photocopier/gratis,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "nVa" = (
 /obj/machinery/fax/messageadmins{
 	visible_to_network = 0;
@@ -28222,6 +28828,22 @@
 /obj/structure/flora/tree/palm/style_random,
 /turf/open/misc/beach/sand,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
+=======
+"oya" = (
+/obj/structure/railing{
+	dir = 10
+	},
+/obj/effect/turf_decal/tile/neutral/fourcorners,
+/obj/effect/turf_decal/siding/dark{
+	dir = 10
+	},
+/obj/structure/railing{
+	dir = 8
+	},
+/turf/open/floor/iron/dark,
+/area/centcom/central_command_areas/evacuation/ship)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "oyf" = (
 /obj/effect/turf_decal/sand/plating,
 /obj/effect/turf_decal/sand/plating,
@@ -28242,6 +28864,30 @@
 /obj/effect/turf_decal/syndicateemblem/middle/left,
 /turf/open/floor/mineral/plastitanium/red,
 /area/centcom/syndicate_mothership/firebase_trident)
+<<<<<<< HEAD
+=======
+"oAl" = (
+/obj/structure/table/bronze,
+/obj/item/boombox{
+	pixel_y = 14;
+	pixel_x = 3
+	},
+/obj/structure/cassette_rack/prefilled{
+	pixel_x = 4;
+	pixel_y = -2
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+"oAG" = (
+/obj/effect/turf_decal/trimline/red/real_red/filled/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/trimline/red/real_red/filled/corner{
+	dir = 1
+	},
+/turf/open/floor/iron/dark,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "oBb" = (
 /obj/structure/barricade/wooden/crude,
 /turf/closed/indestructible/fakeglass,
@@ -28488,6 +29134,30 @@
 	},
 /turf/open/floor/wood/tile,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
+=======
+"oRu" = (
+/obj/machinery/light/directional/west,
+/obj/item/kirbyplants/random,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+"oSV" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Checkpoint Office"
+	},
+/obj/effect/turf_decal/trimline/red/real_red/filled/line{
+	dir = 4
+	},
+/obj/effect/turf_decal/trimline/red/real_red/filled/line{
+	dir = 8
+	},
+/obj/effect/mapping_helpers/airlock/access/any/admin/captain,
+/turf/open/floor/iron/dark,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "oTU" = (
 /obj/structure/rack,
 /obj/item/clothing/suit/space/hardsuit/juggernaut,
@@ -28676,6 +29346,7 @@
 /obj/structure/safe,
 /turf/open/floor/mineral/titanium/tiled,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "piU" = (
 /obj/machinery/door/airlock/cult/glass/friendly{
 	desc = "Upon closer examination, it's still dirt.";
@@ -28685,6 +29356,8 @@
 	},
 /turf/open/misc/dirt,
 /area/centcom/central_command_areas/admin)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "pkc" = (
 /obj/structure/flora/bush/stalky/style_3,
 /turf/open/floor/sandy_dirt,
@@ -28733,6 +29406,15 @@
 /obj/structure/mop_bucket,
 /turf/open/floor/iron/dark/textured_large,
 /area/centcom/syndicate_mothership/golden_eye)
+"psf" = (
+/obj/machinery/modular_computer/preset/id/centcom{
+	dir = 4
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "psX" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 8
@@ -29400,6 +30082,7 @@
 /obj/structure/flora/grass/jungle/a/style_random,
 /turf/open/misc/dirt/station,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
 "qlm" = (
 /obj/structure/sign{
 	name = "void";
@@ -29425,6 +30108,8 @@
 	},
 /turf/open/floor/black,
 /area/centcom/central_command_areas/adminroom)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "qmg" = (
 /obj/structure/window/spawner/directional/west,
 /obj/structure/window/spawner/directional,
@@ -29578,6 +30263,30 @@
 /obj/item/paper_bin{
 	pixel_x = 7;
 	pixel_y = 4
+<<<<<<< HEAD
+=======
+	},
+/obj/item/paper_bin/carbon{
+	pixel_x = -7;
+	pixel_y = 4
+	},
+/obj/item/pen/fourcolor{
+	pixel_x = -6;
+	pixel_y = 6
+	},
+/obj/item/pen/fountain/captain{
+	pixel_x = 7;
+	pixel_y = 7
+	},
+/turf/open/floor/mineral/plastitanium,
+/area/centcom/central_command_areas/adminroom)
+"qyJ" = (
+/turf/closed/indestructible{
+	base_icon_state = "crystal_cascade_1";
+	desc = "You see this massive crystal mass, cracking and screeching at every seemingly random movement.";
+	icon_state = "crystal_cascade_1";
+	name = "crystal mass"
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 	},
 /obj/item/paper_bin/carbon{
 	pixel_x = -7;
@@ -30027,6 +30736,13 @@
 	},
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
+=======
+"rem" = (
+/obj/structure/meateor_fluff/flesh_pod_open,
+/turf/open/floor/material/meat,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "reO" = (
 /obj/structure/window/spawner/directional/west,
 /obj/machinery/mech_bay_recharge_port,
@@ -30062,6 +30778,30 @@
 	},
 /turf/open/misc/sandy_dirt,
 /area/centcom/central_command_areas/admin)
+"rkJ" = (
+/obj/structure/table/bronze,
+/obj/item/pen/fourcolor{
+	pixel_x = -2;
+	pixel_y = -2
+	},
+/obj/item/stamp/granted{
+	pixel_x = 7;
+	pixel_y = 3
+	},
+/obj/item/stamp/denied{
+	pixel_x = 4;
+	pixel_y = 7
+	},
+/obj/item/stamp/centcom{
+	pixel_x = 2;
+	pixel_y = 11
+	},
+/obj/item/pen/fountain/captain{
+	pixel_x = -7;
+	pixel_y = -4
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "rlq" = (
 /obj/effect/decal/cleanable/dirt/dust,
 /turf/open/misc/dirt/jungle/dark/arena,
@@ -30153,6 +30893,14 @@
 	req_access = "cent_captain"
 	},
 /turf/open/floor/mineral/titanium/tiled/white,
+/area/centcom/central_command_areas/adminroom)
+"rsB" = (
+/obj/structure/table/bronze,
+/obj/machinery/fax/messageadmins,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood/tile,
 /area/centcom/central_command_areas/adminroom)
 "rtz" = (
 /obj/effect/landmark/tutorial_start,
@@ -30297,6 +31045,22 @@
 	},
 /turf/open/floor/sandy_dirt,
 /area/centcom/central_command_areas/admin)
+"rGW" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/cup/glass/bottle/wine{
+	pixel_y = 5;
+	pixel_x = -5
+	},
+/obj/item/reagent_containers/cup/glass/drinkingglass{
+	pixel_y = 2;
+	pixel_x = 8
+	},
+/obj/item/reagent_containers/cup/glass/drinkingglass{
+	pixel_y = 8;
+	pixel_x = 2
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "rHE" = (
 /obj/effect/turf_decal/box/corners{
 	dir = 8
@@ -30869,6 +31633,16 @@
 	},
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
+=======
+"sqi" = (
+/obj/item/kirbyplants/random,
+/obj/effect/turf_decal/siding/wood{
+	dir = 5
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "sse" = (
 /obj/effect/turf_decal/tile/hot_pink/opposingcorners{
 	color = "#e6a7b9"
@@ -30975,12 +31749,21 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/centcom/syndicate_mothership/firebase_trident/hangar)
+<<<<<<< HEAD
 "sCM" = (
 /obj/effect/turf_decal{
 	dir = 6
 	},
 /obj/effect/turf_decal/sand/volcanic,
 /turf/open/floor/plating,
+=======
+"sBN" = (
+/obj/structure/table/bronze,
+/obj/item/reagent_containers/cup/maunamug{
+	pixel_x = 11
+	},
+/turf/open/floor/wood/tile,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "sCN" = (
 /obj/effect/spawner/random/vending/colavend,
@@ -31001,6 +31784,10 @@
 /area/centcom/central_command_areas/admin)
 "sEG" = (
 /turf/open/misc/beach/sand,
+/area/centcom/central_command_areas/adminroom)
+"sEQ" = (
+/obj/structure/table/wood,
+/turf/open/floor/wood/tile,
 /area/centcom/central_command_areas/adminroom)
 "sFg" = (
 /obj/effect/turf_decal/weather/dirt{
@@ -31510,6 +32297,12 @@
 /obj/item/healthanalyzer/advanced,
 /turf/open/floor/iron/dark,
 /area/centcom/central_command_areas/medical)
+"txI" = (
+/obj/structure/chair/comfy/brown{
+	dir = 4
+	},
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
 "txS" = (
 /obj/structure/chair/sofa/left{
 	dir = 8
@@ -31650,6 +32443,7 @@
 /obj/machinery/computer/camera_advanced/base_construction/centcom,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "tDL" = (
 /obj/structure/rack,
 /obj/item/clothing/suit/armor/riot{
@@ -31678,6 +32472,12 @@
 	},
 /turf/open/floor/mineral/plastitanium/red,
 /area/centcom/central_command_areas/admin)
+=======
+"tDO" = (
+/obj/machinery/light/directional/north,
+/turf/open/indestructible/dark,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "tEv" = (
 /obj/effect/turf_decal/siding/wideplating_new/dark{
 	dir = 4
@@ -32240,6 +33040,10 @@
 /obj/structure/window/reinforced/spawner/directional/south,
 /turf/open/floor/plastic,
 /area/centcom/central_command_areas/admin)
+"uzj" = (
+/obj/machinery/light/directional/south,
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
 "uAy" = (
 /obj/effect/landmark/start/commando_nukeop_leader,
 /turf/open/floor/iron/dark/textured,
@@ -32282,6 +33086,24 @@
 /obj/machinery/door/airlock/centcom{
 	name = "Altjira's Office"
 	},
+<<<<<<< HEAD
+=======
+/obj/structure/railing{
+	dir = 8
+	},
+/obj/structure/railing{
+	dir = 1
+	},
+/obj/effect/turf_decal/siding/dark{
+	dir = 9
+	},
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/supply)
+"uDO" = (
+/obj/machinery/door/airlock/centcom{
+	name = "Altjira's Office"
+	},
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /obj/effect/mapping_helpers/airlock/access/any/admin/captain,
 /turf/open/floor/emissive_test/white,
 /area/centcom/central_command_areas/adminroom)
@@ -32349,6 +33171,14 @@
 	id = "donutstealthisid"
 	},
 /turf/open/floor/mineral/titanium/tiled/white,
+/area/centcom/central_command_areas/adminroom)
+"uJk" = (
+/obj/machinery/light/small/directional/south,
+/obj/effect/turf_decal/siding{
+	dir = 2;
+	use_holiday_colors = 0
+	},
+/turf/open/floor/iron/white/herringbone,
 /area/centcom/central_command_areas/adminroom)
 "uNf" = (
 /obj/machinery/light/neon_lining{
@@ -32559,6 +33389,12 @@
 /obj/effect/decal/cleanable/rubble,
 /turf/open/misc/asteroid,
 /area/centcom/syndicate_mothership/firebase_trident)
+"vcQ" = (
+/obj/machinery/computer/arcade/orion_trail{
+	dir = 8
+	},
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
 "vdm" = (
 /obj/effect/turf_decal/siding/wood/corner{
 	dir = 1
@@ -32737,6 +33573,20 @@
 	},
 /turf/open/floor/catwalk_floor/iron_smooth,
 /area/centcom/syndicate_mothership/control)
+"vpD" = (
+/obj/machinery/shower/directional/south,
+/obj/structure/curtain{
+	color = "#acd1e9"
+	},
+/obj/structure/drain,
+/obj/effect/turf_decal/siding/white{
+	dir = 10
+	},
+/obj/effect/turf_decal/siding{
+	dir = 5
+	},
+/turf/open/floor/iron/white/herringbone,
+/area/centcom/central_command_areas/adminroom)
 "vqc" = (
 /obj/effect/turf_decal/siding/thinplating/dark{
 	dir = 8
@@ -32775,8 +33625,14 @@
 /obj/structure/table/wood,
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "vtf" = (
 /turf/open/floor/iron/textured_large,
+=======
+"vsM" = (
+/obj/structure/chair/office/light,
+/turf/open/floor/wood/tile,
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 /area/centcom/central_command_areas/adminroom)
 "vtn" = (
 /mob/living/basic/rabbit/daisy{
@@ -32969,6 +33825,13 @@
 /obj/machinery/chem_heater/debug,
 /turf/open/floor/iron/dark/textured,
 /area/centcom/central_command_areas/medical)
+"vFL" = (
+/obj/machinery/button/door/directional/west{
+	name = "Emergency Assistants Fuck Off Button";
+	req_access = "cent_captain"
+	},
+/turf/open/floor/wood/large,
+/area/centcom/central_command_areas/admin)
 "vFS" = (
 /obj/structure/table/reinforced{
 	color = "#d5c9d6"
@@ -32998,6 +33861,7 @@
 	},
 /turf/open/floor/wood/large,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
 "vIn" = (
 /obj/structure/flora/bush/reed/style_3,
 /obj/structure/window/reinforced/spawner/directional/east,
@@ -33009,6 +33873,34 @@
 /obj/effect/decal/cleanable/dirt,
 /turf/open/floor/plating,
 /area/centcom/central_command_areas/adminroom)
+=======
+"vJr" = (
+/obj/structure/table/reinforced,
+/obj/item/reagent_containers/cup/glass/mug/britcup{
+	pixel_x = -8;
+	pixel_y = -2
+	},
+/obj/item/reagent_containers/cup/glass/mug/nanotrasen{
+	pixel_x = -7;
+	pixel_y = 11
+	},
+/obj/item/reagent_containers/cup/glass/mug/britcup{
+	pixel_x = 8;
+	pixel_y = -2
+	},
+/obj/item/reagent_containers/cup/glass/mug/britcup{
+	pixel_y = -2
+	},
+/obj/item/reagent_containers/cup/glass/mug/nanotrasen{
+	pixel_y = 11
+	},
+/obj/item/reagent_containers/cup/glass/mug/nanotrasen{
+	pixel_x = 8;
+	pixel_y = 11
+	},
+/turf/open/floor/iron/dark/herringbone,
+/area/centcom/central_command_areas/admin)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "vJI" = (
 /obj/machinery/porta_turret/syndicate/assaultops/internal{
 	system_id = "goldeneyebase"
@@ -33175,16 +34067,10 @@
 	},
 /turf/open/floor/iron/dark/diagonal,
 /area/centcom/central_command_areas/adminroom)
-"vRs" = (
-/obj/item/paper{
-	raw_text_inputs = "FUUUUUUUUUUU-"
-	},
-/obj/effect/temp_visual/cult/rune_spawn/rune4{
-	color = "#880808";
-	desc = "A strange symbol, it seems to be slightly glowing."
-	},
-/turf/open/misc/dirt,
-/area/centcom/central_command_areas/admin)
+"vRu" = (
+/obj/machinery/light/directional/south,
+/turf/open/indestructible/dark,
+/area/centcom/central_command_areas/adminroom)
 "vRz" = (
 /obj/effect/landmark/ctf,
 /turf/open/space/basic,
@@ -33910,6 +34796,7 @@
 	},
 /turf/open/floor/plastic,
 /area/centcom/central_command_areas/admin)
+<<<<<<< HEAD
 "wXt" = (
 /obj/structure/window/reinforced/tinted/spawner/directional/south,
 /obj/structure/window/reinforced/tinted/spawner/directional/west,
@@ -33917,6 +34804,18 @@
 /obj/item/clothing/head/hats/hos/beret/syndicate,
 /turf/open/floor/iron/large,
 /area/centcom/central_command_areas/mentor)
+=======
+"wXo" = (
+/obj/structure/chair/sofa/corp/right{
+	dir = 4
+	},
+/obj/machinery/light/floor/has_bulb,
+/obj/effect/turf_decal/siding/wood{
+	dir = 8
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "wXS" = (
 /turf/open/floor/glass/reinforced,
 /area/centcom/central_command_areas/admin)
@@ -34172,6 +35071,14 @@
 	dir = 4
 	},
 /area/centcom/central_command_areas/evacuation)
+"xtl" = (
+/obj/machinery/button/door/directional/north{
+	name = "Emergency Assistants Fuck Off Button";
+	req_access = "cent_captain";
+	id = "donutstealthisid"
+	},
+/turf/open/floor/wood/large,
+/area/centcom/central_command_areas/admin)
 "xtv" = (
 /obj/structure/sign{
 	name = "wall";
@@ -34182,6 +35089,7 @@
 	},
 /turf/open/floor/iron/dark/diagonal,
 /area/centcom/central_command_areas/adminroom)
+<<<<<<< HEAD
 "xuC" = (
 /obj/effect/turf_decal/siding/wood{
 	dir = 9
@@ -34198,6 +35106,8 @@
 /obj/item/pen,
 /turf/open/floor/wood,
 /area/centcom/central_command_areas/adminroom)
+=======
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 "xwl" = (
 /obj/structure/chair/office/tactical{
 	dir = 8
@@ -34693,6 +35603,16 @@
 	dir = 1
 	},
 /area/centcom/central_command_areas/evacuation)
+"yhZ" = (
+/obj/structure/chair/sofa/corp,
+/obj/structure/sign/poster/contraband/energy_swords/directional/north{
+	name = "poster - Energy Swords"
+	},
+/obj/effect/turf_decal/siding/wood{
+	dir = 1
+	},
+/turf/open/floor/wood/tile,
+/area/centcom/central_command_areas/adminroom)
 "yix" = (
 /obj/machinery/light/directional/east{
 	dir = 1
@@ -48720,19 +49640,19 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+kCu
+eHz
+eHz
+eHz
+eHz
+eHz
+kCu
+eHz
+eHz
+eHz
+eHz
+eHz
+kCu
 aaa
 aaa
 aaa
@@ -48977,6 +49897,7 @@ aaa
 aaa
 aaa
 aaa
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -48992,6 +49913,23 @@ aaa
 aaa
 xZe
 xZe
+=======
+kCu
+dZC
+dZC
+dZC
+dZC
+dZC
+kCu
+dZC
+dZC
+dZC
+dZC
+dZC
+kCu
+aaa
+aaa
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -49234,6 +50172,7 @@ aaa
 aaa
 aaa
 aaa
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -49258,6 +50197,32 @@ aaa
 aaa
 aaa
 aaa
+=======
+kCu
+tDO
+dZC
+knx
+dZC
+vRu
+kCu
+tDO
+dZC
+knx
+dZC
+vRu
+kCu
+eHz
+eHz
+eHz
+eHz
+eHz
+kCu
+eHz
+eHz
+eHz
+eHz
+kCu
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -49491,6 +50456,7 @@ aaa
 aaa
 aaa
 aaa
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -49515,6 +50481,32 @@ aaa
 aaa
 aaa
 aaa
+=======
+kCu
+dZC
+dZC
+knx
+dZC
+dZC
+kCu
+dZC
+dZC
+knx
+dZC
+dZC
+kCu
+ftV
+igK
+igK
+wXo
+fpI
+oRu
+rsB
+psf
+nUT
+iia
+eHz
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -49748,6 +50740,7 @@ aaa
 aaa
 aaa
 aaa
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -49772,6 +50765,32 @@ aaa
 aaa
 aaa
 aaa
+=======
+kCu
+dZC
+dZC
+knx
+dZC
+dZC
+kCu
+dZC
+dZC
+knx
+dZC
+dZC
+kCu
+yhZ
+nor
+rGW
+iug
+iug
+vsM
+sBN
+gUy
+iug
+gIS
+eHz
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -50005,6 +51024,7 @@ aaa
 aaa
 aaa
 aaa
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -50029,6 +51049,32 @@ aaa
 aaa
 aaa
 aaa
+=======
+kCu
+dZC
+dZC
+knx
+dZC
+dZC
+kCu
+dZC
+dZC
+knx
+dZC
+dZC
+kCu
+gCQ
+sEQ
+mNW
+iug
+iug
+vsM
+oAl
+rkJ
+lfk
+gIS
+eHz
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -50262,6 +51308,7 @@ aaa
 aaa
 aaa
 aaa
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -50286,6 +51333,32 @@ aaa
 aaa
 aaa
 aaa
+=======
+kCu
+tDO
+dZC
+knx
+dZC
+vRu
+kCu
+tDO
+dZC
+knx
+dZC
+vRu
+kCu
+mui
+iug
+iug
+iug
+iug
+lNb
+eHd
+lNb
+aoo
+krT
+eHz
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -50519,6 +51592,7 @@ aaa
 aaa
 aaa
 aaa
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -50544,6 +51618,33 @@ aaa
 aaa
 aaa
 aaa
+=======
+kCu
+dZC
+dZC
+dZC
+dZC
+dZC
+kCu
+dZC
+dZC
+dZC
+dZC
+dZC
+kCu
+sqi
+lNb
+lNb
+ido
+iAg
+kCu
+kCu
+ehI
+kCu
+dxv
+kCu
+kCu
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -50793,6 +51894,7 @@ ldC
 chN
 ldC
 aOn
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -50801,6 +51903,33 @@ aaa
 aaa
 aaa
 aaa
+=======
+kCu
+kpH
+kpH
+mRu
+kpH
+kpH
+kpH
+kpH
+kpH
+mRu
+kpH
+kpH
+kpH
+kpH
+hpY
+kpH
+kpH
+kCu
+kCu
+bjS
+fgg
+kCu
+oOW
+cox
+aua
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -51048,7 +52177,9 @@ aaa
 aOn
 aMc
 aMc
+vFL
 aMc
+<<<<<<< HEAD
 aOn
 aaa
 aaa
@@ -51058,6 +52189,27 @@ aaa
 aaa
 aaa
 aaa
+=======
+aMc
+aMc
+aMc
+aMc
+vFL
+aMc
+aMc
+aMc
+aMc
+vFL
+mtp
+klx
+kCu
+bGZ
+uJk
+kCu
+eWP
+csX
+aua
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -51306,6 +52458,7 @@ aOn
 aMc
 adQ
 aMc
+<<<<<<< HEAD
 aOn
 aaa
 aaa
@@ -51315,6 +52468,23 @@ aaa
 aaa
 aaa
 aaa
+=======
+wXS
+wXS
+wXS
+aMc
+adQ
+aMc
+quF
+vJr
+kCu
+vpD
+ksI
+kCu
+cEM
+jnv
+aua
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 aaa
 aaa
 aaa
@@ -51541,6 +52711,7 @@ aaa
 aaa
 aaa
 aaa
+<<<<<<< HEAD
 aaa
 aaa
 aaa
@@ -51565,6 +52736,32 @@ aMc
 aMc
 aOn
 aaa
+=======
+xZe
+xZe
+xZe
+qGw
+aMc
+ldC
+aZf
+ldC
+dNz
+aMc
+aMc
+aMc
+aMc
+aMc
+aMc
+aMc
+aMc
+aMc
+aMc
+aMc
+aMc
+aMc
+quF
+nFJ
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kCu
 kCu
 kCu
@@ -51814,6 +53011,7 @@ aaa
 aaa
 aaa
 aOn
+<<<<<<< HEAD
 neV
 cFq
 eyM
@@ -51822,6 +53020,29 @@ wXS
 aMc
 aOn
 aaa
+=======
+aOn
+aOn
+aOn
+kpH
+kpH
+kpH
+bbv
+kpH
+kpH
+kpH
+kpH
+aOn
+aOn
+aOn
+aOn
+aOn
+aMc
+wXS
+aMc
+quF
+fXf
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kCu
 xkv
 xVy
@@ -52061,14 +53282,14 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+kCu
+dZC
+dZC
+dZC
+dZC
+dZC
+dZC
+kpH
 aaa
 aOn
 xZi
@@ -52318,13 +53539,13 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+kCu
+tDO
+dZC
+knx
+dZC
+dZC
+vRu
 kpH
 kpH
 kpH
@@ -52334,8 +53555,13 @@ aOn
 aMc
 wXS
 aMc
+<<<<<<< HEAD
 aOn
 aaa
+=======
+txI
+txI
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kCu
 kyZ
 txS
@@ -52575,24 +53801,34 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+kCu
+dZC
+dZC
+knx
+dZC
+dZC
+dZC
 kpH
 nVa
 bAF
 bHN
+<<<<<<< HEAD
+=======
+kpH
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kpH
 aOn
 qXd
 aMc
 aMc
+<<<<<<< HEAD
 aOn
 aaa
+=======
+aMc
+iXo
+iXo
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kCu
 reO
 cuU
@@ -52832,13 +54068,13 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+kCu
+dZC
+dZC
+knx
+dZC
+dZC
+dZC
 kpH
 qxw
 ssg
@@ -52848,8 +54084,13 @@ aOn
 aMc
 adQ
 aMc
+<<<<<<< HEAD
 aOn
 aaa
+=======
+kYs
+kYs
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kCu
 bTI
 hgM
@@ -53089,11 +54330,11 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+kCu
+tDO
+dZC
+dZC
+vRu
 kpH
 kpH
 kpH
@@ -53105,8 +54346,13 @@ kpH
 aMc
 aMc
 aMc
+<<<<<<< HEAD
 aOn
 aaa
+=======
+quF
+uzj
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kCu
 ewG
 qbN
@@ -53346,11 +54592,11 @@ aaa
 aaa
 aaa
 aaa
-aaa
-aaa
-aaa
-aaa
-aaa
+kCu
+eHz
+eHz
+eHz
+eHz
 kpH
 vCp
 jnC
@@ -53619,8 +54865,13 @@ kpH
 aMc
 wXS
 aMc
+<<<<<<< HEAD
 aOn
 aaa
+=======
+vcQ
+vcQ
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kCu
 gcp
 xcG
@@ -53873,7 +55124,11 @@ jkS
 xfe
 abK
 kpH
+<<<<<<< HEAD
 aMc
+=======
+xtl
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 wXS
 aMc
 kpH
@@ -54123,16 +55378,26 @@ aaa
 aaa
 aaa
 kpH
+<<<<<<< HEAD
 lOT
+=======
+lhS
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kpH
 kpH
 jkS
 aID
 rdp
 qMF
+<<<<<<< HEAD
 aMc
 aMc
 aMc
+=======
+aMc
+aMc
+jrC
+>>>>>>> d8f312071 (more updates to centcom (the ones i forgor) (#13352))
 kpH
 yiH
 eJg
@@ -70756,7 +72021,7 @@ aOn
 aOn
 aOn
 blK
-qKa
+mYT
 lpd
 flv
 ijQ
@@ -77184,9 +78449,9 @@ aOn
 aeB
 aeB
 aeB
-vRs
-ljM
-piU
+aeB
+aeB
+aeB
 exa
 aeB
 aeB
@@ -77441,8 +78706,8 @@ aOn
 aeB
 aeB
 aeB
-beN
-dPt
+aeB
+aeB
 aeB
 exa
 exa
