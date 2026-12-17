@@ -393,6 +393,15 @@
 
 	return process_fire(target, user, TRUE, params, null, bonus_spread)
 
+<<<<<<< HEAD
+=======
+#undef AKIMBO_PENALTY_SCALING
+#undef AKIMBO_MAX_BONUS_SPREAD
+
+/obj/item/gun/proc/get_shots_ready()
+	return null
+
+>>>>>>> fc2d942ec (Fixes the Smart ammo logistics system implant (NO MORE RUNTIMES EDITION) (#13365))
 /obj/item/gun/proc/check_botched(mob/living/user, atom/target)
 	if(clumsy_check)
 		if(istype(user))
