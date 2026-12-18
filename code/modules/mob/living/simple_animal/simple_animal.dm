@@ -345,6 +345,7 @@
 		clear_alert(ALERT_NOT_ENOUGH_OXYGEN)
 
 
+<<<<<<< HEAD
 /mob/living/simple_animal/body_temperature_damage(datum/gas_mixture/environment, seconds_per_tick, times_fired)
 	if((bodytemperature < bodytemp_cold_damage_limit) && unsuitable_cold_damage)
 		adjustHealth(unsuitable_cold_damage * seconds_per_tick)
@@ -375,6 +376,21 @@
 
 	if(!.)
 		clear_alert(ALERT_TEMPERATURE)
+=======
+/// Moves our body temperature towards the temperature of the turf we are on
+/mob/living/simple_animal/proc/normalize_temperature(datum/gas_mixture/environment, seconds_per_tick)
+	if(!isturf(loc))
+		return
+	var/areatemp = get_temperature(environment)
+	var/temp_delta = areatemp - bodytemperature
+	if(abs(temp_delta) <= 5)
+		return
+	if(temp_delta < 0)
+		if(!on_fire)
+			adjust_bodytemperature(clamp(temp_delta * seconds_per_tick / temperature_normalization_speed, temp_delta, 0))
+	else
+		adjust_bodytemperature(clamp(temp_delta * seconds_per_tick / temperature_normalization_speed, 0, temp_delta))
+>>>>>>> 695070f8f (Nerf watchers (#13253))
 
 /mob/living/simple_animal/gib(no_brain, no_organs, no_bodyparts, safe_gib = TRUE)
 	if(butcher_results || guaranteed_butcher_results)
