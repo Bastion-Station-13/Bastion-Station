@@ -12,16 +12,26 @@
 	bodypart_overlay = /datum/bodypart_overlay/mutant/goblin_ears
 
 /datum/bodypart_overlay/mutant/goblin_ears
+<<<<<<< HEAD
 	layers = EXTERNAL_ADJACENT | EXTERNAL_FRONT
 	feature_key = "goblin_ears"
 
 /datum/bodypart_overlay/mutant/goblin_ears/get_global_feature_list()
 	return GLOB.goblin_ears_list
+=======
+	layers = list(
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+	)
+	feature_key = FEATURE_GOBLIN_EARS
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/mutant/goblin_ears/get_base_icon_state()
 	return sprite_datum.icon_state
 
-/datum/bodypart_overlay/mutant/goblin_ears/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/goblin_ears/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
@@ -41,16 +51,26 @@
 	bodypart_overlay = /datum/bodypart_overlay/mutant/goblin_nose
 
 /datum/bodypart_overlay/mutant/goblin_nose
+<<<<<<< HEAD
 	layers = EXTERNAL_ADJACENT | EXTERNAL_FRONT
 	feature_key = "goblin_nose"
 
 /datum/bodypart_overlay/mutant/goblin_nose/get_global_feature_list()
 	return GLOB.goblin_nose_list
+=======
+	layers = list(
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+	)
+	feature_key = FEATURE_GOBLIN_NOSE
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/mutant/goblin_nose/get_base_icon_state()
 	return sprite_datum.icon_state
 
-/datum/bodypart_overlay/mutant/goblin_nose/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/goblin_nose/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE

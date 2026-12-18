@@ -14,11 +14,16 @@
 
 ///Moth antennae datum, with full burning functionality
 /datum/bodypart_overlay/mutant/antennae_apid
+<<<<<<< HEAD
 	layers = EXTERNAL_ADJACENT
 	feature_key = "apid_antenna"
 
 /datum/bodypart_overlay/mutant/antennae_apid/get_global_feature_list()
 	return GLOB.apid_antenna_list
+=======
+	layers = list(EXTERNAL_ADJACENT = BODY_ADJ_LAYER)
+	feature_key = FEATURE_APID_ANTENNA
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/mutant/antennae_apid/get_base_icon_state()
 	return sprite_datum.icon_state

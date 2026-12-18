@@ -15,12 +15,16 @@
 
 	overlay.color = draw_color
 
-/datum/bodypart_overlay/simple/generate_icon_cache()
+/datum/bodypart_overlay/simple/icon_render_key(obj/item/bodypart/limb)
 	. = ..()
-
-	. += "[icon_state]"
+	. += icon_state
 
 ///A sixpack drawn on the chest
 /datum/bodypart_overlay/simple/sixpack
 	icon_state = "sixpack"
+<<<<<<< HEAD
 	layers = EXTERNAL_ADJACENT
+=======
+	layers = list(EXTERNAL_ADJACENT = BODY_ADJ_LAYER)
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))

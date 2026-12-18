@@ -82,7 +82,11 @@
 		if (!color_active)
 			for(var/obj/item/bodypart/limb as anything in carbon_owner.bodyparts)
 				if (limb.bodytype & BODYTYPE_ORGANIC)
+<<<<<<< HEAD
 					limb.add_color_override(tail_color, LIMB_COLOR_FISH_INFUSION)
+=======
+					limb.add_color_override(carbon_owner.dna.features[FEATURE_TAIL_FISH_COLOR], LIMB_COLOR_FISH_INFUSION)
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 			color_active = TRUE
 		return
 
@@ -108,9 +112,13 @@
 	if (!color_active || !iscarbon(owner) || !(limb.bodytype & BODYTYPE_ORGANIC))
 		return
 	var/mob/living/carbon/carbon_owner = owner
+<<<<<<< HEAD
 	var/tail_color = get_tail_color(carbon_owner)
 	if (tail_color)
 		limb.add_color_override(tail_color, LIMB_COLOR_FISH_INFUSION)
+=======
+	limb.add_color_override(carbon_owner.dna.features[FEATURE_TAIL_FISH_COLOR], LIMB_COLOR_FISH_INFUSION)
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/status_effect/organ_set_bonus/fish/untexture_limb(atom/source, obj/item/bodypart/limb)
 	. = ..()
@@ -224,7 +232,7 @@
 	greyscale_colors = FISH_ORGAN_COLOR
 
 	bodypart_overlay = /datum/bodypart_overlay/mutant/tail/fish
-	dna_block = DNA_FISH_TAIL_BLOCK
+	dna_block = /datum/dna_block/feature/accessory/tail_fish
 	wag_flags = NONE
 	organ_traits = list(TRAIT_FLOPPING)
 
@@ -252,9 +260,22 @@
 /obj/item/organ/external/tail/fish/Insert(mob/living/carbon/receiver, special, drop_if_replaced)
 	//Initialize the related dna feature block if we don't have any so it doesn't error out.
 	//This isn't tied to any species, but I kinda want it to be mutable instead of having a fixed sprite accessory.
+<<<<<<< HEAD
 	if(bodypart_overlay.imprint_on_next_insertion && receiver.dna && !receiver.dna.features["fish_tail"])
 		receiver.dna.features["fish_tail"] = pick(GLOB.tails_list_fish)
 		receiver.dna.update_uf_block(DNA_FISH_TAIL_BLOCK)
+=======
+	if(receiver.dna)
+		var/datum/bodypart_overlay/mutant/tail/fish/fish_overlay = bodypart_overlay
+		if(fish_overlay.imprint_on_next_insertion && !(receiver.dna.features[FEATURE_TAIL_FISH] in fish_overlay.get_global_feature_list()))
+			var/datum/sprite_accessory/random_tail = fish_overlay.get_random_appearance()
+			receiver.dna.features[FEATURE_TAIL_FISH] = random_tail.name
+			receiver.dna.update_uf_block(/datum/dna_block/feature/accessory/tail_fish)
+		// people who weren't born with a fish tail get one of these faded out blue and grey colors
+		if(!receiver.dna.features[FEATURE_TAIL_FISH_COLOR])
+			receiver.dna.features[FEATURE_TAIL_FISH_COLOR] = pick("#B4B8DD", "#85C7D0", "#67BBEE", "#2F4450", "#55CCBB", "#999FD0", "#345066", "#585B69", "#7381A0", "#B6DDE5", "#4E4E50")
+			receiver.dna.update_uf_block(/datum/dna_block/feature/fish_tail_color)
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 	return ..()
 
 /obj/item/organ/external/tail/fish/on_insert(mob/living/carbon/owner, special)
@@ -290,10 +311,12 @@
 		source.add_actionspeed_modifier(/datum/actionspeed_modifier/fish_on_water)
 
 /datum/bodypart_overlay/mutant/tail/fish
-	feature_key = "fish_tail"
+	feature_key = FEATURE_TAIL_FISH
 	color_source = ORGAN_COLOR_OVERRIDE
 	mesh_in_suits = TRUE
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
 
+<<<<<<< HEAD
 /datum/bodypart_overlay/mutant/tail/fish/override_color(obj/item/bodypart/bodypart_owner)
 	//If the owner uses mutant colors, inherit the color of the bodypart
 	if(!bodypart_owner.owner || HAS_TRAIT(bodypart_owner.owner, TRAIT_MUTANT_COLORS))
@@ -303,6 +326,12 @@
 
 /datum/bodypart_overlay/mutant/tail/fish/get_global_feature_list()
 	return GLOB.tails_list_fish
+=======
+/datum/bodypart_overlay/mutant/tail/fish/override_color(obj/item/bodypart/limb)
+	if(isnull(limb.owner) || HAS_TRAIT(limb.owner, TRAIT_MUTANT_COLORS))
+		return limb.draw_color
+	return limb.owner.dna.features[FEATURE_TAIL_FISH_COLOR]
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 
 ///Lungs that replace the need of oxygen with water vapor or being wet
@@ -382,7 +411,12 @@
 /datum/bodypart_overlay/simple/gills
 	icon = 'icons/mob/human/fish_features.dmi'
 	icon_state = "gills"
+<<<<<<< HEAD
 	layers = EXTERNAL_ADJACENT
+=======
+	layers = list(EXTERNAL_ADJACENT = BODY_ADJ_LAYER)
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/simple/gills/get_image(image_layer, obj/item/bodypart/limb)
 	return image(

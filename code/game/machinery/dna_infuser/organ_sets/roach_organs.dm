@@ -140,7 +140,15 @@
 // Simple overlay so we can add a roach shell to guys with roach hearts
 /datum/bodypart_overlay/simple/roach_shell
 	icon_state = "roach_shell"
+<<<<<<< HEAD
 	layers = EXTERNAL_FRONT|EXTERNAL_BEHIND
+=======
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
+	draw_on_husks = HUSK_OVERLAY_GRAYSCALE
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/simple/roach_shell/get_image(image_layer, obj/item/bodypart/limb)
 	return image(

@@ -131,6 +131,59 @@
 		return FALSE
 	return TRUE
 
+<<<<<<< HEAD
+=======
+/// Checks that a paint interaction is still valid after a blocking input prompt.
+/obj/item/mod/paint/proc/can_paint_target(atom/target, mob/living/user)
+	return !QDELETED(src) && !QDELETED(target) && !QDELETED(user) && !IS_DEAD_OR_INCAP(user) && user.is_holding(src) && user.Adjacent(target)
+
+/// Presents robotic limb styles and applies the user's selected appearance.
+/obj/item/mod/paint/proc/color_limb(obj/item/bodypart/limb, mob/living/user)
+	if(!IS_ROBOTIC_LIMB(limb))
+		return FALSE
+
+	var/list/skins = list()
+	var/static/list/style_list_icons = list(
+		"standard" = 'icons/mob/augmentation/augments.dmi',
+		"engineer" = 'icons/mob/augmentation/augments_engineer.dmi',
+		"security" = 'icons/mob/augmentation/augments_security.dmi',
+		"mining" = 'icons/mob/augmentation/augments_mining.dmi',
+	)
+
+	for(var/skin_option in style_list_icons)
+		var/image/part_image = image(icon = style_list_icons[skin_option], icon_state = "[limb.limb_id]_[limb.body_zone]")
+		if(limb.aux_zone) //Hands
+			part_image.overlays += image(icon = style_list_icons[skin_option], icon_state = "[limb.limb_id]_[limb.aux_zone]")
+		skins += list("[skin_option]" = part_image)
+	var/choice = show_radial_menu(user, src, skins, require_near = TRUE)
+	if(!choice || !can_paint_target(limb, user))
+		return FALSE
+
+	playsound(user.loc, 'sound/effects/spray.ogg', 5, TRUE, 5)
+	limb.change_appearance(style_list_icons[choice], greyscale = FALSE)
+	return TRUE
+
+/// Prompts for and applies a chassis and color to an IPC.
+/obj/item/mod/paint/proc/color_ipc(mob/living/carbon/target, mob/living/user)
+	if(!can_paint_target(target, user))
+		return
+	var/chassis_choice = tgui_input_list(user, "Which chassis do you want to use?", "Chassis Change", SSaccessories.feature_list[FEATURE_IPC_CHASSIS])
+	if(!chassis_choice || !can_paint_target(target, user))
+		return
+	var/color_choice = tgui_color_picker(user, "Which color do you want your chassis to be?", "Color Change")
+	if(!color_choice || !can_paint_target(target, user))
+		return
+
+	var/datum/species/ipc/ipc_species = target.dna?.species
+	if(!istype(ipc_species))
+		return
+
+	target.dna.features[FEATURE_IPC_CHASSIS] = chassis_choice
+	target.dna.features[FEATURE_MUTANT_COLOR] = sanitize_hexcolor(color_choice)
+	ipc_species.update_chassis(target)
+	target.regenerate_icons()
+
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 #undef MODPAINT_MAX_COLOR_VALUE
 #undef MODPAINT_MIN_COLOR_VALUE
 #undef MODPAINT_MAX_SECTION_COLORS

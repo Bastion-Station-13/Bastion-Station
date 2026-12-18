@@ -12,22 +12,32 @@
 
 /datum/bodypart_overlay/mutant/anime_head
 	color_source = ORGAN_COLOR_ANIME
+<<<<<<< HEAD
 	layers = EXTERNAL_FRONT | EXTERNAL_BEHIND
 	feature_key = "anime_top"
 
 /datum/bodypart_overlay/mutant/anime_head/get_global_feature_list()
 	return GLOB.anime_top_list
+=======
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
+	feature_key = FEATURE_ANIME_TOP
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/mutant/anime_head/get_base_icon_state()
 	return sprite_datum.icon_state
 
-/datum/bodypart_overlay/mutant/anime_head/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/anime_head/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
 	if(human.head?.flags_inv & HIDEEARS)
 		return FALSE
-	return ..()
+	return TRUE
 
 /obj/item/organ/external/anime_middle
 	name = "anime implants"
@@ -43,22 +53,32 @@
 
 /datum/bodypart_overlay/mutant/anime_middle
 	color_source = ORGAN_COLOR_ANIME
+<<<<<<< HEAD
 	layers = EXTERNAL_FRONT | EXTERNAL_BEHIND
 	feature_key = "anime_middle"
 
 /datum/bodypart_overlay/mutant/anime_middle/get_global_feature_list()
 	return GLOB.anime_middle_list
+=======
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
+	feature_key = FEATURE_ANIME_MIDDLE
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/mutant/anime_middle/get_base_icon_state()
 	return sprite_datum.icon_state
 
-/datum/bodypart_overlay/mutant/anime_middle/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/anime_middle/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
 	if(human.wear_suit?.flags_inv & HIDEJUMPSUIT)
 		return FALSE
-	return ..()
+	return TRUE
 
 /obj/item/organ/external/anime_bottom
 	name = "anime implants"
@@ -74,16 +94,26 @@
 
 /datum/bodypart_overlay/mutant/anime_bottom
 	color_source = ORGAN_COLOR_ANIME
+<<<<<<< HEAD
 	layers = EXTERNAL_FRONT | EXTERNAL_BEHIND
 	feature_key = "anime_bottom"
 
 /datum/bodypart_overlay/mutant/anime_bottom/get_global_feature_list()
 	return GLOB.anime_bottom_list
+=======
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
+	feature_key = FEATURE_ANIME_BOTTOM
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/mutant/anime_bottom/get_base_icon_state()
 	return sprite_datum.icon_state
 
-/datum/bodypart_overlay/mutant/anime_bottom/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/anime_bottom/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
@@ -91,7 +121,7 @@
 		return FALSE
 	if(human.wear_suit?.flags_inv & HIDEJUMPSUIT)
 		return FALSE
-	return ..()
+	return TRUE
 
 /obj/item/organ/external/anime_halo
 	name = "anime halo projector"
@@ -122,11 +152,17 @@
 
 /datum/bodypart_overlay/mutant/anime_halo
 	color_source = ORGAN_COLOR_ANIME_HALO
+<<<<<<< HEAD
 	layers = EXTERNAL_FRONT | EXTERNAL_BEHIND
 	feature_key = "anime_halo"
-
-/datum/bodypart_overlay/mutant/anime_halo/get_global_feature_list()
-	return GLOB.anime_halo_list
+=======
+	layers = list(
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+	)
+	feature_key = FEATURE_ANIME_HALO
+	overlay_flags = NONE
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 /datum/bodypart_overlay/mutant/anime_halo/get_base_icon_state()
 	return sprite_datum.icon_state
@@ -140,10 +176,12 @@
 	halo_emissive_overlay.pixel_z = -16
 	return halo_emissive_overlay
 
-/datum/bodypart_overlay/mutant/anime_halo/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner)
+/datum/bodypart_overlay/mutant/anime_halo/can_draw_on_bodypart(obj/item/bodypart/bodypart_owner, mob/living/carbon/owner)
+	if(!..())
+		return FALSE
 	var/mob/living/carbon/human/human = bodypart_owner.owner
 	if(!istype(human))
 		return TRUE
 	if((human.head?.flags_inv & HIDEEARS) || (human.stat == DEAD))
 		return FALSE
-	return ..()
+	return TRUE

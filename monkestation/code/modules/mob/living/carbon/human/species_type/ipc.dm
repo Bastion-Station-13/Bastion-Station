@@ -34,7 +34,11 @@
 		/obj/item/organ/external/antennae/ipc = "None"
 	)
 
+<<<<<<< HEAD:monkestation/code/modules/mob/living/carbon/human/species_type/ipc.dm
 	mutant_bodyparts = list("ipc_screen", "ipc_chassis")
+=======
+	mutant_bodyparts = list(FEATURE_IPC_CHASSIS)
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272)):code/modules/mob/living/carbon/human/species_types/ipc.dm
 
 	changesource_flags = MIRROR_BADMIN | WABBAJACK | MIRROR_MAGIC | MIRROR_PRIDE | ERT_SPAWN | RACE_SWAP | SLIME_EXTRACT
 	reagent_tag = PROCESS_SYNTHETIC
@@ -222,12 +226,17 @@
 	var/list/features = target.dna?.features
 	if(!features)
 		return
+<<<<<<< HEAD:monkestation/code/modules/mob/living/carbon/human/species_type/ipc.dm
 	var/datum/sprite_accessory/ipc_chassis/chassis_of_choice = GLOB.ipc_chassis_list[features["ipc_chassis"]]
+=======
+
+	var/datum/sprite_accessory/ipc_chassis/chassis_of_choice = SSaccessories.feature_list[FEATURE_IPC_CHASSIS][features[FEATURE_IPC_CHASSIS]]
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272)):code/modules/mob/living/carbon/human/species_types/ipc.dm
 
 	if(!chassis_of_choice)
-		var/random_chassis = pick(GLOB.ipc_chassis_list)
-		chassis_of_choice = GLOB.ipc_chassis_list[random_chassis]
-		features["ipc_chassis"] = random_chassis
+		var/random_chassis = pick(SSaccessories.feature_list[FEATURE_IPC_CHASSIS])
+		chassis_of_choice = SSaccessories.feature_list[FEATURE_IPC_CHASSIS][random_chassis]
+		features[FEATURE_IPC_CHASSIS] = random_chassis
 
 	for(var/obj/item/bodypart/bodypart as anything in target.bodyparts) //Override bodypart data as necessary
 		if(QDELETED(bodypart))

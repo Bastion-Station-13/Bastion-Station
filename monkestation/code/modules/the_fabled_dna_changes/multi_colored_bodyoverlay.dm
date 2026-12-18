@@ -1,5 +1,6 @@
 /datum/bodypart_overlay/mutant/get_overlay(layer, obj/item/bodypart/limb)
 	inherit_color(limb)
+<<<<<<< HEAD
 	layer = bitflag_to_layer(layer)
 	if(sprite_datum.layers)
 		var/mutable_appearance/MA = mutable_appearance(layer = layer)
@@ -11,13 +12,30 @@
 	else
 		. = get_image(layer, limb)
 		color_image(., layer, limb)
+=======
+	if(!sprite_datum.layers)
+		return ..()
+
+	var/mutable_appearance/MA = mutable_appearance(layer = layer_real)
+	var/list/created_overlays = list()
+	created_overlays[MA] = overlay_flags
+	for(var/state in sprite_datum.layers)
+		var/mutable_appearance/returned = get_image(limb, layer_index, layer_real, state)
+		if(should_huskify(limb))
+			huskify_image(returned, limb)
+		else
+			color_image(returned, limb, layer_index, sprite_datum.layers[state])
+		MA.overlays += returned
+		add_emissive_blocker(created_overlays, returned, limb)
+	return created_overlays
+>>>>>>> fe636534 (dna catch-up + body markings as bodypart overlays (#13272))
 
 ///Get the image we need to draw on the person. Called from get_overlay() which is called from _bodyparts.dm. Limb can be null
 /datum/bodypart_overlay/mutant/get_image(image_layer, obj/item/bodypart/limb, layer_name)
 	if(!sprite_datum)
 		CRASH("Trying to call get_image() on [type] while it didn't have a sprite_datum. This shouldn't happen, report it as soon as possible.")
 
-	var/gender = (limb?.limb_gender == FEMALE) ? "f" : "m"
+	var/gender = limb?.limb_gender || "m"
 	var/list/icon_state_builder = list()
 	icon_state_builder += sprite_datum.gender_specific ? gender : "m" //Male is default because sprite accessories are so ancient they predate the concept of not hardcoding gender
 	if(layer_name)
