@@ -2650,6 +2650,7 @@
 /area/station/maintenance/starboard/fore)
 "aBz" = (
 /obj/structure/secure_safe/directional/north,
+/obj/structure/chair/comfy/brown/ntr,
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
 "aBB" = (
@@ -15158,10 +15159,6 @@
 /obj/machinery/light/directional/west,
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 4
-	},
-/obj/structure/chair/comfy/brown{
-	color = "#A46106";
-	dir = 1
 	},
 /turf/open/floor/wood/parquet,
 /area/station/command/heads_quarters/nt_rep)
