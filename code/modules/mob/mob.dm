@@ -929,13 +929,16 @@ GAME_VERB_NATIVE(/mob, DisDblClick, ".dblclick", null, argu = null as anything, 
 		stack_trace("received invalid cycle_dir [!isnull(cycle_dir) ? cycle_dir : "null"]")
 		return FALSE
 
+	var/hand_count = length(held_items)
+	//This proc does not work correctly for a hand count of less than 2 (most importantly for a hand count of 0, i.e. simplemobs and observers, it leads to a runtime error)
+	if (hand_count < 2)
+		return FALSE
+
 	if(SEND_SIGNAL(src, COMSIG_MOB_CYCLE_HAND, cycle_dir, climb, silent) & COMPONENT_BLOCK_CYCLE)
 		return FALSE
 
 	var/step = ((cycle_dir & NORTHWEST) != 0) ? 1 : -1
 	var/by_row = cycle_dir & (NORTH|SOUTH)
-
-	var/hand_count = held_items.len
 	var/num_rows = floor(hand_count / 2)
 	var/row = floor((initial_index - 1) / 2)
 	var/column = (initial_index - 1) % 2
