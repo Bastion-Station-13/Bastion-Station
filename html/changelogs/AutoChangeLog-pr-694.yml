@@ -1,0 +1,4 @@
+author: "btcbuster"
+delete-after: True
+changes:
+  - rscadd: "Added limper quirk from TG"
