@@ -84,7 +84,11 @@ window "mainwindow"
 		is-default = true
 		saved-params = "pos;size;is-minimized;is-maximized"
 		statusbar = false
+<<<<<<< HEAD
 		icon = 'bastionstation\\icons\\ui_icons\\common\\bastion_32.png'
+=======
+		icon = 'icons\\ui\\common\\ss13_32.png'
+>>>>>>> 41dce36d (fix the monkestation game window having the generic dreamseeker icon (#13328))
 		macro = "default"
 		menu = "menu"
 	elem "split"
