@@ -162,6 +162,7 @@
 		},
 		{
 			"type": "shell",
+<<<<<<< HEAD
 			"command": "bin/tgui-bench",
 			"windows": {
 				"command": ".\\bin\\tgui-bench.cmd"
@@ -188,6 +189,8 @@
 		},
 		{
 			"type": "shell",
+=======
+>>>>>>> d42cd239 (update rspack + typescript, making tgui build MUCH faster (also useful in-game tgui crash reports) (#13304))
 			"command": "bin/tgfont",
 			"windows": {
 				"command": ".\\bin\\tgfont.cmd"
