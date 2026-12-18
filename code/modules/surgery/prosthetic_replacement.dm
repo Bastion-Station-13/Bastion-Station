@@ -54,8 +54,11 @@
 		return FALSE
 	if(isbodypart(tool))
 		return TRUE // auto pass - "intended" use case
+<<<<<<< HEAD
 	if(is_type_in_list(tool, ANTI_DROP_BLACKLIST()))
 		return FALSE // same items that can't be used with anti-drop
+=======
+>>>>>>> d3ea6832b ([PORT] Any item can be a prosthetic arm (#13269))
 	if(is_type_in_list(tool, always_accepted_prosthetics))
 		return TRUE // auto pass - soulful prosthetics
 	if(tool.w_class < WEIGHT_CLASS_NORMAL || tool.w_class > WEIGHT_CLASS_BULKY)
@@ -139,6 +142,7 @@
 		target.adjustToxLoss(organ_rejection_dam)
 	display_results(
 		user, target,
+<<<<<<< HEAD
 		span_notice("You succeed in replacing [target]'s [parse_zone(target_zone)]."),
 		span_notice("[user] successfully replaces [target]'s [parse_zone(target_zone)] with [bodypart_to_attach]!"),
 		span_notice("[user] successfully replaces [target]'s [parse_zone(target_zone)]!"),
@@ -146,6 +150,16 @@
 	display_pain(target, "You feel synthetic sensation wash from your [parse_zone(target_zone)], which you can feel again!", TRUE)
 
 /datum/surgery_step/add_prosthetic/proc/handle_arbitrary_prosthetic(mob/user, mob/living/carbon/target, obj/item/thing_to_attach, target_zone)
+=======
+		span_notice("You succeed in replacing [target]'s [target.parse_zone_with_bodypart(target_zone)]."),
+		span_notice("[user] successfully replaces [target]'s [target.parse_zone_with_bodypart(target_zone)] with [bodypart_to_attach]!"),
+		span_notice("[user] successfully replaces [target]'s [target.parse_zone_with_bodypart(target_zone)]!"),
+	)
+	display_pain(target, "You feel synthetic sensation wash from your [target.parse_zone_with_bodypart(target_zone)], which you can feel again!", TRUE)
+
+/datum/surgery_step/add_prosthetic/proc/handle_arbitrary_prosthetic(mob/user, mob/living/carbon/target, obj/item/thing_to_attach, target_zone)
+	SSblackbox.record_feedback("tally", "arbitrary_prosthetic", 1, initial(thing_to_attach.name))
+>>>>>>> d3ea6832b ([PORT] Any item can be a prosthetic arm (#13269))
 	target.make_item_prosthetic(thing_to_attach, target_zone, 80)
 	display_results(
 		user, target,
