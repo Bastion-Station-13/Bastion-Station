@@ -245,7 +245,7 @@
 	var/volume_sum = 0
 
 	var/static/process_id = 0
-	process_id = (process_id + 1) % (SHORT_REAL_LIMIT - 1)
+	process_id = WRAP_UID(process_id + 1)
 	var/datum/gas_mixture/total_gas_mixture = new
 	var/list/total_cached_moles = total_gas_mixture.moles
 	var/list/cached_specific_heat = GAS_META[META_GAS_SPECIFIC_HEAT]

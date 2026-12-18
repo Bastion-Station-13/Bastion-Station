@@ -45,9 +45,15 @@
 		"thirteen",
 		"snake"
 		)
+	/// Lighting middleman, lets us do a flicker effect
+	var/datum/light_middleman/middleman
 
 /obj/item/lighter/Initialize(mapload)
 	. = ..()
+	if(IS_OVERLAY_LIGHT_SYSTEM(light_system))
+		middleman = new(src, "flashlight")
+		RegisterSignal(middleman, COMSIG_LIGHT_MIDDLEMAN_UPDATED, PROC_REF(light_updated))
+		middleman.being_overriding_light()
 	create_reagents(maximum_fuel, REFILLABLE | DRAWABLE)
 	reagents.add_reagent(fuel_type, maximum_fuel)
 	if(!overlay_state)
@@ -64,6 +70,16 @@
 	. = ..()
 	if(src.loc == user)
 		. += span_notice("It feels [get_volume_description()].")
+
+/obj/item/lighter/Destroy(force)
+	if(!isnull(middleman))
+		QDEL_NULL(middleman)
+	return ..()
+
+
+/obj/item/lighter/proc/light_updated(datum/source)
+	SIGNAL_HANDLER
+	fire_flicker_middleman(middleman)
 
 /obj/item/lighter/examine_more(mob/user)
 	. = ..()

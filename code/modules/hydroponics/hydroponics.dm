@@ -292,15 +292,9 @@
 				adjust_plant_nutriments(max(reagents.total_volume * (nutriment_drain_precent * 0.01), 0.05))
 
 			// Photosynthesis
-			if(isturf(loc))
-				var/turf/currentTurf = loc
-				var/lightAmt = currentTurf.get_lumcount()
-				if(myseed.get_gene(/datum/plant_gene/trait/plant_type/fungal_metabolism))
-					if(lightAmt < 0.2)
-						adjust_plant_health(-0.4 / rating)
-				else
-					if(lightAmt < 0.4)
-						adjust_plant_health(-0.8 / rating)
+			var/is_fungus = myseed.get_gene(/datum/plant_gene/trait/plant_type/fungal_metabolism)
+			if(astype(loc, /turf)?.check_lumcount_below(is_fungus ? 0.2 : 0.4))
+				adjust_plant_health((is_fungus ? -0.4 : -0.8) / rating)
 
 			// Water
 			if(!bio_boosted && !self_sustaining)
