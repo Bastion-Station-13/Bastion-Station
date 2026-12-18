@@ -139,6 +139,7 @@
 		finish_action(controller, FALSE, target_key)
 		return
 	if(slime_pawn.buckled == seat)
+<<<<<<< HEAD
 		if(SPT_PROB(SLIME_STACK_HOP_OFF_CHANCE, seconds_per_tick))
 			controller.clear_blackboard_key(target_key)
 			finish_action(controller, TRUE, target_key)
@@ -146,6 +147,15 @@
 	if(!slime_pawn.Adjacent(seat) || !slime_pawn.can_stack_onto(seat) || !slime_pawn.stack_onto(seat))
 		controller.clear_blackboard_key(target_key)
 		finish_action(controller, FALSE, target_key)
+=======
+		// one roll per perform, and we perform once a second
+		if(prob(SLIME_STACK_HOP_OFF_CHANCE))
+			return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED
+		return AI_BEHAVIOR_DELAY
+	if(!slime_pawn.wants_to_stack() || !slime_pawn.Adjacent(seat) || !slime_pawn.stack_onto(seat))
+		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
+	return AI_BEHAVIOR_DELAY
+>>>>>>> 16bbb7f4 (fix slime stack swapping (#13217))
 
 /datum/ai_behavior/slime_chase/stack/finish_action(datum/ai_controller/controller, succeeded, target_key)
 	var/mob/living/basic/slime/slime_pawn = controller.pawn
