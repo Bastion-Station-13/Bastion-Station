@@ -29,7 +29,17 @@
 
 /mob/living/simple_animal/hostile/vatbeast/Initialize(mapload)
 	. = ..()
+<<<<<<< HEAD:code/modules/mob/living/simple_animal/hostile/vatbeast.dm
 	var/datum/action/cooldown/tentacle_slap/slapper = new(src)
+=======
+
+	add_cell_sample()
+	AddElement(/datum/element/ai_retaliate)
+	AddComponent(/datum/component/ai_target_timer)
+	AddComponent(/datum/component/tameable, food_types = enjoyed_food, tame_chance = 30, bonus_tame_chance = 0)
+
+	var/datum/action/cooldown/tentacle_slap/slapper = new (src)
+>>>>>>> 23784773 (Fixes lobstrosity pet AI, bees finding hives, and lets you hand feed animals (#13230)):code/modules/mob/living/basic/cytology/vatbeast.dm
 	slapper.Grant(src)
 
 	add_cell_sample()
