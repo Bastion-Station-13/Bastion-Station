@@ -196,6 +196,11 @@
 	blood_overlay_type = "coat"
 	body_parts_covered = CHEST|ARMS
 	species_exception = list(/datum/species/golem)
+<<<<<<< HEAD
+=======
+	has_coat_pockets = TRUE
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
+>>>>>>> 0fc099aec (Spookycarp (ports TG Sleeping Carp rework) (#13212))
 
 /obj/item/clothing/suit/toggle/lawyer/purple
 	name = "purple suit jacket"

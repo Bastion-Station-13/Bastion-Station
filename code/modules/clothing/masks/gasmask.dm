@@ -428,6 +428,11 @@ GLOBAL_LIST_INIT(clown_mask_options, list(
 	inhand_icon_state = null
 	has_fov = FALSE
 	flags_cover = MASKCOVERSEYES
+<<<<<<< HEAD
+=======
+	clothing_flags = parent_type::clothing_flags | CARP_STYLE_FACTOR
+	fishing_modifier = -4
+>>>>>>> 0fc099aec (Spookycarp (ports TG Sleeping Carp rework) (#13212))
 
 /obj/item/clothing/mask/gas/tiki_mask
 	name = "tiki mask"
