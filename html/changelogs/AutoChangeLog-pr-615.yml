@@ -1,0 +1,4 @@
+author: "JupiterJaeden"
+delete-after: True
+changes:
+  - bugfix: "Fixes the lobby music not playing on connect sometimes (maybe)"
