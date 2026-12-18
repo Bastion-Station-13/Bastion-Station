@@ -1,0 +1,9 @@
+author: "JupiterJaeden"
+delete-after: True
+changes:
+  - bugfix: "Fixes a runtime error caused by trying to release a qdeleted mouse from a mob_holder."
+  - bugfix: "Fixes a runtime error caused by OSay being used on a qdeleted object (possible if the object is qdeleted in between the start of the input box opening and final input being submitted)"
+  - bugfix: "Fixes a runtime error caused by an obsessed assassinate objective target cryo'ing/otherwise being qdeleted."
+  - bugfix: "Fixes a runtime error caused by the cassette DJ station being force stopped when there is no active song selected."
+  - bugfix: "Fixes a runtime error caused by an abstract spacevine_mutation subtype being selectable as a mutation for space vine spawning."
+  - bugfix: "Fixes a runtime error caused by observers/simplemobs (or any other controllable mob without hands) trying to swap/cycle hands."
