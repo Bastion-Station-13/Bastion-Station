@@ -1853,6 +1853,7 @@
 #include "code\datums\quirks\negative_quirks\kleptomaniac.dm"
 #include "code\datums\quirks\negative_quirks\language_quirks.dm"
 #include "code\datums\quirks\negative_quirks\light_drinker.dm"
+#include "code\datums\quirks\negative_quirks\limper.dm"
 #include "code\datums\quirks\negative_quirks\lisp.dm"
 #include "code\datums\quirks\negative_quirks\material_bane.dm"
 #include "code\datums\quirks\negative_quirks\monophobia.dm"
