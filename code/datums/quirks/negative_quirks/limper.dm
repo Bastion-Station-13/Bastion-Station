@@ -1,7 +1,7 @@
 /datum/quirk/item_quirk/limper
 	name = "Limper"
 	desc = "You have a pronounced limp when you walk. This will slow you down considerably. Good thing you brought your cane."
-	icon = FA_ICON_PERSON_CANE
+	icon = FA_ICON_CANDY_CANE
 	gain_text = span_danger("Your leg feels a bit weak.")
 	lose_text = span_notice("Your legs feel normal again.")
 	medical_record_text = "Patient appears to suffer from a weakness in the leg."
