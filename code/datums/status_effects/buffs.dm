@@ -154,7 +154,7 @@
 //Being on fire will suppress this healing
 /datum/status_effect/fleshmend
 	id = "fleshmend"
-	duration = 10 SECONDS
+	duration = 15 SECONDS
 	alert_type = /atom/movable/screen/alert/status_effect/fleshmend
 	show_duration = TRUE
 
