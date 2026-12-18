@@ -167,3 +167,20 @@
 	worn_icon = 'icons/mob/clothing/under/suits.dmi'
 	icon_state = "starsuit"
 	can_adjust = FALSE
+<<<<<<< HEAD
+=======
+
+/obj/item/clothing/under/suit/sweatervest
+	name = "sweater vest"
+	desc = "The vest is also a sweater! Stylish and comfy."
+	icon_state = "sweatervest"
+	inhand_icon_state = null
+
+/obj/item/clothing/under/suit/tuxedo/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/adjust_fishing_difficulty, 4) //You aren't going to fish with this are you?
+
+/obj/item/clothing/under/suit/carpskin/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/adjust_fishing_difficulty, -4)
+>>>>>>> 9ec7a1e73 (Levs hair and clothes (#13321))
