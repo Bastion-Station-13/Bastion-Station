@@ -39,11 +39,16 @@ ARTIFACT_SETUP(/obj/machinery/power/generator_artifact, SSmachines, null, /datum
 	///does the power output fluctuate
 	var/unstable_generation = FALSE
 
+<<<<<<< HEAD
 /datum/artifact_effect/generator/setup() //TODO: Make this use some weird scaling math to have it pick higher numbers at lower odds
 	if(prob(65))
 		power_gen = rand(1 KW, MAX_POSSIBLE_GEN / 2)
 	else
 		power_gen = rand(1 KW, MAX_POSSIBLE_GEN)
+=======
+/datum/artifact_effect/generator/setup()
+	power_gen = min(max(gaussian(350 MW, 200 MW),1 MW),MAX_POSSIBLE_GEN)
+>>>>>>> e63c1b36 ([Artifacts] Stops generator artifacts from eating all the power. (#13309))
 	unstable_generation = prob(40)
 	potency = power_gen / (6 MW) // 100 potency at 600MW generation
 
