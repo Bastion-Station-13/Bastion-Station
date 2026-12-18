@@ -135,8 +135,12 @@
 	if(SSshuttle.arrivals?.mode == SHUTTLE_CALL)
 		var/atom/movable/screen/splash/Spl = new(null, null, boarder.client, TRUE)
 		Spl.Fade(TRUE)
+<<<<<<< HEAD
 		boarder.playsound_local(get_turf(boarder), 'sound/announcer/default/welcome.ogg', 50)
 	boarder.update_parallax_teleport()
+=======
+		boarder.playsound_local(get_turf(boarder), 'sound/announcer/duke/welcome/welcome2.ogg', 50) //MONKESTATION EDIT
+>>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 
 /area/shuttle/pod_1
