@@ -72,6 +72,71 @@
 	..()
 	blacklist += subtypesof(/obj/item/gun/energy/laser)
 
+<<<<<<< HEAD
+=======
+/datum/crafting_recipe/ioncarbine
+	name = "Ion Carbine"
+	tool_behaviors = list(TOOL_SCREWDRIVER, TOOL_WIRECUTTER)
+	result = /obj/item/gun/energy/ionrifle/carbine
+	reqs = list(
+		/obj/item/gun/energy/laser = 1,
+		/obj/item/stack/cable_coil = 5,
+		/obj/item/weaponcrafting/gunkit/ion = 1,
+	)
+	time = 20 SECONDS
+	category = CAT_WEAPON_RANGED
+
+/datum/crafting_recipe/ioncarbine/New()
+	..()
+	blacklist += subtypesof(/obj/item/gun/energy/laser)
+
+/datum/crafting_recipe/lasercannon
+	name = "Laser Cannon"
+	tool_behaviors = list(TOOL_SCREWDRIVER, TOOL_WIRECUTTER)
+	result = /obj/item/gun/energy/laser/cannon/hitscan
+	reqs = list(
+		/obj/item/gun/energy/laser = 1,
+		/obj/item/stack/cable_coil = 5,
+		/obj/item/weaponcrafting/gunkit/lasercannon = 1,
+	)
+	time = 20 SECONDS
+	category = CAT_WEAPON_RANGED
+
+/datum/crafting_recipe/lasercannon/New()
+	..()
+	blacklist += subtypesof(/obj/item/gun/energy/laser)
+
+/datum/crafting_recipe/decloner
+	name = "Biological Demolecularisor"
+	tool_behaviors = list(TOOL_SCREWDRIVER, TOOL_WIRECUTTER)
+	result = /obj/item/gun/energy/decloner
+	reqs = list(
+		/obj/item/gun/energy/laser = 1,
+		/obj/item/stack/cable_coil = 5,
+		/obj/item/weaponcrafting/gunkit/decloner = 1,
+		/datum/reagent/baldium = 30,
+		/datum/reagent/toxin/mutagen = 4,
+	)
+	time = 20 SECONDS
+	category = CAT_WEAPON_RANGED
+
+/datum/crafting_recipe/decloner/New()
+	..()
+	blacklist += subtypesof(/obj/item/gun/energy/laser)
+
+/datum/crafting_recipe/teslacannon
+	name = "Tesla Cannon"
+	tool_behaviors = list(TOOL_SCREWDRIVER, TOOL_WIRECUTTER)
+	result = /obj/item/gun/energy/tesla_cannon
+	reqs = list(
+		/obj/item/assembly/signaler/anomaly/flux = 1,
+		/obj/item/stack/cable_coil = 5,
+		/obj/item/weaponcrafting/gunkit/tesla = 1,
+	)
+	time = 20 SECONDS
+	category = CAT_WEAPON_RANGED
+
+>>>>>>> 33a1f40b (Adds an accelerator mode to the Allstar SC-1B and groups laser cannons under one base type (#13267))
 /datum/crafting_recipe/improvised_pneumatic_cannon //Pretty easy to obtain but
 	name = "Pneumatic Cannon"
 	result = /obj/item/pneumatic_cannon/ghetto

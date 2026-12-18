@@ -34221,6 +34221,22 @@
 	},
 /turf/open/floor/iron/dark/herringbone,
 /area/centcom/central_command_areas/evacuation)
+<<<<<<< HEAD
+=======
+"xxE" = (
+/obj/structure/table/reinforced,
+/obj/machinery/recharger{
+	pixel_y = 4
+	},
+/obj/effect/turf_decal/trimline/red/real_red/filled/line{
+	dir = 10
+	},
+/obj/item/gun/energy/laser/cannon/accelerator{
+	pixel_y = -8
+	},
+/turf/open/floor/iron/dark,
+/area/centcom/central_command_areas/admin)
+>>>>>>> 33a1f40b (Adds an accelerator mode to the Allstar SC-1B and groups laser cannons under one base type (#13267))
 "xxR" = (
 /obj/machinery/reagentgrinder{
 	pixel_x = -1;
