@@ -1,8 +1,0 @@
-author: "JupiterJaeden"
-delete-after: True
-changes:
-  - bugfix: "Fixes a bug where the 'mystic' storyteller had its can_run_event() proc overriden twice, and the 'wizard' storyteller (admin-only) did not have its can_run_event() proc overriden."
-  - bugfix: "The mapvote_hud screen element now properly initializes with its arguments."
-  - config: "Moves the map vote display to be below the sister server buttons instead of layered underneath them."
-  - config: "The storyteller vote will now select 5 options instead of 6. In addition, 4 of these options will be randomly chosen. \"The Sleeper\" and \"The Green\" are no longer guaranteed to show up.  \"The Guide\" is still guaranteed."
-  - config: "The minimum population required for every storyteller has been multiplied by 0.5, allowing some of the more interesting ones to show up on lower pop, and increasing variety."

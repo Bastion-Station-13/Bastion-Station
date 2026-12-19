@@ -143,3 +143,47 @@
       - [ ] You documented all of your changes.'
   btcbuster:
   - rscadd: Added limper quirk from TG
+2026-12-19:
+  JupiterJaeden:
+  - bugfix: Fixes a runtime error caused by trying to release a qdeleted mouse from
+      a mob_holder.
+  - bugfix: Fixes a runtime error caused by OSay being used on a qdeleted object (possible
+      if the object is qdeleted in between the start of the input box opening and
+      final input being submitted)
+  - bugfix: Fixes a runtime error caused by an obsessed assassinate objective target
+      cryo'ing/otherwise being qdeleted.
+  - bugfix: Fixes a runtime error caused by the cassette DJ station being force stopped
+      when there is no active song selected.
+  - bugfix: Fixes a runtime error caused by an abstract spacevine_mutation subtype
+      being selectable as a mutation for space vine spawning.
+  - bugfix: Fixes a runtime error caused by observers/simplemobs (or any other controllable
+      mob without hands) trying to swap/cycle hands.
+  - bugfix: Fixes the lobby music not playing on connect sometimes (maybe)
+  - bugfix: 'Fixes several major bugs with the ''automatic fire'' component (automatic
+      firing guns):'
+  - bugfix: Fixes a bug where you would stop autofiring if your cursor ever went over
+      a tile you couldnt see.
+  - bugfix: Fixes a bug where you would stop autofiring if you ever dragged your cursor
+      over a mob (it would try to click-drag instead).
+  - bugfix: Fixes a major bug causing all fire delay values to actually be 0.5 deciseconds
+      higher than they are hardcoded.
+  - bugfix: Updates every autofire fire delay in the game to match the new, bug fixed
+      version (so the behavior should be the same as before).
+  - balance: Changes WT-550s from an (effective) 0.15 fire delay -> 0.2 fire delay.
+      (DPS reduction from ~100 -> ~75).
+  - balance: Makes it so that AP falloff per tile now simply floors a projectile's
+      AP value at 0 and cannot cause negative AP effects.
+  - balance: Sets the hyeosong laser rifle disabler mode from 25 stamina damage ->
+      24 stamina damage.
+  - bugfix: Fixes a bug where the 'mystic' storyteller had its can_run_event() proc
+      overriden twice, and the 'wizard' storyteller (admin-only) did not have its
+      can_run_event() proc overriden.
+  - bugfix: The mapvote_hud screen element now properly initializes with its arguments.
+  - config: Moves the map vote display to be below the sister server buttons instead
+      of layered underneath them.
+  - config: The storyteller vote will now select 5 options instead of 6. In addition,
+      4 of these options will be randomly chosen. "The Sleeper" and "The Green" are
+      no longer guaranteed to show up.  "The Guide" is still guaranteed.
+  - config: The minimum population required for every storyteller has been multiplied
+      by 0.5, allowing some of the more interesting ones to show up on lower pop,
+      and increasing variety.
