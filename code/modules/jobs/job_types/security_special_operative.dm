@@ -20,7 +20,7 @@
 	departments_list = list(
 		/datum/job_department/security,
 	)
-	job_flags = STATION_JOB_FLAGS
+	job_flags = STATION_JOB_FLAGS | JOB_CANNOT_OPEN_SLOTS
 	antag_capacity_points = 3
 
 /datum/job/security_special_operative/special_check_latejoin(client/latejoin)

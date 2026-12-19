@@ -57,17 +57,19 @@ export const JobEntry: React.FC<{
   const isSecuritySpecialOperative =
     jobName === 'Security Special Operative';
   const jobIcon = JOB2ICON[jobName] || null;
-  const buttonTextColor = isSecuritySpecialOperative
-    ? 'white'
-    : job.unavailable_reason
-      ? '#616161' // Dark grey font
+  const buttonTextColor = job.unavailable_reason
+    ? '#616161' // Dark grey font
+    : isSecuritySpecialOperative
+      ? 'white'
       : Color.fromHex(department.color).darken(90).toString();
   return (
     <Button
       fluid
       style={{
         backgroundImage: isSecuritySpecialOperative
-          ? SECURITY_SPECIAL_OPERATIVE_BACKGROUND
+          ? job.unavailable_reason
+            ? undefined
+            : SECURITY_SPECIAL_OPERATIVE_BACKGROUND
           : undefined,
         // Try not to think too hard about this one.
         backgroundColor: job.unavailable_reason

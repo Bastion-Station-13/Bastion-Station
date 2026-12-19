@@ -257,7 +257,7 @@
 	applied_modules = list(
 		/obj/item/mod/module/projectile_dampener,
 		/obj/item/mod/module/jetpack,
-		/obj/item/mod/module/storage/large_capacity,
+		/obj/item/mod/module/storage/syndicate,
 		/obj/item/mod/module/holster,
 		/obj/item/mod/module/magnetic_harness,
 	)

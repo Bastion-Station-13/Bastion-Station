@@ -214,6 +214,7 @@
 	icon = 'icons/obj/weapons/guns/ballistic.dmi'
 	icon_state = "miniuzi"
 	base_icon_state = "miniuzi"
+	w_class = WEIGHT_CLASS_NORMAL
 	bolt_type = BOLT_TYPE_OPEN
 	show_bolt_icon = FALSE
 	rack_sound = 'sound/items/weapons/gun/pistol/slide_lock.ogg'
@@ -241,6 +242,7 @@
 	icon = 'bastionstation/icons/security_special_operative/weapon/ballistic.dmi'
 	icon_state = "webley"
 	base_icon_state = "webley"
+	w_class = WEIGHT_CLASS_NORMAL
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/security_special_operative
 	pin = /obj/item/firing_pin
 
@@ -254,7 +256,7 @@
 	lefthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand_left.dmi'
 	righthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand_right.dmi'
 	slot_flags = ITEM_SLOT_BELT
-	w_class = WEIGHT_CLASS_SMALL
+	w_class = WEIGHT_CLASS_NORMAL
 	hitsound = 'sound/items/weapons/bladeslice.ogg'
 	pickup_sound = 'sound/items/unsheath.ogg'
 	drop_sound = 'sound/items/sheath.ogg'
@@ -300,6 +302,7 @@
 	icon = 'bastionstation/icons/security_special_operative/weapon/baton.dmi'
 	inhand_icon_state = "qrfbaton"
 	base_icon_state = "qrfbaton"
+	w_class = WEIGHT_CLASS_NORMAL
 	lefthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand_left.dmi'
 	righthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand_right.dmi'
 	active = TRUE
@@ -388,7 +391,7 @@
 	inhand_icon_state = "wavegun_debilitate"
 	lefthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand_left.dmi'
 	righthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand_right.dmi'
-	w_class = WEIGHT_CLASS_SMALL
+	w_class = WEIGHT_CLASS_NORMAL
 	cell_type = /obj/item/stock_parts/power_store/cell/security_special_operative_wavegun
 	holds_charge = TRUE
 	recharge_time = 8 SECONDS
@@ -521,7 +524,7 @@
 	righthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand64_right.dmi'
 	inhand_x_dimension = 64
 	inhand_y_dimension = 64
-	w_class = WEIGHT_CLASS_SMALL
+	w_class = WEIGHT_CLASS_NORMAL
 	cell_type = /obj/item/stock_parts/power_store/cell/security_special_operative_xm05
 	ammo_type = list(/obj/item/ammo_casing/energy/electrode/security_special_operative)
 	modifystate = FALSE
@@ -712,10 +715,37 @@
 	box = /obj/item/storage/box/survival/security
 	implants = list(/obj/item/implant/mindshield)
 
+/datum/antagonist/security_special_operative_support
+	name = "Security Special Operative Support Unit"
+	job_rank = JOB_SECURITY_OFFICER
+	antagpanel_category = "Security"
+	show_in_antagpanel = FALSE
+	show_name_in_check_antagonists = TRUE
+	ui_name = null
+
+/datum/antagonist/security_special_operative_support/forge_objectives()
+	var/datum/objective/custom/support_objective = new()
+	support_objective.owner = owner
+	support_objective.name = "Special Operative Support Directive"
+	support_objective.explanation_text = "You are the Security Special Operative Support unit! You are effectively a normal officer, however the SSO should be considered your boss alongside the head of security, stick together!"
+	support_objective.completed = TRUE
+	objectives += support_objective
+
+/datum/antagonist/security_special_operative_support/greet()
+	to_chat(owner.current, span_big("You are the Security Special Operative Support unit!"))
+	to_chat(owner.current, span_boldnotice("You are effectively a normal officer, however the SSO should be considered your boss alongside the head of security, stick together!"))
+	owner.announce_objectives()
+
+/datum/antagonist/security_special_operative_support/on_gain()
+	owner.special_role = "Special Operative Support Unit"
+	forge_objectives()
+	. = ..()
+
 /obj/item/antag_spawner/loadout/security_special_operative_support
 	name = "Special Operative Support Beacon"
 	desc = "A single-use beacon that calls a ghost to the field as a security support officer."
 	outfit = /datum/outfit/job/security_special_operative_support
+	antag_datum = /datum/antagonist/security_special_operative_support
 	poll_role_check = null
 	role_to_play = "Special Operative Support Unit"
 	fail_text = "No eligible ghosts responded to the support call. The beacon is still available to try again."
