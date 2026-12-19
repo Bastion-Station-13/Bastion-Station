@@ -59,6 +59,7 @@ const BASEICONS = {
   'Security Officer (Medical)': 'shield-halved',
   'Security Officer (Science)': 'shield-halved',
   'Security Officer': 'shield-halved',
+  'Security Special Operative': 'shield-halved',
   'Network Admin': 'signal',
   'Shaft Miner': 'digging',
   Skeleton: 'skull-crossbones',
