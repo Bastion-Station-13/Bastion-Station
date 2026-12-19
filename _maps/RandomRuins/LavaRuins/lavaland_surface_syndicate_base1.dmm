@@ -2188,6 +2188,17 @@
 /obj/effect/mob_spawn/ghost_role/human/lavaland_syndicate/comms{
 	dir = 8
 	},
+<<<<<<< HEAD
+=======
+/obj/structure/bed,
+/obj/item/bedsheet/syndie{
+	pixel_x = 0;
+	pixel_y = 3
+	},
+/obj/effect/mapping_helpers/syndicate_base_shield/lavaland{
+	protected_areas = list(/area/ruin/syndicate_lava_base)
+	},
+>>>>>>> 07b0e0e27 (Syndicate Ghost ruins are now unbreachable until they are staffed. (#13338))
 /turf/open/floor/carpet/grimey,
 /area/ruin/syndicate_lava_base/dormitories)
 "oM" = (
