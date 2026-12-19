@@ -13,6 +13,8 @@
 	var/list/datum/action/powers = list()
 	/// Have we chosen a weapon yet?
 	var/weapon_claimed = FALSE
+	/// Permanent unarmed style if the hunter claimed The Ordinary Rabbit instead of a trick weapon.
+	var/datum/martial_art/ordinary_rabbit/rabbit_style
 	var/give_objectives = TRUE
 	///how many rabbits have we found
 	var/rabbits_spotted = 0
@@ -52,6 +54,11 @@
 	current_mob.update_sight()
 	current_mob.faction |= FACTION_RABBITS
 	RegisterSignal(current_mob, COMSIG_MOB_LOGIN, PROC_REF(setup_bnuuy_images))
+<<<<<<< HEAD
+=======
+	RegisterSignals(current_mob, list(COMSIG_USER_ITEM_INTERACTION, COMSIG_USER_ITEM_INTERACTION_SECONDARY), PROC_REF(on_item_interaction))
+	RegisterSignals(current_mob, list(COMSIG_HUMAN_MELEE_UNARMED_ATTACK, COMSIG_LIVING_UNARMED_ATTACK), PROC_REF(on_unarmed_attack))
+>>>>>>> 053afc52 (The Ordinary Rabbit: monster hunters finally get the martial arts they've been lied to about (also, new rabbit mask sprite) (#13302))
 	rabbit_tracker = new(current_mob, CALLBACK(src, PROC_REF(update_bnnuy_visibility)))
 
 /datum/antagonist/monsterhunter/remove_innate_effects(mob/living/mob_override)
@@ -60,7 +67,11 @@
 	current_mob.remove_traits(granted_traits, HUNTER_TRAIT)
 	current_mob.faction -= FACTION_RABBITS
 	current_mob.update_sight()
+<<<<<<< HEAD
 	UnregisterSignal(current_mob, COMSIG_MOB_LOGIN)
+=======
+	UnregisterSignal(current_mob, list(COMSIG_MOB_LOGIN, COMSIG_USER_ITEM_INTERACTION, COMSIG_USER_ITEM_INTERACTION_SECONDARY, COMSIG_HUMAN_MELEE_UNARMED_ATTACK, COMSIG_LIVING_UNARMED_ATTACK))
+>>>>>>> 053afc52 (The Ordinary Rabbit: monster hunters finally get the martial arts they've been lied to about (also, new rabbit mask sprite) (#13302))
 	QDEL_NULL(rabbit_tracker)
 
 /datum/antagonist/monsterhunter/on_gain()
@@ -88,7 +99,15 @@
 
 /datum/antagonist/monsterhunter/on_removal()
 	UnregisterSignal(src, COMSIG_GAIN_INSIGHT)
+<<<<<<< HEAD
 	owner.remove_traits(mind_traits, HUNTER_TRAIT)
+=======
+	QDEL_LIST(powers)
+	QDEL_NULL(rabbit_style)
+	owner.remove_traits(mind_traits, HUNTER_TRAIT)
+	owner.current?.remove_status_effect(/datum/status_effect/queens_crown)
+	owner.current?.remove_status_effect(/datum/status_effect/ordinary_rabbit_aftermath)
+>>>>>>> 053afc52 (The Ordinary Rabbit: monster hunters finally get the martial arts they've been lied to about (also, new rabbit mask sprite) (#13302))
 	QDEL_LIST(rabbits)
 	locator?.hunter = null
 	locator = null
@@ -169,6 +188,36 @@
 			continue
 		bnnuy.update_far_image(owner.current)
 
+<<<<<<< HEAD
+=======
+/// rifts are invisible, so a weapon click "on" one really lands on the floor or whatever junk is sitting on that tile
+/datum/antagonist/monsterhunter/proc/on_item_interaction(mob/living/user, atom/target, obj/item/tool, list/modifiers)
+	SIGNAL_HANDLER
+	if(ismob(target) || !istype(tool, /obj/item/melee/trick_weapon))
+		return NONE
+	var/obj/effect/bnnuy/rift = locate() in get_turf(target)
+	if(!(rift in rabbits) || rift == target)
+		return NONE
+	INVOKE_ASYNC(rift, TYPE_PROC_REF(/atom, item_interaction), user, tool, modifiers)
+	return ITEM_INTERACT_SUCCESS
+
+/// bare-handed counterpart to on_item_interaction for rifts buried under furniture or junk
+/datum/antagonist/monsterhunter/proc/on_unarmed_attack(mob/living/user, atom/target, proximity, list/modifiers)
+	SIGNAL_HANDLER
+	if(!proximity || ismob(target) || target == user || isnull(rabbit_style))
+		return NONE
+	if(GET_ACTIVE_MARTIAL_ART(user) != rabbit_style)
+		return NONE
+	var/obj/effect/bnnuy/rift = locate() in get_turf(target)
+	if(!(rift in rabbits) || rift == target)
+		return NONE
+	if(user.is_holding_items())
+		user.balloon_alert(user, "free your other hand!")
+		return COMPONENT_CANCEL_ATTACK_CHAIN
+	INVOKE_ASYNC(rift, TYPE_PROC_REF(/obj/effect/bnnuy, open_rift), user, null)
+	return COMPONENT_CANCEL_ATTACK_CHAIN
+
+>>>>>>> 053afc52 (The Ordinary Rabbit: monster hunters finally get the martial arts they've been lied to about (also, new rabbit mask sprite) (#13302))
 /datum/antagonist/monsterhunter/proc/update_bnnuy_visibility(atom/movable/tracked, atom/movable/mover, atom/old_loc, dir)
 	for(var/obj/effect/bnnuy/bnnuy as anything in rabbits)
 		if(QDELETED(bnnuy))
@@ -180,6 +229,9 @@
 	for(var/datum/action/all_powers as anything in powers)
 		all_powers.Remove(old_body)
 		all_powers.Grant(new_body)
+	if(rabbit_style)
+		rabbit_style.unlearn(old_body)
+		rabbit_style.teach(new_body)
 
 /datum/antagonist/monsterhunter/ui_data(mob/user)
 	var/completed = TRUE
@@ -189,6 +241,7 @@
 			break
 	return list(
 		"weapon_claimed" = weapon_claimed,
+		"claimed_martial_art" = !isnull(rabbit_style),
 		"rabbits_spotted" = rabbits_spotted,
 		"rabbits_remaining" = length(rabbits),
 		"all_completed" = completed,
@@ -206,7 +259,21 @@
 			"icon" = trick_weapon::icon_preview || trick_weapon::icon,
 			"icon_state" = trick_weapon::icon_state_preview || trick_weapon::icon_state,
 		))
+<<<<<<< HEAD
 	return list("weapons" = weapons)
+=======
+	weapons += list(list(
+		"id" = /datum/martial_art/ordinary_rabbit,
+		"name" = /datum/martial_art/ordinary_rabbit::name,
+		"desc" = /datum/martial_art/ordinary_rabbit::ui_desc,
+		"icon" = 'icons/mob/rabbit.dmi',
+		"icon_state" = "white_rabbit",
+	))
+	return list(
+		"weapons" = weapons,
+		"journal" = journal,
+	)
+>>>>>>> 053afc52 (The Ordinary Rabbit: monster hunters finally get the martial arts they've been lied to about (also, new rabbit mask sprite) (#13302))
 
 /datum/antagonist/monsterhunter/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
@@ -219,6 +286,10 @@
 			if(isnull(params["weapon"]) || weapon_claimed)
 				return
 			var/weapon_type = text2path(params["weapon"])
+			if(weapon_type == /datum/martial_art/ordinary_rabbit)
+				weapon_claimed = TRUE
+				claim_ordinary_rabbit(user)
+				return
 			if(!ispath(weapon_type, /obj/item/melee/trick_weapon))
 				return
 			weapon_claimed = TRUE
@@ -253,6 +324,17 @@
 		"style" = STYLE_SYNDICATE,
 		"spawn" = weapon
 	))
+
+/datum/antagonist/monsterhunter/proc/claim_ordinary_rabbit(mob/living/user)
+	user.log_message("claimed The Ordinary Rabbit martial art as their Monster Hunter weapon.", LOG_GAME)
+	rabbit_style = new /datum/martial_art/ordinary_rabbit(src)
+	rabbit_style.teach(user)
+
+	var/datum/action/cooldown/mob_cooldown/charge/throat_lunge/lunge = new(null, rabbit_style)
+	lunge.Grant(user)
+	powers += lunge
+
+	to_chat(user, span_boldnotice("No blade at all, then. Only your hands, and no pretense about it. Very well -- an ordinary rabbit carries nothing either, and nobody laughs twice."))
 
 /datum/antagonist/monsterhunter/get_preview_icon()
 	var/mob/living/carbon/human/dummy/consistent/hunter = new
@@ -405,11 +487,6 @@
 		kill_monster.target = target
 		prey += target
 		add_objective(kill_monster)
-
-/obj/item/clothing/mask/monster_preview_mask
-	name = "Monster Preview Mask"
-	worn_icon = 'icons/mob/clothing/mask.dmi'
-	worn_icon_state = "monoclerabbit"
 
 /datum/antagonist/monsterhunter/roundend_report()
 	var/list/parts = list()
