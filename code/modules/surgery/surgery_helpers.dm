@@ -1,30 +1,11 @@
-/proc/get_location_modifier(mob/located_mob)
-	var/turf/mob_turf = get_turf(located_mob)
-	// monkestation start: alien surgical tables are even faster
-	if(locate(/obj/structure/table/optable/abductor, mob_turf))
-		return 1.2
-	// monkestation end
-	else if(locate(/obj/structure/table/optable, mob_turf))
-		return 1
-	else if(locate(/obj/machinery/stasis, mob_turf))
-		return 0.9
-	else if(locate(/obj/structure/bed/medical, mob_turf) || locate(/obj/structure/bed/medical/emergency, mob_turf) || locate(/obj/structure/bed/pod, mob_turf))
-		return 0.85
-	else if(locate(/obj/structure/table, mob_turf))
-		return 0.8
-	else if(locate(/obj/structure/bed, mob_turf))
-		return 0.7
-	else
-		return 0.5
-
-/proc/get_location_accessible(mob/located_mob, location)
+/proc/get_location_accessible(mob/located_mob, location, excluded_slots = NONE)
 	var/covered_locations = 0 //based on body_parts_covered
 	var/face_covered = 0 //based on flags_inv
 	var/eyesmouth_covered = 0 //based on flags_cover
 	if(iscarbon(located_mob))
 		var/mob/living/carbon/clothed_carbon = located_mob
 		for(var/obj/item/clothing/clothes in list(clothed_carbon.back, clothed_carbon.wear_mask, clothed_carbon.head, clothed_carbon.wear_neck))
-			if(clothes.flags_cover & ALLOW_SURGERY_THROUGH)
+			if((clothes.flags_cover & ALLOW_SURGERY_THROUGH) || (clothes.slot_flags & excluded_slots))
 				continue
 			covered_locations |= clothes.body_parts_covered
 			face_covered |= clothes.flags_inv
@@ -32,7 +13,7 @@
 		if(ishuman(clothed_carbon))
 			var/mob/living/carbon/human/clothed_human = clothed_carbon
 			for(var/obj/item/clothes in list(clothed_human.wear_suit, clothed_human.w_uniform, clothed_human.shoes, clothed_human.belt, clothed_human.gloves, clothed_human.glasses, clothed_human.ears))
-				if(clothes.flags_cover & ALLOW_SURGERY_THROUGH)
+				if((clothes.flags_cover & ALLOW_SURGERY_THROUGH) || (clothes.slot_flags & excluded_slots))
 					continue
 				covered_locations |= clothes.body_parts_covered
 				face_covered |= clothes.flags_inv

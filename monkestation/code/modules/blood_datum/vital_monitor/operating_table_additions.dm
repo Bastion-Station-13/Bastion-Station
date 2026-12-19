@@ -14,16 +14,14 @@
 
 /obj/machinery/computer/operating/ui_data(mob/user)
 	var/list/data = ..()
-	if(isnull(table))
+	var/mob/living/carbon/patient = get_patient()
+	if(isnull(patient))
 		return data
 
-	if(isnull(table.patient))
-		return data
-
-	var/obj/item/organ/patient_brain = table.patient.get_organ_slot(ORGAN_SLOT_BRAIN)
+	var/obj/item/organ/patient_brain = patient.get_organ_slot(ORGAN_SLOT_BRAIN)
 	data["patient"]["brain"] = isnull(patient_brain) ? 100 : ((patient_brain.damage / patient_brain.maxHealth) * 100)
-	data["patient"]["bloodVolumePercent"] = round((table.patient.blood_volume / BLOOD_VOLUME_NORMAL) * 100)
-	data["patient"]["heartRate"] = table.patient.get_pretend_heart_rate()
+	data["patient"]["bloodVolumePercent"] = round((patient.blood_volume / BLOOD_VOLUME_NORMAL) * 100)
+	data["patient"]["heartRate"] = patient.get_pretend_heart_rate()
 	// We can also show pain and stuff here if we want.
 
 	return data

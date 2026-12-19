@@ -57,6 +57,8 @@
 	/// The size of the reagent container if the organ is edible
 	var/reagent_vol = 10
 
+	/// Whether this organ has already had some of its damage repaired by surgery
+	var/operated = FALSE
 	/// Time this organ has failed for
 	var/failure_time = 0
 	/// Do we affect the appearance of our mob. Used to save time in preference code

@@ -807,6 +807,7 @@
 /obj/structure/table/optable/Destroy()
 	if(computer && computer.table == src)
 		computer.table = null
+		computer.swap_patient(patient, null)
 	patient = null
 	QDEL_NULL(air_tank)
 	if (breath_mask?.loc == src)
@@ -817,6 +818,13 @@
 /obj/structure/table/optable/tablepush(mob/living/user, mob/living/pushed_mob)
 	. = ..()
 	buckle_mob(pushed_mob)
+
+/obj/structure/table/optable/table_place_act(mob/living/user, obj/item/tool, list/modifiers)
+	if(!isnull(patient) && (tool.item_flags & SURGICAL_TOOL))
+		tool.melee_attack_chain(user, patient, modifiers)
+		return ITEM_INTERACT_SUCCESS
+
+	return ..()
 
 /obj/structure/table/optable/add_context(atom/source, list/context, obj/item/held_item, mob/living/user)
 	. = ..()
@@ -908,16 +916,16 @@
 
 /obj/structure/table/optable/proc/set_patient(mob/living/carbon/new_patient)
 	if (patient)
-		UnregisterSignal(patient, list(COMSIG_MOB_SURGERY_STARTED, COMSIG_MOB_SURGERY_FINISHED))
+		UnregisterSignal(patient, list(SIGNAL_ADDTRAIT(TRAIT_READY_TO_OPERATE), SIGNAL_REMOVETRAIT(TRAIT_READY_TO_OPERATE)))
 		if (patient.external && patient.external == air_tank)
 			patient.close_externals()
 
+	computer?.swap_patient(patient, new_patient)
 	patient = new_patient
 	update_appearance()
 	if (!patient)
 		return
-	RegisterSignal(patient, COMSIG_MOB_SURGERY_STARTED, PROC_REF(on_surgery_change))
-	RegisterSignal(patient, COMSIG_MOB_SURGERY_FINISHED, PROC_REF(on_surgery_change))
+	RegisterSignals(patient, list(SIGNAL_ADDTRAIT(TRAIT_READY_TO_OPERATE), SIGNAL_REMOVETRAIT(TRAIT_READY_TO_OPERATE)), PROC_REF(on_surgery_change))
 
 /obj/structure/table/optable/proc/on_surgery_change(datum/source)
 	SIGNAL_HANDLER
@@ -1103,7 +1111,7 @@
 		. += mutable_appearance(icon, air_tank.tank_holder_icon_state)
 	if (breath_mask?.loc == src)
 		. += mutable_appearance(icon, "mask_[breath_mask.icon_state]")
-	if (!length(patient?.surgeries))
+	if (!patient || !HAS_TRAIT(patient, TRAIT_READY_TO_OPERATE))
 		return
 	. += mutable_appearance(icon, "[icon_state]_[computer ? "" : "un"]linked")
 	if (computer)

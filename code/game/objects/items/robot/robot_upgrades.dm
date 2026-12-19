@@ -442,7 +442,7 @@
 
 /obj/item/borg/upgrade/surgical_database
 	name = "medical cyborg surgical database"
-	desc = "An upgrade to the Medical model, installing a surgical databank that can record available surgeries and gives instructions on how to perform surgical procedures."
+	desc = "An upgrade to the Medical model, installing a surgical databank that can record available surgeries."
 	icon_state = "module_medical"
 	require_model = TRUE
 	model_type = list(/obj/item/robot_model/medical, /obj/item/robot_model/syndicate/medical)
@@ -456,8 +456,7 @@
 	. = ..()
 	if(!.)
 		return .
-	RegisterSignal(borg, COMSIG_SURGERY_STARTING, PROC_REF(check_surgery))
-	RegisterSignal(borg, COMSIG_MOB_SURGERY_STEP_SUCCESS, PROC_REF(on_step_completion))
+	RegisterSignal(borg, COMSIG_LIVING_OPERATING_ON, PROC_REF(check_surgery))
 	database_scanner = new /datum/action/item_action/cyborg_surgical_database(src)
 	database_scanner.Grant(borg)
 
@@ -465,7 +464,7 @@
 	. = ..()
 	if(!.)
 		return .
-	UnregisterSignal(borg, list(COMSIG_SURGERY_STARTING, COMSIG_MOB_SURGERY_STEP_SUCCESS))
+	UnregisterSignal(borg, COMSIG_LIVING_OPERATING_ON)
 	database_scanner.Remove(borg)
 	QDEL_NULL(database_scanner)
 
@@ -507,26 +506,9 @@
 		return
 	user.balloon_alert(user, "installed [surgery_count_difference] new surgeries, [new_surgery_count] total loaded")
 
-/obj/item/borg/upgrade/surgical_database/proc/check_surgery(mob/user, datum/surgery/surgery, mob/patient)
+/obj/item/borg/upgrade/surgical_database/proc/check_surgery(datum/source, mob/living/patient, list/operations)
 	SIGNAL_HANDLER
-	if(surgery.replaced_by in loaded_surgeries)
-		return COMPONENT_CANCEL_SURGERY
-	if(surgery.type in loaded_surgeries)
-		return COMPONENT_FORCE_SURGERY
-
-/obj/item/borg/upgrade/surgical_database/proc/on_step_completion(mob/living/user, datum/surgery_step/current_step, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, default_display_results)
-	SIGNAL_HANDLER
-	var/possible_steps = list()
-	if(current_step.repeatable)
-		possible_steps += "[current_step.name]"
-	var/datum/surgery_step/next_step = surgery.get_surgery_next_step()
-	if(!isnull(next_step))
-		possible_steps += "[next_step.name]"
-		qdel(next_step)
-	if(!length(possible_steps))
-		target.balloon_alert(user, "surgery done!")
-		return
-	target.balloon_alert(user, "next step: [english_list(possible_steps, and_text = " or ")]")
+	operations |= loaded_surgeries
 
 /datum/action/item_action/cyborg_surgical_database
 	name = "Update Surgeries"

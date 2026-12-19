@@ -18,30 +18,25 @@
 	var/role_job = /datum/job/abductor_agent
 
 	/// A list of surgeries that abductors can't do, to prevent bullshittery.
-	var/static/list/always_forbidden_surgeries = typecacheof(list(
-		/datum/surgery/advanced/brainwashing_sleeper,
-		/datum/surgery/advanced/necrotic_revival
-	))
+	var/static/list/always_forbidden_surgeries = list(
+		/datum/surgery_operation/organ/brainwash/sleeper,
+		/datum/surgery_operation/limb/bionecrosis,
+	)
 
 /datum/antagonist/abductor/on_gain()
 	. = ..()
-	RegisterSignal(owner.current, COMSIG_SURGERY_STARTING, PROC_REF(prevent_forbidden_surgeries))
+	RegisterSignal(owner.current, COMSIG_LIVING_OPERATING_ON, PROC_REF(prevent_forbidden_surgeries))
 
 /datum/antagonist/abductor/on_removal()
 	. = ..()
-	UnregisterSignal(owner.current, COMSIG_SURGERY_STARTING)
+	UnregisterSignal(owner.current, COMSIG_LIVING_OPERATING_ON)
 
-
-/datum/antagonist/abductor/proc/prevent_forbidden_surgeries(mob/user, datum/surgery/surgery, mob/patient)
+/datum/antagonist/abductor/proc/prevent_forbidden_surgeries(datum/source, mob/living/patient, list/operations)
 	SIGNAL_HANDLER
 
-	if(is_type_in_typecache(surgery, always_forbidden_surgeries))
-		return COMPONENT_CANCEL_SURGERY
-
-	if(istype(surgery, /datum/surgery/advanced/brainwashing) && length(team?.abductees) <= 3)
-		return COMPONENT_CANCEL_SURGERY
-
-	return NONE
+	operations -= always_forbidden_surgeries
+	if(length(team?.abductees) <= 3)
+		operations -= typesof(/datum/surgery_operation/organ/brainwash)
 
 /datum/antagonist/abductor/get_preview_icon()
 	var/mob/living/carbon/human/dummy/consistent/scientist = new

@@ -27,6 +27,8 @@
 /// Will allow other players to take your eyes out of your head, and slipping
 /// will cause your brain to fall out of your head.
 /datum/wound/cranial_fissure
+	/// If TRUE we have been prepped for surgery (to repair)
+	VAR_FINAL/prepped = FALSE
 	name = "Cranial Fissure"
 	desc = "Patient's crown is agape, revealing severe damage to the skull."
 	treat_text = "Immediate surgical reconstruction of the skull."
