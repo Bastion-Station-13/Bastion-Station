@@ -200,13 +200,15 @@
 	if(methods & VAPOR)
 		exposed_mob.adjust_wet_stacks(reac_volume * WATER_TO_WET_STACKS_FACTOR_VAPOR) // Spraying someone with water with the hope to put them out is just simply too funny to me not to add it.
 
-		exposed_mob.incapacitate(1) // startles the felinid, canceling any do_after
-		exposed_mob.add_mood_event("watersprayed", /datum/mood_event/watersprayed)
+	if((methods & INGEST) && HAS_TRAIT(exposed_mob, TRAIT_WATER_ADAPTATION) && reac_volume >= 4)
+		exposed_mob.adjust_wet_stacks(0.15 * reac_volume)
 
-	if(!exposed_mob.is_cat_enough(include_all_anime = TRUE))
+	if(!exposed_mob.is_cat_enough(include_all_anime = TRUE) || HAS_TRAIT(exposed_mob, TRAIT_WATER_ADAPTATION)) // fish infused people don't fear water
 		return
 
 	var/mob/living/victim = exposed_mob
+	if(methods & VAPOR)
+		victim.incapacitate(1) // startles the felinid, canceling any do_after
 	if((methods & (TOUCH|VAPOR)) && !victim.is_pepper_proof())
 		victim.apply_status_effect(/datum/status_effect/cat_water_sprayed)
 
@@ -232,8 +234,16 @@
 
 /datum/reagent/water/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, times_fired)
 	. = ..()
+	var/water_adaptation = HAS_TRAIT(affected_mob, TRAIT_WATER_ADAPTATION)
 	if(!HAS_TRAIT(affected_mob, TRAIT_NOBLOOD))
-		affected_mob.blood_volume += 0.1 * REM * seconds_per_tick // water is good for you!
+		var/blood_restored = water_adaptation ? 0.3 : 0.1
+		affected_mob.blood_volume += blood_restored * REM * seconds_per_tick // water is good for you!
+	if(water_adaptation)
+		affected_mob.adjust_drunk_effect(-0.5 * REM * seconds_per_tick) // fish drink like fish
+		var/need_mob_update = affected_mob.adjustToxLoss(-0.2 * REM * seconds_per_tick, updating_health = FALSE, required_biotype = affected_biotype)
+		need_mob_update += affected_mob.adjustFireLoss(-0.2 * REM * seconds_per_tick, updating_health = FALSE, required_bodytype = affected_bodytype)
+		need_mob_update += affected_mob.adjustBruteLoss(-0.2 * REM * seconds_per_tick, updating_health = FALSE, required_bodytype = affected_bodytype)
+		return need_mob_update ? TRUE : .
 
 /datum/reagent/water/salt
 	name = "Saltwater"
@@ -1755,7 +1765,7 @@
 
 /datum/reagent/carpet/expose_turf(turf/exposed_turf, reac_volume)
 	if(isopenturf(exposed_turf) && exposed_turf.turf_flags & IS_SOLID && !istype(exposed_turf, /turf/open/floor/carpet))
-		exposed_turf.PlaceOnTop(carpet_type, flags = CHANGETURF_INHERIT_AIR)
+		exposed_turf.place_on_top(carpet_type, flags = CHANGETURF_INHERIT_AIR)
 	..()
 
 /datum/reagent/carpet/black
@@ -2761,7 +2771,7 @@
 	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED|REAGENT_NO_RANDOM_RECIPE
 
 /datum/reagent/eldritch/on_mob_life(mob/living/carbon/drinker, seconds_per_tick, times_fired)
-	if(IS_HERETIC(drinker))
+	if(IS_HERETIC_OR_MONSTER(drinker))
 		drinker.adjust_drowsiness(-10 * REM * seconds_per_tick)
 		drinker.AdjustAllImmobility(-40 * REM * seconds_per_tick)
 		drinker.stamina.adjust(10 * REM * seconds_per_tick, TRUE)
