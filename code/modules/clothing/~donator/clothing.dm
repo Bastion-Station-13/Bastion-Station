@@ -318,7 +318,7 @@
 		to_chat(user, span_notice("You focus all your willpower to put the goggles down on your eyes."))
 	goggles = !goggles
 	if(user)
-		user.head_update(src, forced = 1)
+		user.update_worn_head()
 		user.update_mob_action_buttons()
 
 /obj/item/clothing/head/avipilot/ui_action_click(mob/living/carbon/user, action)
@@ -341,6 +341,7 @@
 
 // Donation reward for NetraKyram
 /obj/item/clothing/under/rank/blueshield/netra
+	can_adjust = FALSE
 	name = "black and silver armored dress"
 	desc = "An ankle length black and silver dress, made out of some shiny synthetic material with inlaid kevlar shards and silver reinforcements, a silver ring surrounds the collar, and it doesn't appear to have a zipper... How does somebody put this thing on anyways?"
 	icon = 'icons/obj/clothing/donator/uniform.dmi'
@@ -568,6 +569,7 @@
 
 // Donation Reward for Grand Vegeta
 /obj/item/clothing/under/mikubikini
+	can_adjust = FALSE
 	name = "starlight singer bikini"
 	desc = " "
 	icon_state = "mikubikini"
@@ -620,8 +622,8 @@
 	worn_icon_state = "emissionhelm"
 	inhand_icon_state = null
 
-/obj/item/clothing/head/helmet/space/plasmaman/candlejax/handle_style_change(style)
-	return
+/obj/item/clothing/head/helmet/space/plasmaman/candlejax/handle_style_change(new_style)
+	return FALSE
 
 // Donation reward for CandleJax
 /obj/item/clothing/under/plasmaman/candlejax
@@ -640,8 +642,8 @@
 	worn_icon_state = "emissionsuit"
 	inhand_icon_state = null
 
-/obj/item/clothing/under/plasmaman/candlejax/handle_style_change(style)
-	return
+/obj/item/clothing/under/plasmaman/candlejax/handle_style_change(new_style)
+	return FALSE
 
 // Donation reward for CandleJax
 /obj/item/clothing/head/bio_hood/jax
@@ -667,8 +669,8 @@
 	worn_icon_state = "plasmaman_jax"
 	inhand_icon_state = null
 
-/obj/item/clothing/under/plasmaman/jax2/handle_style_change(style)
-	return
+/obj/item/clothing/under/plasmaman/jax2/handle_style_change(new_style)
+	return FALSE
 
 /obj/item/clothing/suit/toggle/labcoat/skyrat/rd/jax
 	name = "xuracorp enameled labcoat"
@@ -765,7 +767,7 @@
 	slot_flags = up ? ITEM_SLOT_EYES | ITEM_SLOT_HEAD : ITEM_SLOT_EYES
 	toggle_vision_effects()
 
-/obj/item/clothing/glasses/welding/steampunk_goggles/weldingvisortoggle(mob/user)
+/obj/item/clothing/glasses/welding/steampunk_goggles/adjust_visor(mob/living/user)
 	. = ..()
 	handle_sight_updating(user)
 
@@ -789,9 +791,7 @@
 
 	to_chat(user, span_notice("You slide \the [src]'s welding shutters slider, [welding_protection ? "closing" : "opening"] them."))
 	playsound(user, shutters_sound, 100, TRUE)
-	if(iscarbon(user))
-		var/mob/living/carbon/carbon_user = user
-		carbon_user.head_update(src, forced = 1)
+	user.update_clothing(slot_flags)
 	update_item_action_buttons()
 	return TRUE
 
@@ -823,7 +823,7 @@
 		if(iscarbon(user))
 			var/mob/living/carbon/carbon_user = user
 			carbon_user.update_tint()
-			carbon_user.head_update(src, forced = TRUE)
+		user.update_clothing(slot_flags)
 
 /obj/item/clothing/glasses/welding/steampunk_goggles/ui_action_click(mob/user, actiontype, is_welding_toggle = FALSE)
 	if(!is_welding_toggle)
@@ -887,6 +887,7 @@
 
 //Donation reward for Hacker T.Dog
 /obj/item/clothing/under/rank/nanotrasen_consultant/hubert
+	can_adjust = FALSE
 	name = "CC ensign's uniform"
 	desc = "A tailor-made Ensign's uniform, various medals and chains hang down from it."
 	icon = 'icons/obj/clothing/donator/uniform.dmi'
@@ -926,6 +927,7 @@
 
 // Donation reward for gamerguy14948
 /obj/item/clothing/under/occult
+	can_adjust = FALSE
 	name = "occult collector's outfit"
 	desc = "A set of clothes fit for someone dapper that isn't afraid of getting dirty."
 	icon = 'icons/obj/clothing/donator/uniform.dmi'
@@ -956,6 +958,8 @@
 	icon = 'icons/obj/clothing/donator/masks.dmi'
 	worn_icon = 'icons/mob/clothing/donator/mask.dmi'
 	icon_state = "death"
+	actions_types = null
+	adjustable = FALSE
 
 // Donation reward for 1ceres
 /obj/item/clothing/glasses/rosecolored
@@ -1131,6 +1135,7 @@
 
 // Donation reward for M97screwsyourparents
 /obj/item/clothing/under/recruiter_uniform
+	can_adjust = FALSE
 	name = "recruiter uniform"
 	desc = "Hey, free college!"
 	icon = 'icons/obj/clothing/donator/uniform.dmi'
@@ -1184,6 +1189,7 @@
 // Donation reward for BoisterousBeebz
 
 /obj/item/clothing/under/bubbly_clown/skirt
+	can_adjust = FALSE
 	name = "bubbly clown dress"
 	desc = "A bright and cheerful clown dress, honk!"
 	icon = 'icons/obj/clothing/donator/uniform.dmi'
@@ -1206,6 +1212,7 @@
 
 // Donation reward for Kay-Nite
 /obj/item/clothing/under/tactichill
+	can_adjust = FALSE
 	name = "tactichill jacket"
 	desc = "The brighter variant of the tacticool clotheswear, for when you want to look even cooler than usual and still operate at the same time."
 	icon = 'icons/obj/clothing/donator/uniform.dmi'
@@ -1215,6 +1222,7 @@
 // Donation reward for Razurath
 
 /obj/item/clothing/under/bimpcap
+	can_adjust = FALSE
 	name = "Formal Matte Black Captain Uniform"
 	desc = "A professional looking matte black uniform cladded with medals of distintive service and valor, only worn by the highest of station officials."
 	icon = 'icons/obj/clothing/donator/uniform.dmi'
@@ -1232,6 +1240,7 @@
 
 // Donation reward for Thedragmeme
 /obj/item/clothing/under/caged_dress/skirt
+	can_adjust = FALSE
 	name = "Caged Purple Dress"
 	desc = "A silky purple dress with a partially exposed crinoline underneath."
 	icon = 'icons/obj/clothing/donator/uniform.dmi'
