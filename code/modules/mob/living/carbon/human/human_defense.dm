@@ -760,14 +760,9 @@
 
 	if(glasses && !(covered_slots & HIDEEYES))
 		burning_items += glasses
-<<<<<<< HEAD
-	if(wear_mask && !(covered & ITEM_SLOT_MASK))
+	if(wear_mask && !(covered_slots & HIDEMASK))
 		burning_items += wear_mask
-	if(wear_neck && !(covered & ITEM_SLOT_NECK))
-=======
-	// monkestation edit: masks don't burn while you're on fire
 	if(wear_neck && !(covered_slots & HIDENECK))
->>>>>>> 3c84aca1 ([PORT] Obscured and covered slots are tracked on the mob (#12798))
 		burning_items += wear_neck
 	if(ears && !(covered_slots & HIDEEARS))
 		burning_items += ears
