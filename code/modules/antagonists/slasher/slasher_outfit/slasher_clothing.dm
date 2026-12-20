@@ -18,8 +18,8 @@
 	. = ..()
 	ADD_TRAIT(src, TRAIT_NODROP, INNATE_TRAIT)
 
-/obj/item/clothing/mask/gas/slasher/adjustmask()
-	return
+/obj/item/clothing/mask/gas/slasher/adjust_visor(mob/living/user)
+	return FALSE
 
 /obj/item/clothing/mask/gas/slasher/cluwne
 	name = "cluwne mask"
@@ -93,6 +93,7 @@
 	desc = "A set of armor that grows stronger with each soul claimed."
 
 /obj/item/clothing/under/slasher
+	can_adjust = FALSE
 	name = "butcher's jumpsuit"
 	icon = 'icons/mob/slasher/slasher_items.dmi'
 	worn_icon = 'icons/mob/slasher/slasher_wornstates.dmi'

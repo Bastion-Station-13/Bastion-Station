@@ -141,6 +141,7 @@
 	inhand_icon_state = null
 
 /obj/item/clothing/under/costume/whitebeard
+	can_adjust = FALSE
 	name = "\improper Whitebeard's Attire"
 	desc = "The garb of a world renowned pirate."
 	icon = 'monkestation/code/modules/donator/icons/obj/clothing.dmi'
@@ -181,6 +182,7 @@
 	flags_cover = MASKCOVERSEYES | MASKCOVERSMOUTH | PEPPERPROOF
 
 /obj/item/clothing/under/costume/krieg
+	can_adjust = FALSE
 	name = "\improper Krieg's Attire"
 	desc = "The garb of a malicious psycho from the Pandora sector."
 	icon = 'monkestation/code/modules/donator/icons/obj/clothing.dmi'
@@ -227,6 +229,7 @@
 	)
 
 /obj/item/clothing/under/costume/aotuniform
+	can_adjust = FALSE
 	name = "\improper Survey Corps Uniform"
 	desc = "The uniform of a Survey Corps member."
 	icon = 'monkestation/code/modules/donator/icons/obj/clothing.dmi'
@@ -453,6 +456,8 @@
 	worn_icon = 'monkestation/code/modules/donator/icons/mob/clothing.dmi'
 	icon_state = "poob_mask"
 	inhand_icon_state = null
+	actions_types = null
+	adjustable = FALSE
 	flags_inv = HIDEFACE
 
 /obj/item/clothing/suit/toggle/menacing_jacket
@@ -499,6 +504,7 @@
 	flags_inv = HIDEFACE
 
 /obj/item/clothing/under/costume/holstein_cow_jumpsuit
+	can_adjust = FALSE
 	name = "holstein cow jumpsuit"
 	desc = "A frumpy black and white holstein cow jumpsuit. It smells like grass."
 	icon = 'monkestation/code/modules/donator/icons/obj/clothing.dmi'
@@ -886,7 +892,11 @@
 	resistance_flags = FIRE_PROOF
 
 /obj/item/clothing/mask/gas/owl_mask/hunter_owl/attack_self(mob/user)
-	weldingvisortoggle(user)
+	adjust_visor(user)
+
+/obj/item/clothing/mask/gas/owl_mask/hunter_owl/update_icon_state()
+	. = ..()
+	icon_state = "[initial(icon_state)][up ? "up" : ""]"
 
 /obj/item/clothing/mask/gas/owl_mask/hunter_owl/up
 
@@ -910,7 +920,11 @@
 	resistance_flags = FIRE_PROOF
 
 /obj/item/clothing/mask/gas/gaster/attack_self(mob/user)
-	weldingvisortoggle(user)
+	adjust_visor(user)
+
+/obj/item/clothing/mask/gas/gaster/update_icon_state()
+	. = ..()
+	icon_state = "[initial(icon_state)][up ? "up" : ""]"
 
 /obj/item/clothing/mask/gas/gaster/up
 

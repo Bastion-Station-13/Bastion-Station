@@ -72,6 +72,8 @@
 	var/obj/item/default_storage = /obj/item/storage/drone_tools
 	/// Default [/mob/living/basic/drone/var/head] item
 	var/obj/item/default_headwear
+	///The camera built into the drone which allows it to be seen through cameras.
+	var/obj/machinery/camera/silicon/built_in_camera
 	/**
 	  * icon_state of drone from icons/mobs/drone.dmi
 	  *
@@ -100,7 +102,7 @@
 	"<span class='warning'>These rules are at admin discretion and will be heavily enforced.</span>\n"+\
 	"<span class='warning'><u>If you do not have the regular drone laws, follow your laws to the best of your ability.</u></span>\n"+\
 	"<span class='notice'>Prefix your message with :b to speak in Drone Chat.</span>\n"+\
-	"<span class='notice'>Drone Rules and info can be found at our wiki <a href='https://wiki.monkestation.com/en/jobs/non-human/drone'>HERE</a></span>\n"
+	"<span class='notice'>Drone Rules and info can be found at our wiki <a href='https://wiki.bastionstation.com/wiki/Drone'>HERE</a></span>\n"
 	/// blacklisted drone areas, direct
 	var/list/drone_area_blacklist_flat = list(/area/station/engineering/atmos, /area/station/engineering/atmospherics_engine)
 	/// blacklisted drone areas, recursive/includes descendants
@@ -183,6 +185,13 @@
 	AddComponent(/datum/component/simple_access, SSid_access.get_region_access_list(list(REGION_ALL_GLOBAL)))
 	AddComponent(/datum/component/personal_crafting) //MONKESTATION ADDITION
 
+	//only shy drones (so all the station ones) gets a camera.
+	if(shy)
+		built_in_camera = new(src)
+		built_in_camera.c_tag = real_name
+		built_in_camera.network = list(CAMERANET_NETWORK_SS13)
+		built_in_camera.follow_holder()
+
 	if(default_storage)
 		var/obj/item/storage = new default_storage(src)
 		equip_to_slot_or_del(storage, ITEM_SLOT_DEX_STORAGE)
@@ -234,6 +243,7 @@
 /mob/living/basic/drone/Destroy()
 	GLOB.drones_list -= src
 	QDEL_NULL(listener)
+	QDEL_NULL(built_in_camera)
 	return ..()
 
 /mob/living/basic/drone/Login()
@@ -272,10 +282,11 @@
 	. = list()
 
 	//Hands
-	for(var/obj/item/held_thing in held_items)
+	for(var/held_index in get_active_held_indexes())
+		var/obj/item/held_thing = get_item_for_held_index(held_index)
 		if((held_thing.item_flags & (ABSTRACT|HAND_ITEM)) || HAS_TRAIT(held_thing, TRAIT_EXAMINE_SKIP))
 			continue
-		. += "It has [held_thing.examine_title(user)] in its [get_held_index_name(get_held_index_of_item(held_thing))]."
+		. += "It has [held_thing.examine_title(user)] in its [get_held_index_name(held_index)]."
 
 	//Internal storage
 	if(internal_storage && !(internal_storage.item_flags & ABSTRACT))
@@ -386,3 +397,8 @@
 
 /mob/living/basic/drone/electrocute_act(shock_damage, source, siemens_coeff, flags = NONE)
 	return FALSE //So they don't die trying to fix wiring
+
+/mob/living/basic/drone/can_track(mob/living/user)
+	if(built_in_camera?.can_use())
+		return TRUE
+	return ..()

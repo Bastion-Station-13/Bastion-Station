@@ -17,12 +17,19 @@
 	sound_environment = SOUND_ENVIRONMENT_ROOM
 
 
-/area/shuttle/PlaceOnTopReact(list/new_baseturfs, turf/fake_turf_type, flags)
+/area/shuttle/place_on_top_react(list/new_baseturfs, turf/added_layer, flags)
 	. = ..()
-	if(length(new_baseturfs) > 1 || fake_turf_type)
-		return // More complicated larger changes indicate this isn't a player
-	if(ispath(new_baseturfs[1], /turf/open/floor/plating))
+	if(ispath(added_layer, /turf/open/floor/plating))
+		new_baseturfs.Add(/turf/baseturf_skipover/shuttle)
+		. |= CHANGETURF_GENERATE_SHUTTLE_CEILING
+	else if(ispath(new_baseturfs[1], /turf/open/floor/plating))
 		new_baseturfs.Insert(1, /turf/baseturf_skipover/shuttle)
+		. |= CHANGETURF_GENERATE_SHUTTLE_CEILING
+
+////////////////////////////Custom Shuttles////////////////////////////
+
+/area/shuttle/custom
+	requires_power = TRUE
 
 ////////////////////////////Multi-area shuttles////////////////////////////
 
@@ -68,13 +75,20 @@
 
 /area/shuttle/hunter
 	name = "Hunter Shuttle"
-	static_lighting = FALSE
-	base_lighting_alpha = 255
+	requires_power = TRUE
+	area_limited_icon_smoothing = /area/shuttle/hunter
 
 /area/shuttle/hunter/russian
-	name = "Russian Cargo Hauler"
-	requires_power = TRUE
-	static_lighting = TRUE
+	name = "Russian Cargo Runner"
+
+/area/shuttle/hunter/spacepol
+	name = "Spacepol Cutter"
+
+/area/shuttle/hunter/bounty
+	name = "Bounty Hunter Frigate"
+
+/area/shuttle/hunter/psyker
+	name = "Psyker Ship"
 
 ////////////////////////////White Ship////////////////////////////
 
@@ -121,7 +135,7 @@
 	if(SSshuttle.arrivals?.mode == SHUTTLE_CALL)
 		var/atom/movable/screen/splash/Spl = new(null, null, boarder.client, TRUE)
 		Spl.Fade(TRUE)
-		boarder.playsound_local(get_turf(boarder), 'sound/announcer/duke/welcome/welcome2.ogg', 50) //MONKESTATION EDIT
+		boarder.playsound_local(get_turf(boarder), 'sound/announcer/default/welcome.ogg', 50)
 	boarder.update_parallax_teleport()
 
 
