@@ -318,7 +318,7 @@
 		return
 	var/mob/living/cooled_mob = arrived
 	cooled_mob.extinguish_mob()
-	var/normal_temp = cooled_mob.get_body_temp_normal()
+	var/normal_temp = cooled_mob.standard_body_temperature
 	if(cooled_mob.bodytemperature > normal_temp)
 		cooled_mob.adjust_bodytemperature(INFINITY, max_temp = normal_temp)
 
