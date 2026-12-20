@@ -2,6 +2,8 @@
 #define DEFAULT_STORYTELLER_VOTE_OPTIONS 4
 ///amount of players we can have before no longer running votes for storyteller
 #define MAX_POP_FOR_STORYTELLER_VOTE 25
+/// Multiplier applied to min pop for storytellers (bastion station specific)
+#define STORYTELLER_MIN_POP_MULTIPLIER 0.5
 
 SUBSYSTEM_DEF(gamemode)
 	name = "Gamemode"
@@ -524,7 +526,7 @@ ADMIN_VERB(forceGamemode, R_FUN, FALSE, "Open Gamemode Panel", "Opens the gamemo
 	var/list/valid_storytellers = list()
 	for(var/storyteller_type in storytellers)
 		var/datum/storyteller/storyboy = storytellers[storyteller_type]
-		if(storyboy.restricted || (storyboy.population_min && storyboy.population_min > client_amount) || (storyboy.population_max && storyboy.population_max < client_amount))
+		if(storyboy.restricted || (storyboy.population_min && ((storyboy.population_min * STORYTELLER_MIN_POP_MULTIPLIER) > client_amount)) || (storyboy.population_max && storyboy.population_max < client_amount))
 			continue
 
 		valid_storytellers[return_types ? storyboy.type : storyboy] = storyboy.weight
@@ -578,3 +580,4 @@ ADMIN_VERB(forceGamemode, R_FUN, FALSE, "Open Gamemode Panel", "Opens the gamemo
 
 #undef DEFAULT_STORYTELLER_VOTE_OPTIONS
 #undef MAX_POP_FOR_STORYTELLER_VOTE
+#undef STORYTELLER_MIN_POP_MULTIPLIER
