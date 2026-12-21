@@ -402,6 +402,8 @@ ADMIN_VERB_AND_CONTEXT_MENU(object_say, R_FUN, FALSE, "OSay", ADMIN_VERB_NO_DESC
 	var/message = tgui_input_text(user, "What do you want the message to be?", "Make Sound", encode = FALSE)
 	if(!message)
 		return
+	if(QDELETED(speaker))
+		return
 	speaker.say(message, sanitize = FALSE)
 	log_admin("[key_name(user)] made [speaker] at [AREACOORD(speaker)] say \"[message]\"")
 	message_admins(span_adminnotice("[key_name_admin(user)] made [speaker] at [AREACOORD(speaker)]. say \"[message]\""))
