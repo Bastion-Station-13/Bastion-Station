@@ -202,6 +202,8 @@
 
 
 /datum/objective/assassinate/jealous/proc/find_coworker(datum/mind/oldmind)//returning null = free objective
+	if(isnull(oldmind))
+		return
 	if(is_unassigned_job(oldmind.assigned_role))
 		return
 	var/list/viable_coworkers = list()
