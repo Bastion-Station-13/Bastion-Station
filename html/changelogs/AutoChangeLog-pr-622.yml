@@ -1,0 +1,4 @@
+author: "EnterTheJake"
+delete-after: True
+changes:
+  - bugfix: "Meteor shield satellites can no longer be emagged or switched on while emagged when they aren't on the station's z-level, so they can't summon a Dark Matt-eor from off-station."

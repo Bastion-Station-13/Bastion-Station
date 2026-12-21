@@ -1,5 +1,0 @@
-author: "V2LenKagamine"
-delete-after: True
-changes:
-  - admin: "Adds a new admin outfit, the 'Mysterious Stranger'"
-  - bugfix: "Fixes the 'feeling funny' smite by making it a toggle that can be turned on and off."
