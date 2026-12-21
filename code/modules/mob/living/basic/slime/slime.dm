@@ -22,13 +22,10 @@
 	melee_damage_lower = 5
 	melee_damage_upper = 15
 	can_buckle_to = FALSE
-<<<<<<< HEAD
 	can_be_held = TRUE
-=======
 	head_icon = 'icons/mob/clothing/head/slimes_head.dmi'
 	worn_slot_flags = ITEM_SLOT_HEAD
 	inhand_holder_type = /obj/item/clothing/head/mob_holder/slime
->>>>>>> cb86dbe2 (adds a sprite for wearing slimes on your head (#13211))
 
 	damage_coeff = list(BRUTE = 1, BURN = -1, TOX = 1, CLONE = 1, STAMINA = 1, OXY = 1) //Healed by fire
 	unsuitable_cold_damage = 15
