@@ -1,0 +1,5 @@
+author: "EnterTheJake"
+delete-after: True
+changes:
+  - bugfix: "Nuclear operatives who were traitors earlier no longer have their telecrystals and team discounts sent to their old traitor uplink."
+  - bugfix: "Opening a different kind of uplink later in the same session, like a nuke ops uplink after a traitor one, now shows its full shop instead of only the items both share."
