@@ -71,7 +71,7 @@
 	implants = list(/obj/item/implant/mindshield)
 	satchel = /obj/item/storage/backpack/satchel/sec
 	duffelbag = /obj/item/storage/backpack/duffelbag/sec
-	box = /obj/item/storage/box/survival/security
+	box = /obj/item/storage/box/survival/centcom
 
 /datum/id_trim/job/security_special_operative
 	assignment = JOB_SECURITY_SPECIAL_OPERATIVE

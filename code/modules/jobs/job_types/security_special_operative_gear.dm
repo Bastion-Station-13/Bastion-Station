@@ -255,8 +255,8 @@
 	inhand_icon_state = "hauswehr"
 	lefthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand_left.dmi'
 	righthand_file = 'bastionstation/icons/security_special_operative/weapon/ssoinhand_right.dmi'
-	slot_flags = ITEM_SLOT_BELT
-	w_class = WEIGHT_CLASS_NORMAL
+	slot_flags = ITEM_SLOT_BELT | ITEM_SLOT_SUITSTORE
+	w_class = WEIGHT_CLASS_BULKY
 	hitsound = 'sound/items/weapons/bladeslice.ogg'
 	pickup_sound = 'sound/items/unsheath.ogg'
 	drop_sound = 'sound/items/sheath.ogg'
