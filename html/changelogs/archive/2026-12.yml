@@ -71,3 +71,119 @@
   - config: Made it possible to configure lone op population requirements via nuke
       disk
   - balance: 15 pop minimum for automatic lone op
+2026-12-14:
+  JupiterJaeden:
+  - bugfix: Fixes storyteller not gaining any points on tracks with a config multiplier
+      below 1. Due to our server config, this included the moderate, major, and roleset
+      tracks.
+  - config: Removes some unused variables from the repo version of the storyteller.txt
+      config (leaves some for later implementation) and updates some defaults to match
+      code defaults.
+2026-12-15:
+  Longestarmlonglaw:
+  - code_imp: Redid the code of cannonballs. they now no longer have a hidden 10 damage
+      penalty
+  - balance: 'As a consequence, cannonball damage has been increased across the board
+      by 10
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  - bugfix: 'Abandoned IPCs get mechanical toolboxes so they can actually escape maint
+      if their doorjack is not good enough. (surrounded by walls)
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+2026-12-18:
+  EnterTheJake:
+  - bugfix: Examining someone in an active infiltrator suit (or wearing lock robes)
+      no longer reveals their species.
+  - balance: The contractor baton holster module works while the MODsuit is off or
+      out of charge, and no longer uses power.
+  - bugfix: Taking off a MODsuit with the baton out retracts it, and the holster no
+      longer activates without a baton inserted.
+  - bugfix: Traitors and spies can roll steal objectives for station items again,
+      such as the nuke core and SM sliver.
+  - bugfix: Headset high volume now works when you have a radio implant.
+  - bugfix: Department radio (:h) uses your headset's department instead of the radio
+      implant's channel.
+  Longestarmlonglaw:
+  - bugfix: 'Sabers can be used to chop vegetables and pizzas.
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  - bugfix: 'Fixed an issue where traitors couldn''t roll hijack
+
+      ## Pre-Merge Checklist
+
+      - [ ] You tested this on a local server.
+
+      - [ ] This code did not runtime during testing.
+
+      - [ ] You documented all of your changes.'
+  btcbuster:
+  - rscadd: Added limper quirk from TG
+2026-12-19:
+  JupiterJaeden:
+  - bugfix: Fixes a runtime error caused by trying to release a qdeleted mouse from
+      a mob_holder.
+  - bugfix: Fixes a runtime error caused by OSay being used on a qdeleted object (possible
+      if the object is qdeleted in between the start of the input box opening and
+      final input being submitted)
+  - bugfix: Fixes a runtime error caused by an obsessed assassinate objective target
+      cryo'ing/otherwise being qdeleted.
+  - bugfix: Fixes a runtime error caused by the cassette DJ station being force stopped
+      when there is no active song selected.
+  - bugfix: Fixes a runtime error caused by an abstract spacevine_mutation subtype
+      being selectable as a mutation for space vine spawning.
+  - bugfix: Fixes a runtime error caused by observers/simplemobs (or any other controllable
+      mob without hands) trying to swap/cycle hands.
+  - bugfix: Fixes the lobby music not playing on connect sometimes (maybe)
+  - bugfix: 'Fixes several major bugs with the ''automatic fire'' component (automatic
+      firing guns):'
+  - bugfix: Fixes a bug where you would stop autofiring if your cursor ever went over
+      a tile you couldnt see.
+  - bugfix: Fixes a bug where you would stop autofiring if you ever dragged your cursor
+      over a mob (it would try to click-drag instead).
+  - bugfix: Fixes a major bug causing all fire delay values to actually be 0.5 deciseconds
+      higher than they are hardcoded.
+  - bugfix: Updates every autofire fire delay in the game to match the new, bug fixed
+      version (so the behavior should be the same as before).
+  - balance: Changes WT-550s from an (effective) 0.15 fire delay -> 0.2 fire delay.
+      (DPS reduction from ~100 -> ~75).
+  - balance: Makes it so that AP falloff per tile now simply floors a projectile's
+      AP value at 0 and cannot cause negative AP effects.
+  - balance: Sets the hyeosong laser rifle disabler mode from 25 stamina damage ->
+      24 stamina damage.
+  - bugfix: Fixes a bug where the 'mystic' storyteller had its can_run_event() proc
+      overriden twice, and the 'wizard' storyteller (admin-only) did not have its
+      can_run_event() proc overriden.
+  - bugfix: The mapvote_hud screen element now properly initializes with its arguments.
+  - config: Moves the map vote display to be below the sister server buttons instead
+      of layered underneath them.
+  - config: The storyteller vote will now select 5 options instead of 6. In addition,
+      4 of these options will be randomly chosen. "The Sleeper" and "The Green" are
+      no longer guaranteed to show up.  "The Guide" is still guaranteed.
+  - config: The minimum population required for every storyteller has been multiplied
+      by 0.5, allowing some of the more interesting ones to show up on lower pop,
+      and increasing variety.

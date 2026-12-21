@@ -202,6 +202,7 @@
 		set_wearer(user)
 	else if(wearer)
 		unset_wearer()
+	return ..()
 
 /obj/item/mod/control/dropped(mob/user)
 	. = ..()
@@ -505,11 +506,11 @@
 	if(QDELING(src))
 		unset_wearer()
 		return
+	for(var/obj/item/mod/module/module as anything in modules)
+		if(!module.active)
+			continue
+		module.deactivate(display_message = FALSE)
 	if(active || activating)
-		for(var/obj/item/mod/module/module as anything in modules)
-			if(!module.active)
-				continue
-			module.deactivate(display_message = FALSE)
 		for(var/obj/item/part as anything in get_parts())
 			seal_part(part, is_sealed = FALSE)
 	for(var/obj/item/part as anything in get_parts())
