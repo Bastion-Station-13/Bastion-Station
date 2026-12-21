@@ -206,7 +206,6 @@
   - bugfix: Xenos/paradox clones with nowhere to spawn get refunded instead of hanging
       around forever
   - balance: Antag events that only get some of their antags refund the rest
-  - bugfix: fixed layering of stacked hats
   - bugfix: maybe fixes roundend/reboot sounds not playing
   - rscadd: Added gentle, warping, transformative and crystalline slime crossbreeds.
       Check Slimepedia to see what they do!
