@@ -64,6 +64,9 @@
 	else
 		playsound(loc, 'sound/mobs/humanoids/moth/scream_moth.ogg', 50, TRUE)
 
+/mob/living/basic/mothroach/get_scream_sound()
+	return 'sound/mobs/humanoids/moth/scream_moth.ogg'
+
 /datum/ai_controller/basic_controller/mothroach
 	blackboard = list()
 
