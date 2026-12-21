@@ -44,7 +44,7 @@
 	SSgamemode.triggered_round_events |= picked_event.type
 	return TRUE
 
-/datum/storyteller/mystic/can_run_event(datum/round_event_control/event)
+/datum/storyteller/wizard/can_run_event(datum/round_event_control/event)
 	if((TAG_MUNDANE in event.tags)) //we do not allow mundane events, those are BORING
 		return FALSE
 	return TRUE

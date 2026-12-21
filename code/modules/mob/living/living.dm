@@ -2222,10 +2222,6 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 			add_movespeed_modifier(/datum/movespeed_modifier/grab_slowdown/kill)
 
 
-/// Only defined for carbons who can wear masks and helmets, we just assume other mobs have visible faces
-/mob/living/proc/is_face_visible()
-	return TRUE
-
 
 ///Proc to modify the value of num_legs and hook behavior associated to this event.
 /mob/living/proc/set_num_legs(new_value)
@@ -2361,10 +2357,10 @@ GLOBAL_LIST_EMPTY(fire_appearances)
  * Human vs human attacks are handled in species code right now.
  */
 /mob/living/proc/apply_martial_art(mob/living/target, modifiers)
-	if(HAS_TRAIT(target, TRAIT_MARTIAL_ARTS_IMMUNE))
-		return MARTIAL_ATTACK_INVALID
 	var/datum/martial_art/style = mind?.martial_art
 	if (!style)
+		return MARTIAL_ATTACK_INVALID
+	if(HAS_TRAIT(target, TRAIT_MARTIAL_ARTS_IMMUNE) && !style.ignores_martial_arts_immunity)
 		return MARTIAL_ATTACK_INVALID
 	// will return boolean below since it's not invalid
 	if ((istate & ISTATE_CONTROL))
