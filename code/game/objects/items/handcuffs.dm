@@ -752,6 +752,18 @@
 		return
 	playsound(src.loc,'sound/items/weapons/bolathrow.ogg', 75, TRUE)
 
+/obj/item/restraints/legcuffs/bola/ranged_interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(user.throw_item(interacting_with))
+		return ITEM_INTERACT_SUCCESS
+	else
+		return NONE
+
+/obj/item/restraints/legcuffs/bola/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if (iscarbon(interacting_with))
+		if(user.throw_item(interacting_with))
+			return ITEM_INTERACT_SUCCESS
+	return ..()
+
 /obj/item/restraints/legcuffs/bola/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	if(..() || !iscarbon(hit_atom))//if it gets caught or the target can't be cuffed,
 		return//abort

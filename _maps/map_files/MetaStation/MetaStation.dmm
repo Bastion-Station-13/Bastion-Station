@@ -41031,7 +41031,7 @@
 /obj/structure/sign/picture_frame/showroom/four{
 	pixel_y = 32
 	},
-/obj/structure/bookcase/random,
+/obj/structure/chair/comfy/brown/ntr,
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
 "ocC" = (
