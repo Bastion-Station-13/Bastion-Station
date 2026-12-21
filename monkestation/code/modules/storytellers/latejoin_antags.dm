@@ -3,6 +3,10 @@
 	if(CONFIG_GET(flag/disable_storyteller) || halted_storyteller || current_storyteller.disable_distribution)
 		return
 
+	//Respawned players cannot roll latejoin antags - to discourage antag rolling
+	if(latejoiner.persistent_client?.has_respawned_to_menu)
+		return
+
 	var/list/candidate_pool = list(latejoiner)
 	var/datum/round_event_control/antagonist/picked_event
 	var/datum/round_event_control/antagonist/forced_event = forced_next_events[EVENT_TRACK_LATEJOIN]
