@@ -1,0 +1,5 @@
+author: "AitorLogedo, Jacquerel"
+delete-after: True
+changes:
+  - code_imp: "Uplink items can now require a minimum population to be purchased (none currently do, though, however)."
+  - qol: "Uplink items that need more crew show up locked with how many people they need."
