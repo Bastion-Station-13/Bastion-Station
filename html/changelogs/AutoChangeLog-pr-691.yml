@@ -1,0 +1,4 @@
+author: "Mantlecrawler"
+delete-after: True
+changes:
+  - rscadd: "Bluespace radio potions should now work on most every simple / basic mob (not humans / carbons though)"
