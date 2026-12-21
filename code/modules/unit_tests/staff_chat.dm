@@ -1,0 +1,60 @@
+/datum/admin_help/unit_test_ticket/New(ckey)
+	id = ++ticket_counter
+	initiator_ckey = ckey
+	initiator_key_name = ckey
+	statclick = new(null, src)
+	GLOB.ahelp_tickets.active_tickets += src
+
+/datum/unit_test/staff_chat_text
+
+/datum/unit_test/staff_chat_text/Run()
+	var/pinged = "@[ascii2text(8203)]"
+	TEST_ASSERT_EQUAL(clean_chat_text("<b>Ticket</b> [html_encode("<3 & 'hi'")]"), "Ticket <3 & 'hi'", "Markup should be stripped and player text decoded")
+	TEST_ASSERT_EQUAL(clean_chat_text("@everyone `run`"), "[pinged]everyone run", "Mentions and backticks should be defused")
+	TEST_ASSERT_EQUAL(clean_chat_text("see https://example.com/a"), "see <https://example.com/a>", "Links should not embed")
+
+/datum/unit_test/discord_ticket_actions
+
+/datum/unit_test/discord_ticket_actions/Run()
+	check_action("resolve", AHELP_RESOLVED)
+	check_action("close", AHELP_CLOSED)
+	check_action("reject", AHELP_CLOSED)
+	check_action("icissue", AHELP_RESOLVED)
+
+/datum/unit_test/discord_ticket_actions/proc/check_action(action, expected_state)
+	var/datum/admin_help/unit_test_ticket/ticket = new("discordticket")
+	TgsPm("discordticket", "ticket [action]", "tester")
+	TEST_ASSERT_EQUAL(ticket.state, expected_state, "ticket [action] from Discord did not finish")
+	TgsPm("discordticket", "ticket reopen [ticket.id]", "tester")
+	TEST_ASSERT_EQUAL(ticket.state, AHELP_ACTIVE, "ticket reopen from Discord after [action] did not finish")
+	ticket._interactions.Cut()
+	qdel(ticket)
+
+/datum/unit_test/discord_relay_messages
+
+/datum/unit_test/discord_relay_messages/Run()
+	var/datum/discord_feed/feed = new("1")
+	var/list/staff = list("id" = "9", "username" = "staffer", "global_name" = "Staff Person")
+	var/list/bot = list("id" = "7", "username" = "tgsbot", "bot" = TRUE)
+
+	TEST_ASSERT_EQUAL(length(feed.read_messages(list(list("id" = "100", "author" = staff, "content" = "old")))), 0, "History should not be replayed")
+
+	var/list/relayed = feed.read_messages(list(
+		list("id" = "106", "author" = staff, "content" = "<@9> second <:kek:12345>\nline", "mentions" = list(staff), "type" = 19),
+		list("id" = "105", "author" = staff, "content" = "<@7> ahelp 1 hi", "mentions" = list(bot)),
+		list("id" = "104", "author" = staff, "content" = "!tgs ahelp 1 hi"),
+		list("id" = "103", "author" = staff, "content" = "", "type" = 7),
+		list("id" = "102", "author" = bot, "content" = "ASay | someone: hi"),
+		list("id" = "101", "author" = staff, "content" = "first"),
+	))
+	TEST_ASSERT_EQUAL(feed.last_message_id, "106", "Newest message should be remembered")
+	TEST_ASSERT_EQUAL(length(relayed), 2, "Only chat from people should be relayed")
+	TEST_ASSERT_EQUAL(relayed[1]["message"], "first", "Messages should be oldest first")
+	TEST_ASSERT_EQUAL(relayed[2]["message"], "@staffer second :kek: line", "Mentions, emoji and newlines should be readable")
+	TEST_ASSERT_EQUAL(relayed[2]["sender"], "Staff Person (staffer)", "Sender should have name and tag")
+
+/datum/unit_test/discord_mentor_command
+
+/datum/unit_test/discord_mentor_command/Run()
+	TEST_ASSERT_EQUAL(discord_mentor_command("tester", "1", "1"), "Usage: mhelp <mentorhelp #> <message>", "Missing message should show usage")
+	TEST_ASSERT_EQUAL(discord_mentor_command("tester", "1", "999999 hi"), "Mentorhelp not found.", "Unknown mentorhelp should be reported")

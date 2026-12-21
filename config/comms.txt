@@ -2,6 +2,13 @@
 ## Must be set to something other than 'default_pwd' and at least 7 characters long to be valid.
 #COMMS_KEY default_pwd
 
+## Discord bot token for reading and posting in the channels below.
+#DISCORD_RELAY_TOKEN
+## Channel ID, messages typed there are sent ingame as asay.
+#DISCORD_ASAY_CHANNEL
+## Channel ID, mentorhelps are posted there and mentors answer with mhelp.
+#DISCORD_MENTOR_CHANNEL
+
 ## World address and port for server receiving cross server messages
 ## Use '+' to denote spaces in ServerName
 ## Repeat this entry to add more servers

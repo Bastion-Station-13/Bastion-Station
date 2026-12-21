@@ -17,6 +17,11 @@
 		return
 	if(!chosen_client)
 		if(findtext(whom, "Discord"))
+			if(CONFIG_GET(string/discord_mentor_channel))
+				var/reply = msg || input(src, "Message:", "Private message") as text|null
+				if(reply)
+					mentorhelp(reply)
+				return
 			to_chat(src,
 				type = MESSAGE_TYPE_MODCHAT,
 				html = span_warning("Unfortunately, replying to Discord mentor replys are disabled because the mentor ticket system lacks functionality that Plexora needs."),
@@ -55,6 +60,14 @@
 		return
 
 	log_mentor("Mentor PM: [key_name(src)]->[key_name(chosen_client)]: [msg]")
+
+	var/client/asker
+	if(!check_mentor_rights_for(src, R_MENTOR))
+		asker = src
+	else if(!check_mentor_rights_for(chosen_client, R_MENTOR))
+		asker = chosen_client
+	if(asker)
+		relay_mentor_pm(asker, "[key] -> [chosen_client?.key]: [msg]")
 
 	msg = emoji_parse(msg)
 	SEND_SOUND(chosen_client, 'sound/items/bikehorn.ogg')
@@ -122,6 +135,50 @@
 				type = MESSAGE_TYPE_MODCHAT,
 				html = "<B><font color='green'>Mentor PM: [key_name_mentor(src, honked_clients, FALSE, FALSE)]-&gt;[key_name_mentor(chosen_client, honked_clients, FALSE, FALSE)]:</B> <font color = #5c00e6> <span class='message linkify'>[msg]</span></font>",
 				confidential = TRUE)
+
+/proc/relay_mentor_pm(client/asker, line)
+	var/list/asked = GLOB.mentor_requests.requests[asker.ckey]
+	if(!length(asked))
+		return
+	var/datum/request/latest = asked[length(asked)]
+	send2mentorchat("Mentorhelp #[latest.id] | [line]")
+
+/proc/discord_mentor_command(sender, discord_id, params)
+	if(CONFIG_GET(flag/secure_chat_commands) && !CONFIG_GET(flag/admin_legacy_system) && SSdbcore.Connect())
+		var/linked_ckey = ckey(SSplexora.lookup_ckey(discord_id))
+		if(!linked_ckey || !(GLOB.mentor_datums[linked_ckey] || GLOB.dementors[linked_ckey] || GLOB.admin_datums[linked_ckey] || GLOB.deadmins[linked_ckey]))
+			return "Error: Your discord account is not linked to a mentor."
+
+	var/split = findtext(params, " ")
+	var/message = split && trim(copytext(params, split + 1))
+	if(!message)
+		return "Usage: mhelp <mentorhelp #> <message>"
+	var/id = text2num(replacetext(copytext(params, 1, split), "#", ""))
+	var/datum/request/request = GLOB.mentor_requests.requests_by_id["[id]"]
+	if(!request)
+		return "Mentorhelp not found."
+	var/client/recipient = GLOB.directory[request.owner_ckey]
+	if(!recipient)
+		return "[request.owner_ckey] is not connected."
+	discord_mentor_pm(recipient, sender, message)
+	return "Sent to [recipient.key]."
+
+/proc/discord_mentor_pm(client/recipient, sender, message)
+	message = emoji_parse(copytext_char(sanitize(message), 1, MAX_MESSAGE_LEN))
+	sender = html_encode(sender)
+	log_mentor("Mentor PM: [sender] (Discord)->[key_name(recipient)]: [message]")
+	SEND_SOUND(recipient, 'sound/items/bikehorn.ogg')
+	to_chat(recipient,
+		type = MESSAGE_TYPE_MODCHAT,
+		html = "<font color='purple'>Mentor PM from-<b><a href='byond://?_src_=mentor;mentor_msg=discord;[MentorHrefToken(TRUE)]'>[sender] (Discord)</a></b>: <span class='message linkify'>[message]</span></font>",
+		confidential = TRUE)
+	for(var/client/mentor as anything in GLOB.mentors | GLOB.admins)
+		if(mentor == recipient)
+			continue
+		to_chat(mentor,
+			type = MESSAGE_TYPE_MODCHAT,
+			html = "<B><font color='green'>Mentor PM: [sender] (Discord)-&gt;[key_name_mentor(recipient, mentor, FALSE, FALSE)]:</B> <font color = #5c00e6> <span class='message linkify'>[message]</span></font>",
+			confidential = TRUE)
 
 /proc/format_mhelp_embed_simple(msg, id, ckey)
 	if(!msg)

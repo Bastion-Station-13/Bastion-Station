@@ -74,6 +74,35 @@ In TGS3 it will always be sent to all connected designated game chats.
 		message = GLOB.has_discord_embeddable_links.Replace(replacetext(message, "`", ""), " ```$1``` ")
 	world.TgsTargetedChatBroadcast(new /datum/tgs_message_content("[category] | [message]"), TRUE)
 
+/// Sends a message to the staff chat channels tagged with channel_tag
+/proc/send2staffchat(message, channel_tag)
+	set waitfor = FALSE
+	if(!channel_tag)
+		return
+	for(var/part in split_chat_text(clean_chat_text(message)))
+		send2chat(new /datum/tgs_message_content(part), channel_tag, TRUE)
+
+/proc/send2mentorchat(message)
+	var/channel = CONFIG_GET(string/discord_mentor_channel)
+	if(!channel || !CONFIG_GET(string/discord_relay_token))
+		return
+	for(var/part in split_chat_text(clean_chat_text(message)))
+		SSdiscord_relay.send_message(channel, part)
+
+/// Cuts text to the discord message limit
+/proc/split_chat_text(text)
+	. = list()
+	while(length_char(text))
+		. += copytext_char(text, 1, 1901)
+		text = copytext_char(text, 1901)
+
+/// Strips markup and pings out of text going to a chat channel
+/proc/clean_chat_text(text)
+	text = html_decode(STRIP_HTML_FULL(text, 0))
+	text = replacetext(replacetext(replacetext(text, "\proper", ""), "\improper", ""), "`", "")
+	text = GLOB.has_discord_embeddable_links.Replace(text, "<$1>")
+	return replacetext(text, "@", "@[ascii2text(8203)]")
+
 /// Handles text formatting for item use hints in examine text
 #define EXAMINE_HINT(text) ("<b>" + text + "</b>")
 

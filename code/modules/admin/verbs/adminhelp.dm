@@ -271,7 +271,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	GLOB.ahelp_tickets.active_tickets += src
 
 /datum/admin_help/proc/Claim(announce = FALSE)
-	if(!usr.client)
+	if(!usr?.client)
 		return FALSE
 	if(state != AHELP_ACTIVE)
 		to_chat(usr, span_notice("This ticket is not active!"))
@@ -352,6 +352,12 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		src.player_text = player_text
 	else if(!for_admins)
 		src.player_text = text
+
+/datum/admin_help/proc/relay_line(line)
+	send2staffchat("Ticket #[id] | [line]", CONFIG_GET(string/channel_ahelp_log))
+
+/datum/admin_help/proc/relay_action(action, actor)
+	relay_line("[action] by [usr ? usr.ckey : actor]")
 
 /datum/admin_help/proc/format_embed_discord(message)
 	var/datum/discord_embed/embed = new()
@@ -465,7 +471,8 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		admins_involved |= usr.ckey
 		if(heard_by_no_admins)
 			heard_by_no_admins = FALSE
-			send2adminchat(initiator_ckey, "Ticket #[id]: Answered by [key_name(usr)]")
+			if(!CONFIG_GET(string/channel_ahelp_log))
+				send2adminchat(initiator_ckey, "Ticket #[id]: Answered by [key_name(usr)]")
 
 //Removes the ahelp verb and returns it after 2 minutes
 /datum/admin_help/proc/TimeoutVerb()
@@ -519,6 +526,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 
 	AddInteraction(msg)
 	log_admin_private("Ticket #[id]: [key_name(initiator)]: [msg]")
+	relay_line("[initiator_key_name]: [msg]")
 
 	//send this msg to all admins
 	for(var/client/X in GLOB.admins)
@@ -546,7 +554,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	player_replied = TRUE
 
 //Reopen a closed ticket
-/datum/admin_help/proc/Reopen()
+/datum/admin_help/proc/Reopen(key_name = key_name_admin(usr))
 	if(state == AHELP_ACTIVE)
 		to_chat(usr, span_warning("This ticket is already open."), confidential = TRUE)
 		return
@@ -569,14 +577,16 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	if(initiator)
 		initiator.current_ticket = src
 
-	AddInteraction("Reopened by [key_name(usr)]", "Ticket reopened!")
-	var/msg = span_adminhelp("Ticket [TicketHref("#[id]")] reopened by [key_name_admin(usr)].")
+	AddInteraction("Reopened by [usr ? key_name(usr) : key_name]", "Ticket reopened!")
+	relay_action("reopened", key_name)
+	var/msg = span_adminhelp("Ticket [TicketHref("#[id]")] reopened by [key_name].")
 	message_admins(msg)
 	log_admin_private(msg)
-	SSblackbox.LogAhelp(id, "Reopened", "Reopened by [usr.key]", usr.ckey)
+	SSblackbox.LogAhelp(id, "Reopened", "Reopened by [usr?.key]", usr?.ckey)
 	SSblackbox.record_feedback("tally", "ahelp_stats", 1, "reopened")
-	SSplexora.aticket_reopened(src, usr.ckey)
-	TicketPanel() //can only be done from here, so refresh it
+	SSplexora.aticket_reopened(src, usr?.ckey)
+	if(usr)
+		TicketPanel() //can only be done from here, so refresh it
 
 //private
 /datum/admin_help/proc/RemoveActive()
@@ -597,12 +607,13 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	RemoveActive()
 	state = AHELP_CLOSED
 	GLOB.ahelp_tickets.ListInsert(src)
-	AddInteraction("Closed by [key_name(usr)]", "Ticket closed")
+	AddInteraction("Closed by [usr ? key_name(usr) : key_name]", "Ticket closed")
 	if(!silent)
+		relay_action("closed", key_name)
 		SSblackbox.record_feedback("tally", "ahelp_stats", 1, "closed")
 		var/msg = "Ticket [TicketHref("#[id]")] closed by [key_name]."
 		message_admins(msg)
-		SSblackbox.LogAhelp(id, "Closed", "Closed by [usr.key]", null, usr.ckey)
+		SSblackbox.LogAhelp(id, "Closed", "Closed by [usr?.key]", null, usr?.ckey)
 		log_admin_private(msg)
 
 //Mark open ticket as resolved/legitimate, returns ahelp verb
@@ -613,16 +624,18 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	state = AHELP_RESOLVED
 	GLOB.ahelp_tickets.ListInsert(src)
 
-	addtimer(CALLBACK(initiator, TYPE_PROC_REF(/client, giveadminhelpverb)), 50)
+	if(initiator)
+		addtimer(CALLBACK(initiator, TYPE_PROC_REF(/client, giveadminhelpverb)), 50)
 
-	AddInteraction("Resolved by [key_name(usr)].", "Ticket resolved.")
+	AddInteraction("Resolved by [usr ? key_name(usr) : key_name].", "Ticket resolved.")
 	to_chat(initiator, span_adminhelp("Your ticket has been resolved by an admin. The Adminhelp verb will be returned to you shortly."), confidential = TRUE)
 
 	if(!silent)
+		relay_action("resolved", key_name)
 		SSblackbox.record_feedback("tally", "ahelp_stats", 1, "resolved")
 		var/msg = "Ticket [TicketHref("#[id]")] resolved by [key_name]"
 		message_admins(msg)
-		SSblackbox.LogAhelp(id, "Resolved", "Resolved by [usr.key]", null, usr.ckey)
+		SSblackbox.LogAhelp(id, "Resolved", "Resolved by [usr?.key]", null, usr?.ckey)
 		log_admin_private(msg)
 
 //Close and return ahelp verb, use if ticket is incoherent
@@ -643,10 +656,11 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	var/msg = "Ticket [TicketHref("#[id]")] rejected by [key_name]"
 	message_admins(msg)
 	log_admin_private(msg)
-	AddInteraction("Rejected by [key_name(usr)].", "Ticket rejected.")
-	SSblackbox.LogAhelp(id, "Rejected", "Rejected by [usr.key]", null, usr.ckey)
+	AddInteraction("Rejected by [usr ? key_name(usr) : key_name].", "Ticket rejected.")
+	relay_action("rejected", key_name)
+	SSblackbox.LogAhelp(id, "Rejected", "Rejected by [usr?.key]", null, usr?.ckey)
 
-	Close(silent = TRUE)
+	Close(key_name, TRUE)
 
 //Resolve ticket with IC Issue message
 /datum/admin_help/proc/ICIssue(key_name = key_name_admin(usr))
@@ -663,9 +677,10 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 	msg = "Ticket [TicketHref("#[id]")] marked as IC by [key_name]"
 	message_admins(msg)
 	log_admin_private(msg)
-	AddInteraction("Marked as IC issue by [key_name(usr)]", "Marked as IC issue")
-	SSblackbox.LogAhelp(id, "IC Issue", "Marked as IC issue by [usr.key]", null,  usr.ckey)
-	Resolve(silent = TRUE)
+	AddInteraction("Marked as IC issue by [usr ? key_name(usr) : key_name]", "Marked as IC issue")
+	relay_action("marked as IC issue", key_name)
+	SSblackbox.LogAhelp(id, "IC Issue", "Marked as IC issue by [usr?.key]", null,  usr?.ckey)
+	Resolve(key_name, TRUE)
 
 //Show the ticket panel
 /datum/admin_help/proc/TicketPanel()

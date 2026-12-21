@@ -1,0 +1,102 @@
+SUBSYSTEM_DEF(discord_relay)
+	name = "Discord Relay"
+	wait = 3 SECONDS
+	flags = SS_BACKGROUND
+	runlevels = RUNLEVEL_LOBBY | RUNLEVEL_SETUP | RUNLEVEL_GAME | RUNLEVEL_POSTGAME
+	var/api_url = "https://discord.com/api/v10"
+	var/list/datum/discord_feed/feeds = list()
+
+/datum/controller/subsystem/discord_relay/Initialize()
+	if(CONFIG_GET(string/discord_relay_token))
+		if(CONFIG_GET(string/discord_asay_channel))
+			feeds += new /datum/discord_feed(CONFIG_GET(string/discord_asay_channel))
+		if(CONFIG_GET(string/discord_mentor_channel))
+			feeds += new /datum/discord_feed/mentor(CONFIG_GET(string/discord_mentor_channel))
+	if(!length(feeds))
+		can_fire = FALSE
+		return SS_INIT_NO_NEED
+	return SS_INIT_SUCCESS
+
+/datum/controller/subsystem/discord_relay/fire(resumed)
+	for(var/datum/discord_feed/feed as anything in feeds)
+		feed.poll()
+
+/datum/controller/subsystem/discord_relay/proc/new_request(method, channel, query = "", body = "")
+	return new /datum/http_request(method, "[api_url]/channels/[channel]/messages[query]", body, list(
+		"Authorization" = "Bot [CONFIG_GET(string/discord_relay_token)]",
+		"Content-Type" = "application/json",
+		"User-Agent" = "DiscordBot ([CONFIG_GET(string/githuburl)], 1)",
+	))
+
+/datum/controller/subsystem/discord_relay/proc/send_message(channel, content)
+	var/datum/http_request/post = new_request(RUSTG_HTTP_METHOD_POST, channel, body = json_encode(list("content" = content, "allowed_mentions" = list("parse" = list()))))
+	post.fire_and_forget()
+
+/datum/discord_feed
+	var/channel
+	var/last_message_id
+	var/datum/http_request/request
+	COOLDOWN_DECLARE(error_cooldown)
+
+/datum/discord_feed/New(channel)
+	src.channel = channel
+
+/datum/discord_feed/proc/poll()
+	if(request)
+		if(!request.is_complete())
+			return
+		var/datum/http_response/response = request.into_response()
+		request = null
+		if(response.errored || response.status_code != 200)
+			log_world("Discord relay could not read [channel]: [response.error || response.status_code]")
+			COOLDOWN_START(src, error_cooldown, 1 MINUTES)
+			return
+		for(var/list/message as anything in read_messages(json_decode(response.body)))
+			receive(message)
+	if(!COOLDOWN_FINISHED(src, error_cooldown))
+		return
+	request = SSdiscord_relay.new_request(RUSTG_HTTP_METHOD_GET, channel, isnull(last_message_id) ? "?limit=1" : "?limit=50&after=[last_message_id]")
+	request.begin_async()
+
+/datum/discord_feed/proc/receive(list/message)
+	relay_discord_asay(html_encode(message["sender"]), message["message"])
+
+/datum/discord_feed/mentor/receive(list/message)
+	set waitfor = FALSE
+	var/static/regex/command = regex(@"^\s*mhelp\b\s*(.*)$", "i")
+	if(command.Find(message["message"]))
+		SSdiscord_relay.send_message(channel, discord_mentor_command(message["sender"], message["author"], command.group[1]))
+
+/// Takes messages newest first, returns the new ones oldest first
+/datum/discord_feed/proc/read_messages(list/messages)
+	. = list()
+	var/first_read = isnull(last_message_id)
+	if(first_read)
+		last_message_id = "0"
+	if(!length(messages))
+		return
+	var/list/newest = messages[1]
+	last_message_id = newest["id"]
+	if(first_read)
+		return
+	for(var/i in length(messages) to 1 step -1)
+		var/list/parsed = parse_message(messages[i])
+		if(parsed)
+			. += list(parsed)
+
+/datum/discord_feed/proc/parse_message(list/message)
+	var/list/author = message["author"]
+	if(author["bot"] || message["webhook_id"] || (message["type"] && message["type"] != 19))
+		return
+	var/content = message["content"]
+	if(!content || findtext(content, "!tgs") == 1)
+		return
+	for(var/list/mentioned as anything in message["mentions"])
+		for(var/mention in list("<@[mentioned["id"]]>", "<@![mentioned["id"]]>"))
+			if(mentioned["bot"] && findtext(content, mention) == 1)
+				return
+			content = replacetext(content, mention, "@[mentioned["username"]]")
+	var/static/regex/custom_emoji = regex(@"<a?(:\w+:)\d+>", "g")
+	content = custom_emoji.Replace(content, "$1")
+	var/sender = author["global_name"] ? "[author["global_name"]] ([author["username"]])" : author["username"]
+	return list("sender" = sender, "author" = author["id"], "message" = replacetext(content, "\n", " "))

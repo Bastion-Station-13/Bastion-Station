@@ -339,7 +339,9 @@ ADMIN_VERB(cmd_admin_pm_panel, R_NONE, FALSE, "Admin PM", "Show a list of client
 			category = "#[new_help_id] [category]"
 			SSplexora.aticket_pm(new_admin_help, raw_send_message) // monkestation edit: PLEXORA
 
-		send2adminchat(category, raw_message)
+		new_admin_help?.relay_line("[key] -> Discord: [raw_message]")
+		if(!CONFIG_GET(string/channel_ahelp_log))
+			send2adminchat(category, raw_message)
 		return TRUE
 
 	if(!istype(ambiguious_recipient, /client))
@@ -409,6 +411,7 @@ ADMIN_VERB(cmd_admin_pm_panel, R_NONE, FALSE, "Admin PM", "Show a list of client
 			link_to_us,
 			span_linkify(send_message),
 		)
+		recipient_ticket?.relay_line("[key] -> [recipient.key]: [raw_message]")
 
 		// monkestation start: PLEXORA
 		if (!ticket || recipient_ticket)
@@ -503,6 +506,7 @@ ADMIN_VERB(cmd_admin_pm_panel, R_NONE, FALSE, "Admin PM", "Show a list of client
 			SSplexora.aticket_pm(ticket || recipient_ticket, raw_send_message, our_ckey) // monkestation edit: PLEXORA
 
 		SSblackbox.LogAhelp(ticket_id, "Reply", send_message, recip_ckey, our_ckey)
+		ticket.relay_line("[key] -> [recipient.key]: [raw_message]")
 		return TRUE
 
 	// This is us (a player) trying to talk to the recipient (an admin)
@@ -517,6 +521,7 @@ ADMIN_VERB(cmd_admin_pm_panel, R_NONE, FALSE, "Admin PM", "Show a list of client
 		confidential = TRUE)
 
 	ticket.reply_to_admins_notification(send_message)
+	ticket.relay_line("[key] -> [recipient.key]: [raw_message]")
 	SSblackbox.LogAhelp(ticket_id, "Reply", send_message, recip_ckey, our_ckey)
 	SSplexora.aticket_pm(ticket, raw_send_message) // monkestation edit: PLEXORA
 
@@ -628,7 +633,7 @@ ADMIN_VERB(cmd_admin_pm_panel, R_NONE, FALSE, "Admin PM", "Show a list of client
 	if(recipient)
 		ticket = recipient.current_ticket
 	else
-		GLOB.ahelp_tickets.CKey2ActiveTicket(requested_ckey)
+		ticket = GLOB.ahelp_tickets.CKey2ActiveTicket(requested_ckey)
 	// The ticket's id
 	var/ticket_id = ticket?.id
 
@@ -679,7 +684,7 @@ ADMIN_VERB(cmd_admin_pm_panel, R_NONE, FALSE, "Admin PM", "Show a list of client
 				if(boinked_ckey != target)
 					return "Error: Ticket #[ticket_num] belongs to [boinked_ckey]"
 
-				active_ticket.Reopen()
+				active_ticket.Reopen(tgs_tagged)
 				return "Ticket #[ticket_num] successfully reopened"
 			if("list")
 				var/list/tickets = GLOB.ahelp_tickets.TicketsByCKey(target)
@@ -714,6 +719,7 @@ ADMIN_VERB(cmd_admin_pm_panel, R_NONE, FALSE, "Admin PM", "Show a list of client
 	var/stealthkey = GetTgsStealthKey()
 
 	message = sanitize(copytext_char(message, 1, MAX_MESSAGE_LEN))
+	var/plain_message = message
 	message = emoji_parse(message)
 
 	if(!message)
@@ -733,6 +739,7 @@ ADMIN_VERB(cmd_admin_pm_panel, R_NONE, FALSE, "Admin PM", "Show a list of client
 	)
 
 	admin_ticket_log(recipient, "<font color='purple'>PM From [tgs_tagged]: [message]</font>", log_in_blackbox = FALSE)
+	recipient.current_ticket?.relay_line("[sender] (Discord) -> [recipient.key]: [plain_message]")
 
 	window_flash(recipient, ignorepref = TRUE)
 	// Nullcheck because we run a winset in window flash and I do not trust byond
