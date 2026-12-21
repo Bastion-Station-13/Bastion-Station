@@ -1,7 +1,7 @@
 author: "Absolucy"
 delete-after: True
 changes:
-  - rscadd: "Storytellers now support latejoin antags!"
+  - rscadd: "Storytellers now support latejoin antags! Note that you cannot roll a latejoin antag after respawning."
   - bugfix: "Fixed the roundstart roleset pick ignoring the storyteller's tag multipliers."
   - bugfix: "Fixed scheduled events eating points if they failed their last-second recheck."
   - bugfix: "Fixed scheduled events possibly firing twice, or track possibly buying two events, if a ban check slept at the wrong time."
