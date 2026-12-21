@@ -33059,8 +33059,10 @@
 	},
 /area/station/security/interrogation)
 "gbT" = (
-/obj/structure/closet/secure_closet/nanotrasen_representative,
 /obj/machinery/light/directional/east,
+/obj/structure/chair/comfy/brown/ntr{
+	dir = 8
+	},
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
 "gcn" = (
@@ -37377,19 +37379,6 @@
 /turf/closed/wall,
 /area/station/maintenance/department/medical)
 "jSF" = (
-/obj/structure/table/wood/fancy/green,
-/obj/item/flashlight/lamp/green{
-	pixel_x = 5;
-	pixel_y = 16
-	},
-/obj/item/reagent_containers/cup/glass/bottle/whiskey{
-	pixel_x = 10;
-	pixel_y = 13
-	},
-/obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{
-	pixel_x = -1;
-	pixel_y = 5
-	},
 /obj/structure/sign/flag/nanotrasen/directional/north,
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
@@ -38939,6 +38928,7 @@
 	},
 /obj/effect/turf_decal/siding/wood,
 /obj/machinery/light_switch/directional/south,
+/obj/structure/closet/secure_closet/nanotrasen_representative,
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
 "lem" = (
@@ -43545,6 +43535,19 @@
 "oMN" = (
 /obj/machinery/airalarm/directional/east,
 /obj/effect/turf_decal/siding/wood,
+/obj/structure/table/wood/fancy/green,
+/obj/item/flashlight/lamp/green{
+	pixel_x = 5;
+	pixel_y = 16
+	},
+/obj/item/reagent_containers/cup/glass/drinkingglass/shotglass{
+	pixel_x = -1;
+	pixel_y = 5
+	},
+/obj/item/reagent_containers/cup/glass/bottle/whiskey{
+	pixel_x = 10;
+	pixel_y = 13
+	},
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
 "oMV" = (
