@@ -120,6 +120,9 @@
 /mob/living/carbon/alien/larva/has_right_hand(check_disabled = TRUE)
 	return TRUE
 
+/// Returns the bodypart holding the passed item
+/mob/living/carbon/proc/get_hand_of_item(obj/item/I)
+	return get_bodypart(get_hand_zone_of_item(I))
 
 /mob/living/carbon/proc/get_missing_limbs()
 	RETURN_TYPE(/list)
@@ -227,6 +230,10 @@
 		for(var/obj/item/organ/external/ext_organ as anything in limb.external_organs)
 			all_limb_flags |= ext_organ.external_bodyshapes
 		all_limb_flags |= limb.bodyshape
+
+	if(obscured_slots & HIDESNOUT)
+		all_limb_flags &= ~BODYSHAPE_SNOUTED
+
 	bodyshape = all_limb_flags
 
 /proc/skintone2hex(skin_tone)

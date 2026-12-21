@@ -56368,10 +56368,10 @@
 /area/station/tcommsat/computer)
 "shT" = (
 /obj/structure/cable,
-/obj/structure/chair/comfy/black{
-	dir = 8
-	},
 /obj/effect/landmark/start/nanotrasen_representative,
+/obj/structure/chair/comfy/brown/ntr{
+	dir = 4
+	},
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/nt_rep)
 "shV" = (

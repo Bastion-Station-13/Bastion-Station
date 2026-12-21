@@ -62331,8 +62331,10 @@
 /turf/open/floor/iron/showroomfloor,
 /area/station/medical/chemistry)
 "tqq" = (
-/obj/structure/dresser,
 /obj/structure/sign/calendar/directional/south,
+/obj/structure/chair/comfy/brown/ntr{
+	dir = 1
+	},
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
 "tqz" = (
