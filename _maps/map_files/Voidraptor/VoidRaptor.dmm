@@ -80181,12 +80181,9 @@
 /area/station/maintenance/department/engine/atmos/lesser)
 "wmj" = (
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
-/obj/structure/chair/comfy/brown{
-	color = "#439C1E";
-	dir = 8
-	},
 /obj/machinery/firealarm/directional/north,
 /obj/machinery/light/warm/directional/north,
+/obj/structure/chair/comfy/brown/ntr,
 /turf/open/floor/carpet/green,
 /area/station/command/heads_quarters/nt_rep)
 "wmv" = (
