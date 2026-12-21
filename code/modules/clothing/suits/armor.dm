@@ -474,13 +474,6 @@
 
 /obj/item/clothing/suit/armor/swat/Initialize(mapload)
 	. = ..()
-<<<<<<< HEAD
-
-	create_storage(storage_type = /datum/storage/pockets/armor)
-
-=======
-	AddComponent(/datum/component/adjust_fishing_difficulty, 5)
->>>>>>> 72c29459 (adds pockets to labcoats, hazard vests, wintercoats, and misc. jackets/coats (#13013))
 //All of the armor below is mostly unused
 
 /datum/armor/armor_swat
