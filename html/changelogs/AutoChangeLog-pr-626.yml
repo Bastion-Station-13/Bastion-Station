@@ -1,0 +1,5 @@
+author: "Longestarmlonglaw"
+delete-after: True
+changes:
+  - bugfix: "fixed antidrop implants not throwing things when emp'ed"
+  - bugfix: "Fix being able to equip certain items when they are held by an anti drop implant."

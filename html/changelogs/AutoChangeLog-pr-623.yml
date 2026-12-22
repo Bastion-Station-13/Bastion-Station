@@ -1,0 +1,6 @@
+author: "KingkumaArt, san7890, SmArtKar"
+delete-after: True
+changes:
+  - image: "Resprited mi-gos to not use plagiarized art from CDDA, they also face the direction they move now"
+  - rscadd: "Very rare hatsune mi-go variant, friendly, gold slime spawnable and drops a keyboard synth on death"
+  - bugfix: "Fixed a potential server crash caused by mi-gos dodging"

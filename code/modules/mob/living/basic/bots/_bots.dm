@@ -257,6 +257,7 @@ GLOBAL_LIST_INIT(command_strings, list(
 			title = "Name change",
 			default = real_name,
 			max_length = MAX_NAME_LEN,
+			encode = FALSE,
 		)),
 		allow_numbers = TRUE,
 	)
@@ -353,6 +354,11 @@ GLOBAL_LIST_INIT(command_strings, list(
 		ui_interact(user)
 		return
 	to_chat(user, span_warning("[src]'s interface is not responding!"))
+
+/mob/living/basic/bot/allowed(mob/living/user)
+	if(bot_access_flags & BOT_CONTROL_PANEL_OPEN) // Unlocked.
+		return TRUE
+	return ..()
 
 /mob/living/basic/bot/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)
