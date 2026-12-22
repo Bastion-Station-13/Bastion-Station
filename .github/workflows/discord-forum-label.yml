@@ -46,7 +46,10 @@ jobs:
             '{thread_name: $thread_name, content: $content}')
 
           # Send to Discord webhook
-          curl -fsS -X POST -H "Content-Type: application/json" -d "$JSON_PAYLOAD" "$DISCORD_WEBHOOK_URL"
+          curl -sS --fail-with-body -X POST \
+            -H "Content-Type: application/json" \
+            -d "$JSON_PAYLOAD" \
+            "$DISCORD_WEBHOOK_URL"
 
       - name: Comment Discord Discussion Link on PR
         uses: actions/github-script@v7
