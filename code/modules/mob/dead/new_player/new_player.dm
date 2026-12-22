@@ -247,8 +247,6 @@ GAME_VERB(/mob/dead/new_player, observe, "Observe", "IC")
 			return "[jobtitle] is already filled to capacity."
 		if(JOB_UNAVAILABLE_ANTAG_INCOMPAT)
 			return "[jobtitle] is not compatible with some antagonist role assigned to you."
-		if(JOB_UNAVAILABLE_DONOR_RANK) //MONKESTATION EDIT
-			return "The [jobtitle] job requires a higher donator rank than you have or it is out of season. Go to to https://www.patreon.com/dukeook \"Duke of Ook's Monke Content Creation Fund\" to learn more."
 		if(JOB_UNAVAILABLE_PAST_DEPARTMENT)
 			return "You cannot join as [jobtitle] due to playing in the same department previously in the round."
 		if(JOB_UNAVAILABLE_INVALID_RESPAWN)
@@ -400,10 +398,10 @@ GAME_VERB(/mob/dead/new_player, observe, "Observe", "IC")
 		if(SSshuttle.emergency)
 			switch(SSshuttle.emergency.mode)
 				if(SHUTTLE_RECALL, SHUTTLE_IDLE)
-					SSticker.mode.make_antag_chance(humanc)
+					SSgamemode.try_latejoin_antag(humanc)
 				if(SHUTTLE_CALL)
 					if(SSshuttle.emergency.timeLeft(1) > initial(SSshuttle.emergency_call_time)*0.5)
-						SSticker.mode.make_antag_chance(humanc)
+						SSgamemode.try_latejoin_antag(humanc)
 
 	if((job.job_flags & JOB_ASSIGN_QUIRKS) && humanc && CONFIG_GET(flag/roundstart_traits))
 		SSquirks.AssignQuirks(humanc, humanc.client)

@@ -45,3 +45,415 @@
 2026-12-05:
   Mantlecrawler:
   - sound: Mothroaches now share the same scream noise as moths
+2026-12-08:
+  Mantlecrawler:
+  - rscadd: Mothlet grenades now spawn mothroaches
+  - bugfix: Signboards should work now
+  - bugfix: Disposal pipes should no longer leave a mystery clone of themselves when
+      unwelded from the floor
+  btcbuster:
+  - balance: Buffed baseball bat, it now fits on your backpack slot.
+  - rscadd: Added more names to replace old monkestation ones
+  - rscdel: Removed old monkestation references.
+2026-12-10:
+  Aliceee2ch:
+  - map: Replaces the DIY teleporter in the library with a preset teleporter on Theseus.
+  HIDgamer:
+  - rscadd: Any normal or bulky sized item can be used as a prosthetic arm, instead
+      of just chainsaws.
+  - bugfix: Prosthetic item arms no longer stop you from ventcrawling
+2026-12-12:
+  JupiterJaeden:
+  - rscadd: Adds a very special chair for the NTR (nanotrasen representative).
+  - map: Updates the names of the curator radio satellite teleporters on Theseus to
+      be more descriptive.
+  btcbuster:
+  - config: Made it possible to configure lone op population requirements via nuke
+      disk
+  - balance: 15 pop minimum for automatic lone op
+2026-12-14:
+  JupiterJaeden:
+  - bugfix: Fixes storyteller not gaining any points on tracks with a config multiplier
+      below 1. Due to our server config, this included the moderate, major, and roleset
+      tracks.
+  - config: Removes some unused variables from the repo version of the storyteller.txt
+      config (leaves some for later implementation) and updates some defaults to match
+      code defaults.
+2026-12-15:
+  Longestarmlonglaw:
+  - code_imp: Redid the code of cannonballs. they now no longer have a hidden 10 damage
+      penalty
+  - balance: 'As a consequence, cannonball damage has been increased across the board
+      by 10
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  - bugfix: 'Abandoned IPCs get mechanical toolboxes so they can actually escape maint
+      if their doorjack is not good enough. (surrounded by walls)
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+2026-12-18:
+  EnterTheJake:
+  - bugfix: Examining someone in an active infiltrator suit (or wearing lock robes)
+      no longer reveals their species.
+  - balance: The contractor baton holster module works while the MODsuit is off or
+      out of charge, and no longer uses power.
+  - bugfix: Taking off a MODsuit with the baton out retracts it, and the holster no
+      longer activates without a baton inserted.
+  - bugfix: Traitors and spies can roll steal objectives for station items again,
+      such as the nuke core and SM sliver.
+  - bugfix: Headset high volume now works when you have a radio implant.
+  - bugfix: Department radio (:h) uses your headset's department instead of the radio
+      implant's channel.
+  Longestarmlonglaw:
+  - bugfix: 'Sabers can be used to chop vegetables and pizzas.
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  - bugfix: 'Fixed an issue where traitors couldn''t roll hijack
+
+      ## Pre-Merge Checklist
+
+      - [ ] You tested this on a local server.
+
+      - [ ] This code did not runtime during testing.
+
+      - [ ] You documented all of your changes.'
+  btcbuster:
+  - rscadd: Added limper quirk from TG
+2026-12-19:
+  JupiterJaeden:
+  - bugfix: Fixes a runtime error caused by trying to release a qdeleted mouse from
+      a mob_holder.
+  - bugfix: Fixes a runtime error caused by OSay being used on a qdeleted object (possible
+      if the object is qdeleted in between the start of the input box opening and
+      final input being submitted)
+  - bugfix: Fixes a runtime error caused by an obsessed assassinate objective target
+      cryo'ing/otherwise being qdeleted.
+  - bugfix: Fixes a runtime error caused by the cassette DJ station being force stopped
+      when there is no active song selected.
+  - bugfix: Fixes a runtime error caused by an abstract spacevine_mutation subtype
+      being selectable as a mutation for space vine spawning.
+  - bugfix: Fixes a runtime error caused by observers/simplemobs (or any other controllable
+      mob without hands) trying to swap/cycle hands.
+  - bugfix: Fixes the lobby music not playing on connect sometimes (maybe)
+  - bugfix: 'Fixes several major bugs with the ''automatic fire'' component (automatic
+      firing guns):'
+  - bugfix: Fixes a bug where you would stop autofiring if your cursor ever went over
+      a tile you couldnt see.
+  - bugfix: Fixes a bug where you would stop autofiring if you ever dragged your cursor
+      over a mob (it would try to click-drag instead).
+  - bugfix: Fixes a major bug causing all fire delay values to actually be 0.5 deciseconds
+      higher than they are hardcoded.
+  - bugfix: Updates every autofire fire delay in the game to match the new, bug fixed
+      version (so the behavior should be the same as before).
+  - balance: Changes WT-550s from an (effective) 0.15 fire delay -> 0.2 fire delay.
+      (DPS reduction from ~100 -> ~75).
+  - balance: Makes it so that AP falloff per tile now simply floors a projectile's
+      AP value at 0 and cannot cause negative AP effects.
+  - balance: Sets the hyeosong laser rifle disabler mode from 25 stamina damage ->
+      24 stamina damage.
+  - bugfix: Fixes a bug where the 'mystic' storyteller had its can_run_event() proc
+      overriden twice, and the 'wizard' storyteller (admin-only) did not have its
+      can_run_event() proc overriden.
+  - bugfix: The mapvote_hud screen element now properly initializes with its arguments.
+  - config: Moves the map vote display to be below the sister server buttons instead
+      of layered underneath them.
+  - config: The storyteller vote will now select 5 options instead of 6. In addition,
+      4 of these options will be randomly chosen. "The Sleeper" and "The Green" are
+      no longer guaranteed to show up.  "The Guide" is still guaranteed.
+  - config: The minimum population required for every storyteller has been multiplied
+      by 0.5, allowing some of the more interesting ones to show up on lower pop,
+      and increasing variety.
+2026-12-21:
+  Absolucy:
+  - rscadd: bloodsuckers are now sovereign citizens of space, and can claim *custom*
+      shuttles as their lair.
+  - bugfix: Maybe fix the frost miner ruin failing to spawn sometimes.
+  - rscadd: Oozelings can now eat/absorb coins. Beware your valuable coins, your local
+      slime may just see them as a snack.
+  - rscadd: Storytellers now support latejoin antags! Note that you cannot roll a
+      latejoin antag after respawning.
+  - bugfix: Fixed the roundstart roleset pick ignoring the storyteller's tag multipliers.
+  - bugfix: Fixed scheduled events eating points if they failed their last-second
+      recheck.
+  - bugfix: Fixed scheduled events possibly firing twice, or track possibly buying
+      two events, if a ban check slept at the wrong time.
+  - bugfix: Antag events that get nobody now refund their points and don't use up
+      an occurrence
+  - bugfix: Xenos/paradox clones with nowhere to spawn get refunded instead of hanging
+      around forever
+  - balance: Antag events that only get some of their antags refund the rest
+  - bugfix: maybe fixes roundend/reboot sounds not playing
+  - rscadd: Added gentle, warping, transformative and crystalline slime crossbreeds.
+      Check Slimepedia to see what they do!
+  AitorLogedo:
+  - bugfix: fixed an economy exploit
+  - bugfix: people without legs can now take off with functional wings from the floor
+      instead of only from a wheelchair
+  - balance: station engineers start with an RCD again
+  - bugfix: Mourning poultices work on dead bodies again.
+  - rscadd: Simian traitors can now buy the Banana-Stained Scroll for 8 TC, which
+      teaches Jungle Arts. It only works while in combat mode, so you can still grab
+      and shove normally with it off.
+  AitorLogedo, Jacquerel:
+  - code_imp: Uplink items can now require a minimum population to be purchased (none
+      currently do, though, however).
+  - qol: Uplink items that need more crew show up locked with how many people they
+      need.
+  Dominion, SirNightKnight:
+  - image: After decades of failing to compete with Cohiba Robustos, Havana cigars
+      have rebranded to a new colour theme.
+  - image: Cigar butts are now distinguishable based on the type of cigar it was.
+  - bugfix: fixed some discrepancies with onmob cigarette sprites.
+  EnterTheJake:
+  - bugfix: The infiltrator MODsuit hides lizard tails again.
+  - bugfix: Cyborgs hit with a security baton are now told who hit them, instead of
+      themselves.
+  - bugfix: Chav and Elvis mutations now use their correct speech patterns.
+  - bugfix: Floor tiles are now worth a quarter of an iron sheet, fixing an iron duplication
+      exploit.
+  - bugfix: Syndicate bomb timers are now capped at 100 minutes instead of roughly
+      16 hours.
+  - bugfix: Eldritch Essence now heals heretic ghouls and lunatics.
+  - bugfix: 'Radiation sickness works again: prolonged exposure can now make you collapse,
+      vomit blood, mutate and lose your hair.'
+  - bugfix: Radiation no longer makes hairless heads (robotic heads, pod people) "lose"
+      their hair.
+  - bugfix: 'fix: False Alarm no longer silently fails when it picks Shuttle Catastrophe.'
+  - bugfix: Mute and muzzled chuunibyous can no longer shout their spell lines on
+      non invocation spells.
+  - bugfix: Flipped-up welding goggles no longer cover your eyes.
+  - bugfix: Fire breath now properly scorches objects caught in the cone.
+  - bugfix: Fixed the flashlight sitting too high on regular disablers.
+  - bugfix: Training bombs no longer alert ghosts and admins like real bombs.
+  - bugfix: Fixed several uplink items being hidden from their categories or missing
+      from the uplink entirely.
+  - bugfix: Traitors can buy the Syndicate Holster again.
+  - bugfix: The Refined Matter Eater Mutator is available to geneticists again.
+  - bugfix: Fixed a runtime when tongueless flesh heretics upgrade their passive.
+  - bugfix: 'Reverse bear trap victims now see who''s trapping them, not their own
+      name.
+
+      ## Pre-Merge Checklist
+
+      - [ x] You tested this on a local server.
+
+      - [x ] This code did not runtime during testing.
+
+      - [x ] You documented all of your changes.'
+  EnterTheJaks:
+  - bugfix: finger guns now credit the proper user
+  Gboster-0:
+  - bugfix: fixed borers having a button that makes you invisible
+  - bugfix: fixed xeno larva having a button that makes you invisible
+  - bugfix: fixed borers still being sugar-affected after leaving a host
+  JupiterJaeden:
+  - qol: Bolas automatically throw on click like primed grenades. No need to use throw
+      mode (though you still can if you want).
+  Longestarmlonglaw:
+  - bugfix: fixed objective targets cyroing not changing targets.
+  - rscadd: Added a new holster called the duty holster. Find it in sectechs or use
+      a security primary voucher and choose paco.
+  Mantlecrawler:
+  - rscadd: Bluespace radio potions should now work on most every simple / basic mob
+      (not humans / carbons though)
+  Melbert:
+  - refactor: Refactored clothing obscurity entirely. Items should be a lot more consistent
+      about what covers what, and update snappier. Report any oddities, like disappearing
+      clothes, hair or species parts
+  - refactor: Refactored handcuffs and legcuffs a bit, report anything odd like getting
+      stuck restrained
+  - refactor: Refactored how digitigrade legs and snouts render, report any oddities
+      with that
+  Singul0:
+  - rscadd: Adds Fax Machine upgrade for AI
+  SirNightKnight:
+  - bugfix: fixed the summoning fantasy effect summoning megafauna.
+  - bugfix: made radios fireproof.
+  Tractor-Maam:
+  - rscadd: AIs now have a UI element warning them how close to download they are.
+  - admin: The Tunnel Arts will now properly list the name of the move used in combat
+      logs.
+  V2LenKagamine:
+  - admin: Adds a new admin outfit, the 'Mysterious Stranger'
+  - bugfix: Fixes the 'feeling funny' smite by making it a toggle that can be turned
+      on and off.
+  - rscadd: Strange Contract, for IC admin-bus permissions!
+  ashallaryn:
+  - rscadd: 'New Quirk: Intrusive Thoughts'
+  - rscadd: 'New Special Brain Trauma: Intrusive Thoughts (Variant of Split Personality)'
+  - rscadd: 'New action: Intrusive Thought (variant of Personality Commune)'
+  btcbuster:
+  - rscdel: Removed Ashtongue
+  byondsucks:
+  - balance: Changeling armblade has 20 armor pen.
+  tattax:
+  - bugfix: fix trasenknox pull icon sometimes showing up as the righthand cuff spritte
+2026-12-22:
+  Absolucy:
+  - bugfix: Fixed a bunch of things mangling apostrophes and such.
+  - bugfix: Assorted random code fixes.
+  - rscadd: station traits roll off a budget now, so small traits can sneak in next
+      to the big ones
+  - rscadd: some station traits give you a sign-up button in the lobby
+  - rscadd: cargo gorilla is a lobby sign-up now instead of a ghost poll
+  - rscadd: pun pun is a playable crewmember on monkey day
+  - rscadd: 'new negative trait: radioactive nebula. build the shielders or enjoy
+      a permanent rad storm'
+  - rscadd: 'new traits: dust stormfront, postal workers strike, geared assistants,
+      the great skub contention, glowsticks party, machine language malfunction, spiked
+      drinks'
+  - bugfix: blackouts, night shift, grid checks, electrical storms and the malf AI
+      blackout actually hit mapped APCs now
+  - bugfix: stuff that's supposed to change event odds (stormfront traits, shuttle
+      insurance, meteor shields) actually does now
+  - bugfix: the department resupply shuttle loan can actually show up
+  - bugfix: bureaucratic error can't give HoS or blueshield infinite slots anymore
+  - bugfix: yellow clown spawns with the clown instead of at arrivals
+  - image: Added a worn sprite for wearing slimes on your head, by spookysprites
+  AitorLogedo:
+  - bugfix: Walking over lava on a catwalk no longer dries you out.
+  - bugfix: Unlocked bots let you use their control panel again without needing their
+      access.
+  - bugfix: Glowshrooms, glowcaps and shadowshrooms die off on their own again instead
+      of slowly taking over the station.
+  EatsTheGrapes:
+  - rscadd: Robotics can build IPC shells after unlocking the required research by
+      assembling an IPC core, synthetic organs, a wired and secured head, limbs, and
+      a wired and secured screen, then finalizing the chassis with a multitool.
+  - rscadd: Built IPC shells start without a brain or charging cord. MMIs and positronic
+      brains, including brains recovered from roundstart IPCs, can be installed through
+      cybernetic brain surgery. Charging cords can be installed separately through
+      augmentation surgery.
+  - rscadd: Positronic brains can be imprinted to a master before their first activation.
+      Imprinted positronics and Syndicate MMIs can create IRCs bound to their master
+      or directive.
+  - rscadd: Robotics can build spiderbots by attaching a manipulator to a robotic
+      head. Spiderbots hold an MMI or positronic brain, can ventcrawl, and have no
+      hands. IDs with robotics access can eject their brain.
+  - rscadd: Emagging a spiderbot binds it to the emagger, strengthens it, and blocks
+      ID-based brain removal. Emagged spiderbots explode and gib on death, destroying
+      their installed brain.
+  - qol: IPC screens are now printable organs that can be removed and replaced.
+  - code_imp: IPC food processing is now handled by the synthetic stomach rather than
+      the species.
+  - qol: Surgically removing an IPC's brain returns its MMI or positronic brain with
+      the original name and personality, allowing it to be installed into another
+      shell.
+  - balance: Traumatic IPC brain removal causes a 30-second reboot in the recovered
+      MMI or positronic brain. When the reboot finishes, the occupant's ghost is brought
+      back using the same return mechanism as defibrillation.
+  - qol: Robotic limbs can be replaced with other robotic limb types through mechanical
+      augmentation surgery.
+  - qol: The MOD paint kit is now the robotics paint kit. It can restyle robotic limbs
+      and IPC chassis, still paints MODsuits, and no longer requires plastic to print.
+  - bugfix: Restyling robotic limbs with the robotics paint kit preserves their existing
+      limb type and upgrades.
+  EnterTheJake:
+  - balance: slime mutation toxin no longer works on skin touch.
+  - bugfix: Nuclear operatives who were traitors earlier no longer have their telecrystals
+      and team discounts sent to their old traitor uplink.
+  - bugfix: Opening a different kind of uplink later in the same session, like a nuke
+      ops uplink after a traitor one, now shows its full shop instead of only the
+      items both share.
+  - rscadd: Added Syndicate Facility access. Every Syndicate facility's turrets and
+      turret controls now use it, and Syndicate ghost roles, operatives and contractors
+      start with it.
+  - balance: Agent cards can hold unlimited wildcard accesses and can copy Syndicate
+      accesses.
+  - bugfix: Syndicate ghost roles no longer get shot by their own base's turrets.
+  - bugfix: Syndicate Leader access now has a name and can be copied with an agent
+      card.
+  - bugfix: Station AIs can no longer control machinery locked behind any Syndicate
+      access.
+  - spellcheck: Renamed the Survivalist Bunker to Syndicate Bunker.
+  - bugfix: Meteor shield satellites can no longer be emagged or switched on while
+      emagged when they aren't on the station's z-level, so they can't summon a Dark
+      Matt-eor from off-station.
+  HoggyHart:
+  - bugfix: fixed notification for nanite defibbing to tell the host to get back in
+      their body
+  - qol: nanite users will now actually be made aware that nanites are trying to revive
+      them
+  KingkumaArt, san7890, SmArtKar:
+  - image: Resprited mi-gos to not use plagiarized art from CDDA, they also face the
+      direction they move now
+  - rscadd: Very rare hatsune mi-go variant, friendly, gold slime spawnable and drops
+      a keyboard synth on death
+  - bugfix: Fixed a potential server crash caused by mi-gos dodging
+  LettuceGuardian:
+  - rscadd: Lowered the time needed to force a grenade onto someone's inventory, to
+      one second.
+  Longestarmlonglaw:
+  - bugfix: fixed antidrop implants not throwing things when emp'ed
+  - bugfix: Fix being able to equip certain items when they are held by an anti drop
+      implant.
+  - bugfix: Clown ops using reinforcements now actually brings in a clown op reinforcment
+      instead of a nuke op one
+  - qol: debug chemdispenser has a reagent search feature
+  - rscadd: Slasher objectives are now tracked
+  - bugfix: 'Slasher objectives are no longer unable to greentext
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  - spellcheck: 'Whispering jester gun no longer says you can "remove" it''s "inbuilt"
+      suppressor
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  Melbert:
+  - refactor: Species part rendering got refactored a bit, report any oddities with
+      wings, snouts, tails and the like
+  Needicla:
+  - bugfix: IPCs can no longer become obese from eating extremely nutritious food.
+  SirNightKnight:
+  - rscadd: gave most jackets, labcoats, wintercoats, and coats two small item slot
+      pockets.
+  - rscadd: added a keybind for removing items from your suit slot (Shift+R).
+  Tractor-Maam:
+  - map: added blast doors to the Blueshift Supermatter Exhaust Tank, allowing it
+      to be vented to space.
+  - map: the Blueshift Supermatter Exhaust Tank's air injector is now maxed out instead
+      of at 50 L/S by default.
+  notghosti:
+  - rscadd: Borer eggs are now actual eggs, and can be used for egg purposes
+  - rscadd: Added Borer inhand sprites
+  - rscadd: Scangates can now search for borers infestation or borer eggs on a person
+      belongings

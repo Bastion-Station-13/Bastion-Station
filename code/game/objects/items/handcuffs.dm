@@ -727,6 +727,12 @@
 		slasher_owner.linked_traps -= src
 	return ..()
 
+/obj/item/restraints/legcuffs/beartrap/slasher/equipped(mob/user, slot, initial = FALSE)
+	. = ..()
+	// The trap that snags on a slasher's victim and count towards the slasher's trapped victims count.
+	if(slot == ITEM_SLOT_LEGCUFFED && slasher_owner && user != slasher_owner.owner?.current)
+		slasher_owner.trapped_victims++
+
 /obj/item/restraints/legcuffs/beartrap/slasher/proc/set_slasher(datum/antagonist/slasher/slasherdatum)
 	if(slasher_owner)
 		slasher_owner.linked_traps -= src
@@ -751,6 +757,18 @@
 	if(!..())
 		return
 	playsound(src.loc,'sound/items/weapons/bolathrow.ogg', 75, TRUE)
+
+/obj/item/restraints/legcuffs/bola/ranged_interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(user.throw_item(interacting_with))
+		return ITEM_INTERACT_SUCCESS
+	else
+		return NONE
+
+/obj/item/restraints/legcuffs/bola/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if (iscarbon(interacting_with))
+		if(user.throw_item(interacting_with))
+			return ITEM_INTERACT_SUCCESS
+	return ..()
 
 /obj/item/restraints/legcuffs/bola/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
 	if(..() || !iscarbon(hit_atom))//if it gets caught or the target can't be cuffed,

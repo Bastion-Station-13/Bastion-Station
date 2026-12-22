@@ -7,7 +7,7 @@
 	var/mob/living/carbon/human/woman = allocate(/mob/living/carbon/human/consistent)
 	woman.gender = FEMALE
 	var/mob/living/carbon/human/synth = allocate(/mob/living/carbon/human/consistent)
-	var/obj/item/organ/internal/tongue/synth/voicebox = allocate(/obj/item/organ/internal/tongue/synth)
+	var/obj/item/organ/internal/tongue/robot/synth/voicebox = allocate(/obj/item/organ/internal/tongue/robot/synth)
 	voicebox.Insert(synth, special = TRUE, drop_if_replaced = FALSE)
 
 	for(var/emote_key in list("cry", "cough", "sigh", "sneeze", "sniff", "snore", "gag", "gasp", "whistle", "hiccup"))
