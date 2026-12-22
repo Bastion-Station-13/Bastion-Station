@@ -28,19 +28,14 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_BODY: ${{ github.event.pull_request.body }}
           PR_USER: ${{ github.event.pull_request.user.login }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-        # The CLEAN_BODY is just to shorten down the PR-Body to a snippet of the first 10 lines. Should ignore hidden GitHub text.
         run: |
           set -e
 
-          # Prepare a short snippet of the PR body
-          CLEAN_BODY=$(echo "$PR_BODY" | head -n 10)
-
-          # Keep the title to 85 characters, leaving up to 15 for the PR prefix.
-          PR_TITLE="${PR_TITLE:0:85}"
+          # Build the title, then truncate it to 90 characters to avoid Discord's 100 character limit for thread names.
           THREAD_NAME="PR #${PR_NUMBER} - ${PR_TITLE}"
+          THREAD_NAME="${THREAD_NAME:0:90}"
 
           # Let jq escape all dynamic values so quotes, backslashes, and newlines
           # in PR metadata cannot break the JSON payload.
