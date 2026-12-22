@@ -5,7 +5,7 @@ ADMIN_VERB(cmd_admin_say, R_NONE, FALSE, "ASay", "Send a message to other admins
 		return
 
 	SSplexora.relay_admin_say(user, html_decode(message))
-	send2staffchat("ASay | [user.key]: [message]", CONFIG_GET(string/channel_asay_log))
+	send2asaychat("ASay | [user.key]: [message]")
 	message = emoji_parse(message)
 
 	if(findtext(message, "@") || findtext(message, "#"))

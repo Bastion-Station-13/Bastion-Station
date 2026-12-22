@@ -437,9 +437,6 @@ MINUTE_CLICK_LIMIT 400
 ## Which admin channel will have the full text of every ticket.
 #CHANNEL_AHELP_LOG
 
-## Which admin channel will have asay.
-#CHANNEL_ASAY_LOG
-
 ## Ping users who use the `notify` command when a new game starts.
 #CHAT_NEW_GAME_NOTIFICATIONS
 

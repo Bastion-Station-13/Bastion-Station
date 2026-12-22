@@ -5,6 +5,8 @@ SUBSYSTEM_DEF(discord_relay)
 	runlevels = RUNLEVEL_LOBBY | RUNLEVEL_SETUP | RUNLEVEL_GAME | RUNLEVEL_POSTGAME
 	var/api_url = "https://discord.com/api/v10"
 	var/list/datum/discord_feed/feeds = list()
+	var/list/outbox = list()
+	var/list/sending = list()
 
 /datum/controller/subsystem/discord_relay/Initialize()
 	if(CONFIG_GET(string/discord_relay_token))
@@ -20,6 +22,33 @@ SUBSYSTEM_DEF(discord_relay)
 /datum/controller/subsystem/discord_relay/fire(resumed)
 	for(var/datum/discord_feed/feed as anything in feeds)
 		feed.poll()
+	flush_outbox()
+
+/datum/controller/subsystem/discord_relay/proc/flush_outbox()
+	for(var/channel in sending.Copy())
+		var/datum/http_request/post = sending[channel]
+		if(!post.is_complete())
+			continue
+		sending -= channel
+		var/datum/http_response/response = post.into_response()
+		if(response.errored || response.status_code >= 300)
+			log_world("Discord relay could not post to [channel]: [response.error || response.status_code]")
+	for(var/channel in outbox.Copy())
+		if(sending[channel])
+			continue
+		var/datum/http_request/post = new_request(RUSTG_HTTP_METHOD_POST, channel, body = json_encode(list("content" = take_batch(channel), "allowed_mentions" = list("parse" = list()))))
+		post.begin_async()
+		sending[channel] = post
+
+/// Joins the waiting lines of a channel into one message
+/datum/controller/subsystem/discord_relay/proc/take_batch(channel)
+	var/list/lines = outbox[channel]
+	. = ""
+	while(length(lines) && (!length(.) || length_char(.) + length_char(lines[1]) < 2000))
+		. += "[length(.) ? "\n" : ""][lines[1]]"
+		lines.Cut(1, 2)
+	if(!length(lines))
+		outbox -= channel
 
 /datum/controller/subsystem/discord_relay/proc/new_request(method, channel, query = "", body = "")
 	return new /datum/http_request(method, "[api_url]/channels/[channel]/messages[query]", body, list(
@@ -29,8 +58,7 @@ SUBSYSTEM_DEF(discord_relay)
 	))
 
 /datum/controller/subsystem/discord_relay/proc/send_message(channel, content)
-	var/datum/http_request/post = new_request(RUSTG_HTTP_METHOD_POST, channel, body = json_encode(list("content" = content, "allowed_mentions" = list("parse" = list()))))
-	post.fire_and_forget()
+	LAZYADD(outbox[channel], content)
 
 /datum/discord_feed
 	var/channel

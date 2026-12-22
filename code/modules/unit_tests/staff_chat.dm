@@ -58,3 +58,15 @@
 /datum/unit_test/discord_mentor_command/Run()
 	TEST_ASSERT_EQUAL(discord_mentor_command("tester", "1", "1"), "Usage: mhelp <mentorhelp #> <message>", "Missing message should show usage")
 	TEST_ASSERT_EQUAL(discord_mentor_command("tester", "1", "999999 hi"), "Mentorhelp not found.", "Unknown mentorhelp should be reported")
+
+/datum/unit_test/discord_relay_outbox
+
+/datum/unit_test/discord_relay_outbox/Run()
+	var/long = "x"
+	for(var/i in 1 to 11)
+		long += long
+	SSdiscord_relay.outbox["test"] = list("one", "two", long, "three")
+	TEST_ASSERT_EQUAL(SSdiscord_relay.take_batch("test"), "one\ntwo", "Lines should be posted together without passing the message limit")
+	TEST_ASSERT_EQUAL(SSdiscord_relay.take_batch("test"), long, "A long line should be posted on its own")
+	TEST_ASSERT_EQUAL(SSdiscord_relay.take_batch("test"), "three", "Waiting lines should be posted in order")
+	TEST_ASSERT(!SSdiscord_relay.outbox["test"], "Channel should be empty after its last line")

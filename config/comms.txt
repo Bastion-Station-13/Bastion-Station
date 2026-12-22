@@ -4,7 +4,7 @@
 
 ## Discord bot token for reading and posting in the channels below.
 #DISCORD_RELAY_TOKEN
-## Channel ID, messages typed there are sent ingame as asay.
+## Channel ID, asay is posted there and messages typed there are sent ingame as asay.
 #DISCORD_ASAY_CHANNEL
 ## Channel ID, mentorhelps are posted there and mentors answer with mhelp.
 #DISCORD_MENTOR_CHANNEL

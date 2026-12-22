@@ -587,10 +587,6 @@
 	default = null
 	protection = CONFIG_ENTRY_LOCKED | CONFIG_ENTRY_HIDDEN
 
-/datum/config_entry/string/channel_asay_log
-	default = null
-	protection = CONFIG_ENTRY_LOCKED | CONFIG_ENTRY_HIDDEN
-
 /datum/config_entry/string/discord_relay_token
 	default = null
 	protection = CONFIG_ENTRY_LOCKED | CONFIG_ENTRY_HIDDEN

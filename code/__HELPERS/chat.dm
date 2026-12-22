@@ -83,7 +83,12 @@ In TGS3 it will always be sent to all connected designated game chats.
 		send2chat(new /datum/tgs_message_content(part), channel_tag, TRUE)
 
 /proc/send2mentorchat(message)
-	var/channel = CONFIG_GET(string/discord_mentor_channel)
+	relay_to_channel(CONFIG_GET(string/discord_mentor_channel), message)
+
+/proc/send2asaychat(message)
+	relay_to_channel(CONFIG_GET(string/discord_asay_channel), message)
+
+/proc/relay_to_channel(channel, message)
 	if(!channel || !CONFIG_GET(string/discord_relay_token))
 		return
 	for(var/part in split_chat_text(clean_chat_text(message)))
