@@ -74,8 +74,12 @@
 /datum/unit_test/discord_msay_relay
 
 /datum/unit_test/discord_msay_relay/Run()
-	var/datum/discord_feed/msay/feed = new("1")
+	var/datum/discord_feed/mentor/feed = new("1", FALSE, TRUE)
 	feed.receive(list("sender" = "Staff Person (staffer)", "message" = "hello @nobody"))
 	TEST_ASSERT_NOTNULL(SSblackbox.feedback_list["mentor_say_relay"], "Msay from Discord should be relayed")
+	TEST_ASSERT(!feed.is_command(list("message" = "mhelp 1 hi")), "A channel without mentorhelps should not answer them")
+	var/datum/discord_feed/mentor/shared = new("1", TRUE, TRUE)
+	TEST_ASSERT(shared.is_command(list("message" = "Mhelp 1 hi")), "A shared channel should answer mentorhelps")
+	TEST_ASSERT(!shared.is_command(list("message" = "mhelping hard")), "Only the mhelp command should be answered")
 	send2msaychat("MENTOR | someone: hi")
 	TEST_ASSERT(!length(SSdiscord_relay.outbox), "Nothing should be posted without a channel")

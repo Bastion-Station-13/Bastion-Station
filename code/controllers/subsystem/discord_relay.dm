@@ -12,10 +12,12 @@ SUBSYSTEM_DEF(discord_relay)
 	if(CONFIG_GET(string/discord_relay_token))
 		if(CONFIG_GET(string/discord_asay_channel))
 			feeds += new /datum/discord_feed(CONFIG_GET(string/discord_asay_channel))
-		if(CONFIG_GET(string/discord_mentor_channel))
-			feeds += new /datum/discord_feed/mentor(CONFIG_GET(string/discord_mentor_channel))
-		if(CONFIG_GET(string/discord_msay_channel))
-			feeds += new /datum/discord_feed/msay(CONFIG_GET(string/discord_msay_channel))
+		var/mentor_channel = CONFIG_GET(string/discord_mentor_channel)
+		var/msay_channel = CONFIG_GET(string/discord_msay_channel)
+		if(mentor_channel)
+			feeds += new /datum/discord_feed/mentor(mentor_channel, TRUE, mentor_channel == msay_channel)
+		if(msay_channel && msay_channel != mentor_channel)
+			feeds += new /datum/discord_feed/mentor(msay_channel, FALSE, TRUE)
 	if(!length(feeds))
 		can_fire = FALSE
 		return SS_INIT_NO_NEED
@@ -91,14 +93,26 @@ SUBSYSTEM_DEF(discord_relay)
 /datum/discord_feed/proc/receive(list/message)
 	relay_discord_asay(html_encode(message["sender"]), message["message"])
 
-/datum/discord_feed/msay/receive(list/message)
-	relay_discord_msay(html_encode(message["sender"]), message["message"])
+/// Mentor channel, answers mhelp commands and/or relays the rest as msay
+/datum/discord_feed/mentor
+	var/answers
+	var/relays
+	var/static/regex/command = regex(@"^\s*mhelp\b\s*(.*)$", "i")
+
+/datum/discord_feed/mentor/New(channel, answers, relays)
+	..()
+	src.answers = answers
+	src.relays = relays
+
+/datum/discord_feed/mentor/proc/is_command(list/message)
+	return answers && command.Find(message["message"])
 
 /datum/discord_feed/mentor/receive(list/message)
 	set waitfor = FALSE
-	var/static/regex/command = regex(@"^\s*mhelp\b\s*(.*)$", "i")
-	if(command.Find(message["message"]))
+	if(is_command(message))
 		SSdiscord_relay.send_message(channel, discord_mentor_command(message["sender"], message["author"], command.group[1]))
+	else if(relays)
+		relay_discord_msay(html_encode(message["sender"]), message["message"])
 
 /// Takes messages newest first, returns the new ones oldest first
 /datum/discord_feed/proc/read_messages(list/messages)
