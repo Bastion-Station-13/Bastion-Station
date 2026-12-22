@@ -634,30 +634,6 @@
 	if (!sender || !msg)
 		return
 
-	msg = emoji_parse(copytext(sanitize(msg), 1, MAX_MESSAGE_LEN))
-	if(!msg)
-		return
-
-	var/list/pinged_mentor_clients = check_mentor_pings(msg)
-	if(length(pinged_mentor_clients) && pinged_mentor_clients[ASAY_LINK_PINGED_ADMINS_INDEX])
-		msg = pinged_mentor_clients[ASAY_LINK_PINGED_ADMINS_INDEX]
-		pinged_mentor_clients -= ASAY_LINK_PINGED_ADMINS_INDEX
-
-	for(var/iter_ckey in pinged_mentor_clients)
-		var/client/iter_mentor_client = pinged_mentor_clients[iter_ckey]
-		if(!iter_mentor_client?.mentor_datum)
-			continue
-		window_flash(iter_mentor_client)
-		SEND_SOUND(iter_mentor_client.mob, sound('sound/misc/bloop.ogg'))
-
-	log_mentor("MSAY(DISCORD): [sender] : [msg]")
-	msg = "<b><font color='#7544F0'><span class='prefix'>DISCORD:</span> <EM>[sender]</EM>: <span class='message linkify'>[msg]</span></font></b>"
-
-	to_chat(GLOB.admins | GLOB.mentors,
-		type = MESSAGE_TYPE_MODCHAT,
-		html = msg,
-		confidential = TRUE)
-
-	SSblackbox.record_feedback("tally", "mentor_say_relay", 1, "Msay external") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
+	relay_discord_msay(sender, msg)
 
 #undef TOPIC_EMITTER

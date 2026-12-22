@@ -88,6 +88,9 @@ In TGS3 it will always be sent to all connected designated game chats.
 /proc/send2asaychat(message)
 	relay_to_channel(CONFIG_GET(string/discord_asay_channel), message)
 
+/proc/send2msaychat(message)
+	relay_to_channel(CONFIG_GET(string/discord_msay_channel), message)
+
 /proc/relay_to_channel(channel, message)
 	if(!channel || !CONFIG_GET(string/discord_relay_token))
 		return

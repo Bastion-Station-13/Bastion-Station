@@ -8,6 +8,8 @@
 #DISCORD_ASAY_CHANNEL
 ## Channel ID, mentorhelps are posted there and mentors answer with mhelp.
 #DISCORD_MENTOR_CHANNEL
+## Channel ID, msay is posted there and messages typed there are sent ingame as msay.
+#DISCORD_MSAY_CHANNEL
 
 ## World address and port for server receiving cross server messages
 ## Use '+' to denote spaces in ServerName

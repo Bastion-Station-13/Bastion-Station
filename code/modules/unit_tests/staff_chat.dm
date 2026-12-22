@@ -70,3 +70,12 @@
 	TEST_ASSERT_EQUAL(SSdiscord_relay.take_batch("test"), long, "A long line should be posted on its own")
 	TEST_ASSERT_EQUAL(SSdiscord_relay.take_batch("test"), "three", "Waiting lines should be posted in order")
 	TEST_ASSERT(!SSdiscord_relay.outbox["test"], "Channel should be empty after its last line")
+
+/datum/unit_test/discord_msay_relay
+
+/datum/unit_test/discord_msay_relay/Run()
+	var/datum/discord_feed/msay/feed = new("1")
+	feed.receive(list("sender" = "Staff Person (staffer)", "message" = "hello @nobody"))
+	TEST_ASSERT_NOTNULL(SSblackbox.feedback_list["mentor_say_relay"], "Msay from Discord should be relayed")
+	send2msaychat("MENTOR | someone: hi")
+	TEST_ASSERT(!length(SSdiscord_relay.outbox), "Nothing should be posted without a channel")

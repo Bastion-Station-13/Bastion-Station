@@ -14,6 +14,8 @@ SUBSYSTEM_DEF(discord_relay)
 			feeds += new /datum/discord_feed(CONFIG_GET(string/discord_asay_channel))
 		if(CONFIG_GET(string/discord_mentor_channel))
 			feeds += new /datum/discord_feed/mentor(CONFIG_GET(string/discord_mentor_channel))
+		if(CONFIG_GET(string/discord_msay_channel))
+			feeds += new /datum/discord_feed/msay(CONFIG_GET(string/discord_msay_channel))
 	if(!length(feeds))
 		can_fire = FALSE
 		return SS_INIT_NO_NEED
@@ -88,6 +90,9 @@ SUBSYSTEM_DEF(discord_relay)
 
 /datum/discord_feed/proc/receive(list/message)
 	relay_discord_asay(html_encode(message["sender"]), message["message"])
+
+/datum/discord_feed/msay/receive(list/message)
+	relay_discord_msay(html_encode(message["sender"]), message["message"])
 
 /datum/discord_feed/mentor/receive(list/message)
 	set waitfor = FALSE
