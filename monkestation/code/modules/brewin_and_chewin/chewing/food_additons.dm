@@ -18,7 +18,7 @@ obj/item/food/examine(mob/user)
 			if(0)
 				food_descriptor = "It looks like an unappetizing meal."
 			if(1 to 10)
-				food_descriptor = "You can eat this!"
+				food_descriptor = "The food is edible, but frozen dinners have been reheated with more skill."
 			if(11 to 20)
 				food_descriptor = "It looks adequately made."
 			if(21 to 30)
