@@ -8,7 +8,7 @@ obj/item/food/examine(mob/user)
 	. = ..()
 
 	var/food_descriptor
-	var/quality = round(food_quality)
+	if(food_quality < 0)
 	if(quality < 0)
 		food_descriptor = "It looks gross. Someone cooked this poorly."
 	else if(quality >= 100)
