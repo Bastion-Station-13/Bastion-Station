@@ -268,6 +268,7 @@
 	design_ids = list(
 		"mech_ccw_armor",
 		"mech_proj_armor",
+		"mech_emp_armor",
 	)
 	discount_experiments = list(/datum/experiment/scanning/random/mecha_destroyed_scan = TECHWEB_TIER_2_POINTS,
 								/datum/experiment/scanning/random/mecha_damage_scan = TECHWEB_TIER_1_POINTS)
