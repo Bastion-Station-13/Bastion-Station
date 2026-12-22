@@ -566,7 +566,7 @@
 	var/list/potential_runes = list()
 	var/list/teleportnames = list()
 	for(var/obj/effect/rune/teleport/teleport_rune as anything in GLOB.teleport_runes)
-		potential_runes[avoid_assoc_duplicate_keys(teleport_rune.listkey, teleportnames)] = teleport_rune
+		potential_runes[avoid_assoc_duplicate_keys(html_decode(teleport_rune.listkey), teleportnames)] = teleport_rune
 
 	if(!length(potential_runes))
 		to_chat(user, span_warning("There are no valid runes to teleport to!"))
@@ -632,7 +632,6 @@
 		if(do_after(user, 3 SECONDS, C))
 			if(!C.handcuffed)
 				C.set_handcuffed(new /obj/item/restraints/handcuffs/energy/cult/used(C))
-				C.update_handcuffed()
 				C.adjust_silence(10 SECONDS)
 				C.adjust_emote_mute(10 SECONDS)
 				to_chat(user, span_notice("You shackle [C]."))
