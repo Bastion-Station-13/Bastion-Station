@@ -1,8 +1,10 @@
+
 /obj/item
 	///can in rare cases be on an item so generalizing onto items
 	var/food_quality = 1
 
-/obj/item/food/examine(mob/user)
+/*
+obj/item/food/examine(mob/user)
 	. = ..()
 
 	var/food_descriptor
@@ -34,3 +36,4 @@
 
 	if(food_descriptor)
 		. += span_notice(food_descriptor)
+*/
