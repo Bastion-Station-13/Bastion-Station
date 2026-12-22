@@ -781,15 +781,6 @@ GLOBAL_LIST_EMPTY(features_by_species)
 		if(!source.dna.features["ears"] || source.dna.features["ears"] == "None" || (source.head && (source.head.flags_inv & HIDEHAIR)) || (source.wear_mask && (source.wear_mask.flags_inv & HIDEHAIR)) || !noggin || IS_ROBOTIC_LIMB(noggin))
 			bodyparts_to_add -= "ears"
 
-<<<<<<< HEAD
-// MONKESTATION ADDITION START
-	if(mutant_bodyparts["ipc_screen"])
-		if(!source.dna.features["ipc_screen"] || source.dna.features["ipc_screen"] == "None" || (source.obscured_slots & HIDEFACE) || !noggin)
-			bodyparts_to_add -= "ipc_screen"
-// MONKESTATION ADDITION END
-
-=======
->>>>>>> aba1724d (PORT/ Paradise Station Robotics (#12089))
 	if(!bodyparts_to_add)
 		return
 
