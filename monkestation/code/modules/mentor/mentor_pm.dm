@@ -84,6 +84,7 @@
 				html = "<font color='green'>Mentor PM to-<b>[key_name_mentor(chosen_client, chosen_client, TRUE, FALSE)]</b>: <span class='message linkify'>[msg]</span></font>",
 				avoid_highlighting = TRUE,
 				confidential = TRUE)
+			var/datum/request/request = chosen_requests[chosen_requests_len]
 			if(request)
 				SSplexora.mticket_pm(request, src.mob, chosen_client.mob, html_decode(msg))
 	else
