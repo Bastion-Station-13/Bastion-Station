@@ -3,6 +3,7 @@
 
 /datum/robot_skin/syndicate_compact/default
 	name = "Syndicate Spider"
+	icon = 'bastionstation/icons/mob/silicon/robots.dmi'
 	icon_state = "synd_spider"
 	icon_state_light = "synd_spider"
 	bubble_icon = "syndibot"
