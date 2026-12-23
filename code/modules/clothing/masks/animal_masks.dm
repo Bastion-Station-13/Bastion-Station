@@ -91,6 +91,7 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 				RegisterSignal(M, COMSIG_MOB_SAY, PROC_REF(handle_speech))
 			to_chat(M, span_userdanger("[src] was cursed!"))
 			M.update_worn_mask()
+			M.refresh_obscured()
 
 /obj/item/clothing/mask/animal/proc/clear_curse()
 	REMOVE_TRAIT(src, TRAIT_NODROP, CURSED_MASK_TRAIT)
@@ -133,7 +134,7 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	icon_state = "pig"
 	inhand_icon_state = null
 	animal_sounds = list("Oink!","Squeeeeeeee!","Oink Oink!")
-	curse_spawn_sound = 'sound/magic/pighead_curse.ogg'
+	curse_spawn_sound = 'sound/effects/magic/pighead_curse.ogg'
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
 
 /obj/item/clothing/mask/animal/pig/cursed
@@ -158,7 +159,7 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	icon_state = "cowmask"
 	inhand_icon_state = null
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDESNOUT
-	curse_spawn_sound = 'sound/magic/cowhead_curse.ogg'
+	curse_spawn_sound = 'sound/effects/magic/cowhead_curse.ogg'
 	animal_sounds = list("Moooooooo!","Moo!","Moooo!")
 
 /obj/item/clothing/mask/animal/cowmask/cursed
@@ -172,13 +173,14 @@ GLOBAL_LIST_INIT(cursed_animal_masks, list(
 	inhand_icon_state = null
 	animal_sounds = list("NEEIIGGGHHHH!", "NEEEIIIIGHH!", "NEIIIGGHH!", "HAAWWWWW!", "HAAAWWW!")
 	flags_inv = HIDEFACE|HIDEHAIR|HIDEFACIALHAIR|HIDEEYES|HIDEEARS|HIDESNOUT
-	curse_spawn_sound = 'sound/magic/horsehead_curse.ogg'
+	curse_spawn_sound = 'sound/effects/magic/horsehead_curse.ogg'
 	flags_cover = NONE // Monkestation addition
 
 /obj/item/clothing/mask/animal/horsehead/cursed
 	cursed = TRUE
 
 /obj/item/clothing/mask/animal/small
+	abstract_type = /obj/item/clothing/mask/animal/small
 	name = "A small animal mask"
 	desc = "If you're seeing this, yell at a coder."
 	flags_inv = HIDEFACE|HIDESNOUT

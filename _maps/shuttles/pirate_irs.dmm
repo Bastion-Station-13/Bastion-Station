@@ -50,7 +50,7 @@
 /obj/item/storage/toolbox/ammobox/wt550m9{
 	pixel_y = 6
 	},
-/obj/item/storage/toolbox/ammobox/wt550m9ap,
+/obj/item/storage/toolbox/ammobox/wt550m9laser,
 /obj/machinery/firealarm/directional/east,
 /turf/open/floor/iron/smooth,
 /area/shuttle/pirate)
@@ -732,7 +732,7 @@
 /obj/effect/turf_decal/box,
 /obj/structure/fluff{
 	desc = "What, you think the water just magically soaks into the metallic flooring?";
-	icon = 'icons/obj/lavaland/survival_pod.dmi';
+	icon = 'icons/obj/mining_zones/survival_pod.dmi';
 	icon_state = "fan_tiny";
 	name = "shower drain"
 	},

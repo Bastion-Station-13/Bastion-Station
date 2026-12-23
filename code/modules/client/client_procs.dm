@@ -129,10 +129,10 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	if(href_list["commandbar_typing"])
 		handle_commandbar_typing(href_list)
 
-	//Monkestation Edit Begin
 	if(mentor_friend(href_list))
 		return
-	//Monkestation Edit End
+	if(mentor_client_procs(href_list))
+		return
 
 	switch(href_list["_src_"])
 		if("holder")
@@ -295,9 +295,13 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	GLOB.ahelp_tickets.ClientLogin(src)
 	GLOB.interviews.client_login(src)
 	GLOB.requests.client_login(src)
+	GLOB.mentor_requests.client_login(src)
 
 	if(src.ckey in GLOB.interviews.cooldown_ckeys)
 		qdel(src)
+
+	// an import the player asked for is applied before their preferences are loaded
+	var/preferences_import_message = apply_pending_preferences_import(ckey)
 
 	//preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
 	prefs = GLOB.preferences_datums[ckey]
@@ -310,6 +314,8 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		GLOB.preferences_datums[ckey] = prefs
 	prefs.last_ip = address //these are gonna be used for banning
 	prefs.last_id = computer_id //these are gonna be used for banning
+	if(preferences_import_message)
+		addtimer(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(to_chat), src, preferences_import_message), 10 SECONDS)
 
 	if(fexists(roundend_report_file()))
 		ASSIGN_GAME_VERB(src, /client, show_previous_roundend_report)
@@ -650,21 +656,32 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 
 	log_access("Logout: [key_name(src)]")
 	GLOB.ahelp_tickets.ClientLogout(src)
-	GLOB.interviews.client_logout(src)
 	GLOB.requests.client_logout(src)
+	GLOB.mentor_requests.client_logout(src)
 	SSserver_maint.UpdateHubStatus()
 	QDEL_LAZYLIST(credits)
 	if(holder)
 		holder.owner = null
 		GLOB.admins -= src
 		handle_admin_logout()
+	if(mentor_datum)
+		GLOB.mentors -= src
+		if(mentor_datum.owner == src)
+			mentor_datum.owner = null
 
+	QDEL_NULL(client_token_holder)
 	QDEL_LIST_ASSOC_VAL(char_render_holders)
 
 	active_mousedown_item = null
 	SSambience.remove_ambience_client(src)
+	if(SSserver_maint.currentrun)
+		SSserver_maint.currentrun -= src
+	SSstatpanels.currentrun -= src
 	SSmouse_entered.hovers -= src
 	SSping.currentrun -= src
+	SSsound_tokens.clients_needing_update -= src
+	SSsound_tokens.currentrun -= src
+	QDEL_NULL(imode)
 	QDEL_NULL(view_size)
 	QDEL_NULL(void)
 	QDEL_NULL(tooltips)
@@ -674,6 +691,9 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	QDEL_LIST(parallax_layers_cached)
 	parallax_layers = null
 	seen_messages = null
+	clear_tgui_references()
+	if(prefs?.parent == src)
+		prefs.parent = null
 	Master.UpdateTickRate()
 	if(cam_screen)
 		qdel(cam_screen)
@@ -1017,6 +1037,8 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 		ASSIGN_GAME_VERB(src, /client, self_playtime)
 	if(!CONFIG_GET(flag/forbid_preferences_export))
 		ASSIGN_GAME_VERB(src, /client, export_preferences)
+	if(!CONFIG_GET(flag/forbid_preferences_import))
+		ASSIGN_GAME_VERB(src, /client, import_preferences)
 
 
 #undef UPLOAD_LIMIT
@@ -1214,7 +1236,10 @@ GLOBAL_LIST_INIT(blacklisted_builds, list(
 	for(var/procpath/verb_to_init as anything in verbstoprocess)
 		if(!verb_to_init || verb_to_init.hidden)
 			continue
-		if(!SSverbs.verbs_by_verb_path[verb_to_init] && !SSadmin_verbs.admin_verbs_by_verb_path[verb_to_init])
+		var/datum/verb_metadata/meta = SSverbs.verbs_by_verb_path[verb_to_init]
+		if(!meta && !SSadmin_verbs.admin_verbs_by_verb_path[verb_to_init])
+			continue
+		if(meta?.src_based)
 			continue
 		panel_verbs += list(SSverbs.serialize_verb(verb_to_init))
 	tgui_panel?.window?.send_message("verbs/init", list("verbs" = panel_verbs))

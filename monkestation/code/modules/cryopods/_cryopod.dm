@@ -302,37 +302,24 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 				to_chat(mind.current, "<BR>[span_userdanger("Your target is no longer within reach. Objective removed!")]")
 				message_admins("[mob_occupant] is being despawned when they are an objective of [mind.current].")
 				mind.announce_objectives()
-		else if(istype(objective.target) && objective.target == mob_occupant.mind)
-			var/old_target = objective.target
+		// Cult sacrifice objectives pick a new target on their own once the body is deleted.
+		else if(istype(objective.target) && objective.target == mob_occupant.mind && !istype(objective, /datum/objective/sacrifice))
 			objective.target = null
-			if(!objective)
-				return
-			if(!objective.target && objective.owner)
-				to_chat(objective.owner.current, "<BR>[span_userdanger("Your target is no longer within reach. Objective removed!")]")
-				message_admins("[mob_occupant] is being despawned when they are an objective of [objective.owner.current].")
-				for(var/datum/antagonist/antag in objective.owner.antag_datums)
-					antag.objectives -= objective
-			if (!objective.team)
-				objective.update_explanation_text()
-				objective.owner.announce_objectives()
-				to_chat(objective.owner.current, "<BR>[span_userdanger("You get the feeling your target is no longer within reach. Time for Plan [pick("A","B","C","D","X","Y","Z")]. Objectives updated!")]")
-				message_admins("[mob_occupant] is being despawned when they are an objective of [objective.owner.current].")
-			else
-				var/list/objectivestoupdate
+			objective.find_target(blacklist = list(mob_occupant.mind))
+			if(objective.target)
 				for(var/datum/mind/objective_owner in objective.get_owners())
 					to_chat(objective_owner.current, "<BR>[span_userdanger("You get the feeling your target is no longer within reach. Time for Plan [pick("A","B","C","D","X","Y","Z")]. Objectives updated!")]")
 					message_admins("[mob_occupant] is being despawned when they are an objective of [objective_owner.current].")
-					for(var/datum/objective/update_target_objective in objective_owner.get_all_objectives())
-						LAZYADD(objectivestoupdate, update_target_objective)
-				objectivestoupdate += objective.team.objectives
-				for(var/datum/objective/update_objective in objectivestoupdate)
-					if(update_objective.target != old_target || !istype(update_objective,objective.type))
-						continue
-					update_objective.target = objective.target
-					update_objective.update_explanation_text()
-					to_chat(objective.owner.current, "<BR>[span_userdanger("You get the feeling your target is no longer within reach. Time for Plan [pick("A","B","C","D","X","Y","Z")]. Objectives updated!")]")
-					message_admins("[mob_occupant] is being despawned when they are an objective of [objective.owner.current].")
-					update_objective.owner.announce_objectives()
+					objective_owner.announce_objectives()
+				continue
+			if(objective.team)
+				objective.team.objectives -= objective
+			for(var/datum/mind/objective_owner in objective.get_owners())
+				for(var/datum/antagonist/antag in objective_owner.antag_datums)
+					antag.objectives -= objective
+				to_chat(objective_owner.current, "<BR>[span_userdanger("Your target is no longer within reach. Objective removed!")]") // Only happens if there isn't a single valid target left on the station, which is basically impossible in a normal round. This will result in the antag having one less objective to complete.
+				message_admins("[mob_occupant] is being despawned when they are an objective of [objective_owner.current].")
+				objective_owner.announce_objectives()
 			qdel(objective)
 
 	SEND_SIGNAL(mob_occupant.mind, COMSIG_MIND_CRYOED, mob_occupant)
@@ -410,8 +397,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 
 	mob_occupant.ghostize(can_reenter_corpse = FALSE)
 	ADD_TRAIT(mob_occupant, TRAIT_NO_TRANSFORM, REF(src))
-	var/list/items = mob_occupant.get_equipped_items(INCLUDE_POCKETS)
-	items |= mob_occupant.held_items
+	var/list/items = mob_occupant.get_equipped_items(INCLUDE_POCKETS | INCLUDE_HELD)
 	for(var/obj/item/item_content as anything in items)
 		if(!isitem(item_content) || QDELING(item_content))
 			continue
@@ -442,11 +428,6 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 
 	GLOB.joined_player_list -= stored_ckey
 	GLOB.manifest.general -= crewfile
-
-	if(human_occupant?.account_id)
-		var/datum/bank_account/account = SSeconomy.bank_accounts_by_id["[human_occupant.account_id]"]
-		if(account)
-			GLOB.lottery_ticket_owners -= account
 
 	QDEL_NULL(occupant)
 	open_machine()
@@ -604,6 +585,24 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 
 	return holy_successors
 
+/obj/machinery/cryopod/proc/notify_admins(mob/living/dropped, mob/user)
+	if (!dropped.mind)
+		return
+	var/cryo_target = ""
+	var/overridden = allow_timer_override ? "overridden " : ""
+	var/datum/antagonist/antag = dropped.mind.has_antag_datum(/datum/antagonist)
+	if (antag)
+		cryo_target = "[key_name(dropped)] (with antagonist role: [antag.name])"
+	else if (dropped.mind.assigned_role?.req_admin_notify)
+		cryo_target = "[key_name(dropped)] (with important role: [dropped.mind.assigned_role.title])"
+	else
+		cryo_target = "[key_name(dropped)]"
+
+	if (user)
+		message_admins("[key_name(user)] has put [cryo_target] into a [overridden]stasis pod. [ADMIN_JMP(src)]")
+	else
+		message_admins("[cryo_target] entered a [overridden]stasis pod. [ADMIN_JMP(src)]")
+
 /obj/machinery/cryopod/mouse_drop_receive(mob/living/dropped, mob/user, params)
 	if(isobserver(dropped) && dropped == user)
 		attempt_return(dropped)
@@ -628,7 +627,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 		if(tgui_alert(user, "Would you like to place [dropped] into [src]?", "Place into Cryopod?", list("Yes", "No")) != "No")
 			to_chat(user, span_danger("You put [dropped] into [src]. [dropped.p_theyre(capitalized = TRUE)] in the cryopod."))
 			log_admin("[key_name(user)] has put [key_name(dropped)] into a overridden stasis pod.")
-			message_admins("[key_name(user)] has put [key_name(dropped)] into a overridden stasis pod. [ADMIN_JMP(src)]")
+			notify_admins(dropped, user)
 
 			add_fingerprint(dropped)
 
@@ -645,11 +644,11 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 					message_admins("[key_name(user)] has attempted to put [key_name(dropped)] into a stasis pod. [ADMIN_JMP(src)]")
 					return
 				else if(tgui_alert(user, "Would you like to place [dropped] into [src]?", "Place into Cryopod?", list("Yes", "No")) == "Yes")
-					if(dropped.mind.assigned_role.req_admin_notify)
-						tgui_alert(user, "They are an important role! [AHELP_FIRST_MESSAGE]")
+					//if(dropped.mind.assigned_role.req_admin_notify)
+					//	tgui_alert(user, "They are an important role! [AHELP_FIRST_MESSAGE]")
 					to_chat(user, span_danger("You put [dropped] into [src]. [dropped.p_theyre(capitalized = TRUE)] in the cryopod."))
 					log_admin("[key_name(user)] has put [key_name(dropped)] into a stasis pod.")
-					message_admins("[key_name(user)] has put [key_name(dropped)] into a stasis pod. [ADMIN_JMP(src)]")
+					notify_admins(dropped, user)
 
 					add_fingerprint(dropped)
 
@@ -665,12 +664,14 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 	if(dropped == user && (tgui_alert(dropped, "Would you like to enter cryosleep?", "Enter Cryopod?", list("Yes", "No")) != "Yes"))
 		return
 
+	/*
 	if(dropped == user)
 		if(dropped.mind.assigned_role.req_admin_notify)
 			tgui_alert(dropped, "You're an important role! [AHELP_FIRST_MESSAGE]")
 		var/datum/antagonist/antag = dropped.mind.has_antag_datum(/datum/antagonist)
 		if(antag)
 			tgui_alert(dropped, "You're \a [antag.name]! [AHELP_FIRST_MESSAGE]")
+	*/
 
 	if(LAZYLEN(dropped.buckled_mobs) > 0)
 		if(dropped == user)
@@ -695,7 +696,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/computer/cryopod, 32)
 	to_chat(dropped, span_warning("<b>If you ghost, log out or close your client now, your character will shortly be temporarily removed from the round. You may awaken from cryosleep by dragging yourself back into the cryopod after 15 minutes have passed.</b>"))
 
 	log_admin("[key_name(dropped)] entered a stasis pod.")
-	message_admins("[key_name_admin(dropped)] entered a stasis pod. [ADMIN_JMP(src)]")
+	notify_admins(dropped, null)
 	add_fingerprint(dropped)
 
 	close_machine(dropped)

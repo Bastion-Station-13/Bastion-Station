@@ -26,6 +26,7 @@
 	female_sprite_flags = FEMALE_UNIFORM_TOP_ONLY
 	dying_key = DYE_REGISTRY_JUMPSKIRT
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+	bodyshapes_with_variations = NONE
 
 /datum/armor/syndicate_skirt
 	melee = 10
@@ -104,6 +105,7 @@
 	female_sprite_flags = FEMALE_UNIFORM_TOP_ONLY
 	dying_key = DYE_REGISTRY_JUMPSKIRT
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
+	bodyshapes_with_variations = NONE
 
 /datum/armor/tacticool_skirt
 	bio = 10
@@ -150,7 +152,7 @@
 	name = "combat uniform"
 	desc = "With a suit lined with this many pockets, you are ready to operate."
 	icon_state = "syndicate_combat"
-	can_adjust = FALSE
+	alt_covers_chest = TRUE
 
 /obj/item/clothing/under/syndicate/rus_army
 	name = "advanced military tracksuit"

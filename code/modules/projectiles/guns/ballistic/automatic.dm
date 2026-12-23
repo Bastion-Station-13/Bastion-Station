@@ -1,14 +1,15 @@
 /obj/item/gun/ballistic/automatic
+	abstract_type = /obj/item/gun/ballistic/automatic
 	w_class = WEIGHT_CLASS_NORMAL
 	can_suppress = TRUE
 	burst_size = 3
 	fire_delay = 2
 	actions_types = list(/datum/action/item_action/toggle_firemode)
 	semi_auto = TRUE
-	fire_sound = 'sound/weapons/gun/smg/shot.ogg'
+	fire_sound = 'sound/items/weapons/gun/smg/shot.ogg'
 	fire_sound_volume = 90
-	rack_sound = 'sound/weapons/gun/smg/smgrack.ogg'
-	suppressed_sound = 'sound/weapons/gun/smg/shot_suppressed.ogg'
+	rack_sound = 'sound/items/weapons/gun/smg/smgrack.ogg'
+	suppressed_sound = 'sound/items/weapons/gun/smg/shot_suppressed.ogg'
 	var/select = 1 ///fire selector position. 1 = semi, 2 = burst. anything past that can vary between guns.
 	var/selector_switch_icon = FALSE ///if it has an icon for a selector switch indicating current firemode.
 	gun_flags = GUN_SMOKE_PARTICLES
@@ -42,7 +43,7 @@
 		fire_delay = initial(fire_delay)
 		balloon_alert(user, "switched to [burst_size]-round burst")
 
-	playsound(user, 'sound/weapons/empty.ogg', 100, TRUE)
+	playsound(user, 'sound/items/weapons/empty.ogg', 100, TRUE)
 	update_appearance()
 	update_item_action_buttons()
 
@@ -64,7 +65,7 @@
 
 /obj/item/gun/ballistic/automatic/proto/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/automatic_fire, 0.2 SECONDS)
+	AddComponent(/datum/component/automatic_fire, 0.25 SECONDS)
 
 /obj/item/gun/ballistic/automatic/proto/unrestricted
 	pin = /obj/item/firing_pin
@@ -74,7 +75,7 @@
 	desc = "A bullpup three-round burst .45 SMG, designated 'C-20r'. Has a 'Scarborough Arms - Per falcis, per pravitas' buttstamp."
 	icon_state = "c20r"
 	inhand_icon_state = "c20r"
-	fire_sound = 'sound/weapons/gun/smg/gunshot_c20.ogg'
+	fire_sound = 'sound/items/weapons/gun/smg/gunshot_c20.ogg'
 	selector_switch_icon = TRUE
 	accepted_magazine_type = /obj/item/ammo_box/magazine/smgm45
 	fire_delay = 2
@@ -107,13 +108,15 @@
 		underfunded security personnel, cargo technicians, theoretical physicists and gang bangers out on the rim. \
 		Light-weight and fully automatic. Uses 4.6x30mm rounds."
 	icon_state = "wt550"
-	fire_sound = 'sound/weapons/gun/smg/gunshot_wt.ogg'
+	fire_sound = 'sound/items/weapons/gun/smg/gunshot_wt.ogg'
 	w_class = WEIGHT_CLASS_BULKY
 	inhand_icon_state = "arg"
 	accepted_magazine_type = /obj/item/ammo_box/magazine/wt550m9
-	fire_delay = 2
+	fire_delay = 0.2 SECONDS
 	can_suppress = FALSE
 	burst_size = 1
+	spread = 10
+	wield_recoil = 0.3
 	actions_types = list()
 	mag_display = TRUE
 	mag_display_ammo = TRUE
@@ -122,9 +125,16 @@
 /obj/item/gun/ballistic/automatic/wt550/add_bayonet_point()
 	AddComponent(/datum/component/bayonet_attachable, offset_x = 25, offset_y = 12)
 
+/obj/item/gun/ballistic/automatic/wt550/add_seclight_point()
+	AddComponent(/datum/component/seclite_attachable, \
+		light_overlay_icon = 'icons/obj/weapons/guns/flashlights.dmi', \
+		light_overlay = "flight", \
+		overlay_x = 17, \
+		overlay_y = 11)
+
 /obj/item/gun/ballistic/automatic/wt550/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/automatic_fire, 0.3 SECONDS)
+	AddComponent(/datum/component/automatic_fire, fire_delay, allow_akimbo = FALSE)
 
 /obj/item/gun/ballistic/automatic/wt550/no_mag
 	spawnwithmagazine = FALSE
@@ -137,7 +147,7 @@
 	righthand_file = 'icons/mob/inhands/weapons/guns_righthand.dmi'
 	icon_state = "fss550"
 	inhand_icon_state = "fss"
-	spread = 2
+	spread = 12.5
 	projectile_damage_multiplier = 0.9
 	///How long does it take to add or remove a magazine from this gun.
 	var/magazine_time = 4 SECONDS
@@ -207,7 +217,7 @@
 	mag_display = TRUE
 	empty_indicator = TRUE
 	special_mags = TRUE
-	fire_sound = 'sound/weapons/gun/smg/shot_alt.ogg'
+	fire_sound = 'sound/items/weapons/gun/smg/shot_alt.ogg'
 
 /obj/item/gun/ballistic/automatic/plastikov/refurbished //forgive me lord for i have sinned
 	name = "\improper PP-96 SMG"
@@ -248,7 +258,7 @@
 
 /obj/item/gun/ballistic/automatic/rostokov/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/automatic_fire, 0.2 SECONDS)
+	AddComponent(/datum/component/automatic_fire, 0.25 SECONDS)
 
 /obj/item/gun/ballistic/automatic/rostokov/unrestricted
 	pin = /obj/item/firing_pin
@@ -262,7 +272,7 @@
 	bolt_type = BOLT_TYPE_OPEN
 	show_bolt_icon = FALSE
 	mag_display = TRUE
-	rack_sound = 'sound/weapons/gun/pistol/slide_lock.ogg'
+	rack_sound = 'sound/items/weapons/gun/pistol/slide_lock.ogg'
 
 /obj/item/gun/ballistic/automatic/tommygun
 	name = "\improper Thompson SMG"
@@ -283,7 +293,7 @@
 
 /obj/item/gun/ballistic/automatic/tommygun/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/automatic_fire, 0.1 SECONDS)
+	AddComponent(/datum/component/automatic_fire, 0.15 SECONDS)
 
 /**
  * Weak uzi for syndicate chimps. It comes in a 4 TC kit.
@@ -324,7 +334,7 @@
 	fire_sound = 'monkestation/code/modules/blueshift/sounds/smg_heavy.ogg'
 	can_suppress = TRUE
 	suppressor_x_offset = 9
-	fire_delay = 0.3 SECONDS
+	fire_delay = 0.35 SECONDS
 	burst_size = 1
 	actions_types = list()
 	spread = 14.5
@@ -380,7 +390,7 @@
 	suppressor_x_offset = 0
 	suppressor_y_offset = 0
 	burst_size = 1
-	fire_delay = 0.2 SECONDS
+	fire_delay = 0.25 SECONDS
 	actions_types = list()
 	spread = 5
 
@@ -497,7 +507,7 @@
 	pin = /obj/item/firing_pin/implant/pindicate
 	mag_display = TRUE
 	empty_indicator = TRUE
-	fire_sound = 'sound/weapons/gun/smg/shot_alt.ogg'
+	fire_sound = 'sound/items/weapons/gun/smg/shot_alt.ogg'
 
 /obj/item/gun/ballistic/automatic/m90/Initialize(mapload)
 	. = ..()
@@ -655,7 +665,7 @@
 	can_suppress = TRUE
 	suppressor_x_offset = 12
 	burst_size = 1
-	fire_delay = 0.4 SECONDS
+	fire_delay = 0.45 SECONDS
 	actions_types = list()
 	spread = 7.5
 	projectile_wound_bonus = -10
@@ -734,9 +744,9 @@
 	mag_display = TRUE
 	mag_display_ammo = TRUE
 	tac_reloads = FALSE
-	fire_sound = 'sound/weapons/gun/l6/shot.ogg'
-	rack_sound = 'sound/weapons/gun/l6/l6_rack.ogg'
-	suppressed_sound = 'sound/weapons/gun/general/heavy_shot_suppressed.ogg'
+	fire_sound = 'sound/items/weapons/gun/l6/shot.ogg'
+	rack_sound = 'sound/items/weapons/gun/l6/l6_rack.ogg'
+	suppressed_sound = 'sound/items/weapons/gun/general/heavy_shot_suppressed.ogg'
 	var/cover_open = FALSE
 
 /obj/item/gun/ballistic/automatic/l6_saw/unrestricted
@@ -745,7 +755,7 @@
 /obj/item/gun/ballistic/automatic/l6_saw/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/update_icon_updates_onmob)
-	AddComponent(/datum/component/automatic_fire, 0.2 SECONDS)
+	AddComponent(/datum/component/automatic_fire, 0.25 SECONDS)
 
 /obj/item/gun/ballistic/automatic/l6_saw/examine(mob/user)
 	. = ..()
@@ -757,7 +767,7 @@
 /obj/item/gun/ballistic/automatic/l6_saw/click_alt(mob/user)
 	cover_open = !cover_open
 	balloon_alert(user, "cover [cover_open ? "opened" : "closed"]")
-	playsound(src, 'sound/weapons/gun/l6/l6_door.ogg', 60, TRUE)
+	playsound(src, 'sound/items/weapons/gun/l6/l6_door.ogg', 60, TRUE)
 	update_appearance()
 	return CLICK_ACTION_SUCCESS
 
@@ -821,7 +831,7 @@
 	suppressor_x_offset = 12
 	actions_types = list()
 	burst_size = 1
-	fire_delay = 0.2 SECONDS
+	fire_delay = 0.25 SECONDS
 	recoil = 3
 	wield_recoil = 0.75
 	spread = 12.5
@@ -872,7 +882,7 @@
 	icon_state = "minigun_spin"
 	inhand_icon_state = "minigun"
 	slowdown = 0.4
-	fire_sound = 'sound/weapons/gun/minigun10burst.ogg'
+	fire_sound = 'sound/items/weapons/gun/minigun10burst.ogg'
 	fire_sound_volume = 50
 	w_class = WEIGHT_CLASS_BULKY
 	weapon_weight = WEAPON_HEAVY
@@ -887,7 +897,7 @@
 
 /obj/item/gun/ballistic/automatic/minigun22/Initialize(mapload)
 	. = ..()
-	AddComponent(/datum/component/automatic_fire, 0.1 SECONDS)
+	AddComponent(/datum/component/automatic_fire, 0.15 SECONDS)
 
 
 
@@ -1075,7 +1085,7 @@
 	can_suppress = FALSE
 	burst_size = 0
 	actions_types = list()
-	fire_sound = 'sound/weapons/gun/energy/Laser1.ogg'
+	fire_sound = 'sound/items/weapons/gun/energy/Laser1.ogg'
 	casing_ejector = FALSE
 
 
@@ -1098,7 +1108,7 @@
 	pin = /obj/item/firing_pin/wastes
 	bolt_type = BOLT_TYPE_LOCKING
 	show_bolt_icon = FALSE
-	fire_sound = 'sound/weapons/kenetic_accel.ogg'
+	fire_sound = 'sound/items/weapons/kinetic_accel.ogg'
 
 //FLASHLIGHTTTTTT
 /obj/item/gun/ballistic/automatic/proto/pksmg/add_seclight_point()
@@ -1132,4 +1142,4 @@
 	spread = 3
 	fire_delay = 1
 	pin = /obj/item/firing_pin/wastes
-	fire_sound = 'sound/weapons/gun/hmg/hmg.ogg'
+	fire_sound = 'sound/items/weapons/gun/hmg/hmg.ogg'

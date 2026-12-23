@@ -13,7 +13,8 @@
 
 /datum/preference_middleware/loadout/get_ui_assets()
 	return list(
-		get_asset_datum(/datum/asset/json/loadout_items)
+		get_asset_datum(/datum/asset/json/loadout_items),
+		get_asset_datum(/datum/asset/spritesheet_batched/loadout_items),
 	)
 
 /datum/preference_middleware/loadout/get_ui_static_data()
@@ -169,6 +170,9 @@
 		formatted_item["is_donator_only"] = FALSE
 		formatted_item["is_ckey_whitelisted"] = FALSE
 		formatted_item["unusual_spawning_requirements"] = TRUE
+		var/obj/item/unusual_type = text2path(data[array_index]["unusual_type"])
+		if(ispath(unusual_type, /obj/item) && !loadout_icon_needs_spritesheet(unusual_type))
+			add_loadout_icon_data(formatted_item, unusual_type)
 
 		formatted_list[array_index++] = formatted_item
 
@@ -183,7 +187,7 @@
 	if(INFO_NAMED in preferences.loadout_list[item.item_path])
 		current_name = preferences.loadout_list[item.item_path][INFO_NAMED]
 
-	var/input_name = stripped_input(preferences.parent, "What name do you want to give [item.name]? Leave blank to clear.", "[item.name] name", current_name, MAX_NAME_LEN)
+	var/input_name = stripped_input(preferences.parent, "What name do you want to give [item.name]? Leave blank to clear.", "[item.name] name", html_decode(current_name), MAX_NAME_LEN)
 	if(QDELETED(src) || QDELETED(preferences.parent) || QDELETED(preferences))
 		return
 

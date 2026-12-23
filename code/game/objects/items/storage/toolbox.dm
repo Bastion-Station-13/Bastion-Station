@@ -16,9 +16,9 @@
 	custom_materials = list(/datum/material/iron = SMALL_MATERIAL_AMOUNT*5)
 	attack_verb_continuous = list("robusts")
 	attack_verb_simple = list("robust")
-	hitsound = 'sound/weapons/smash.ogg'
-	drop_sound = 'sound/items/handling/toolbox_drop.ogg'
-	pickup_sound = 'sound/items/handling/toolbox_pickup.ogg'
+	hitsound = 'sound/items/weapons/smash.ogg'
+	drop_sound = 'sound/items/handling/toolbox/toolbox_drop.ogg'
+	pickup_sound = 'sound/items/handling/toolbox/toolbox_pickup.ogg'
 	material_flags = MATERIAL_EFFECTS | MATERIAL_COLOR
 	var/latches = "single_latch"
 	var/has_latches = TRUE
@@ -257,9 +257,9 @@
 	name = "4.6x30mm ammo box"
 	ammo_to_spawn = /obj/item/ammo_box/magazine/wt550m9
 
-/obj/item/storage/toolbox/ammobox/wt550m9ap
-	name = "4.6x30mm AP ammo box"
-	ammo_to_spawn = /obj/item/ammo_box/magazine/wt550m9/wtap
+/obj/item/storage/toolbox/ammobox/wt550m9laser
+	name = "4.6x30mm laser ammo box"
+	ammo_to_spawn = /obj/item/ammo_box/magazine/wt550m9/laser
 
 /obj/item/storage/toolbox/maint_kit
 	name = "gun maintenance kit"
@@ -430,7 +430,7 @@
 	explosion_timer = addtimer(CALLBACK(src, PROC_REF(think_fast_chucklenuts)), 5 SECONDS, (TIMER_UNIQUE|TIMER_OVERRIDE))
 	to_chat(user, span_warning("You prime [src]'s evidence disposal bomb!"))
 	log_bomber(user, "has activated a", src, "for detonation")
-	playsound(src, 'sound/weapons/armbomb.ogg', 50, TRUE)
+	playsound(src, 'sound/items/weapons/armbomb.ogg', 50, TRUE)
 	currently_exploding = TRUE
 	update_appearance()
 

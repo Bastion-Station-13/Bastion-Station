@@ -139,6 +139,7 @@
 		"Rabbi",
 		"Monk",
 		"Mortician",
+		"Witch",
 	)
 
 /datum/job/chemist
@@ -416,4 +417,5 @@
 		"Cytologist",
 		"Cryptozoologist",
 		"Slime Mage",
+		"Slime Rancher",
 	)

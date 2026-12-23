@@ -217,7 +217,6 @@
 /obj/effect/turf_decal/stripes/line{
 	dir = 8
 	},
-/obj/machinery/atm/directional/north,
 /turf/open/floor/iron,
 /area/ruin/space/has_grav/syndicate_depot/hallway)
 "cv" = (
@@ -1751,7 +1750,8 @@
 "sF" = (
 /obj/structure/cable,
 /obj/machinery/turretid{
-	req_access = list("syndicate");
+	ailock = 1;
+	req_access = list("syndicate_facility");
 	pixel_x = 0;
 	pixel_y = 35;
 	control_area = "/area/ruin/space/has_grav/syndicate_depot";
@@ -3348,7 +3348,7 @@
 /obj/item/circuitboard/machine/quantumpad,
 /obj/item/circuitboard/machine/quantumpad,
 /obj/item/storage/toolbox/electrical,
-/obj/item/circuitboard/machine/spaceship_navigation_beacon,
+/obj/item/folded_navigation_gigabeacon,
 /obj/item/circuitboard/machine/big_manipulator,
 /obj/item/circuitboard/machine/big_manipulator,
 /obj/item/circuitboard/machine/big_manipulator,

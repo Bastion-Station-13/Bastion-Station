@@ -340,7 +340,7 @@
 		if("setid")
 			var/new_id
 			if(pda)
-				new_id = tgui_input_text(user, "Enter ID", "ID Assignment", id, MAX_NAME_LEN)
+				new_id = tgui_input_text(user, "Enter ID", "ID Assignment", id, MAX_NAME_LEN, encode = FALSE)
 			else
 				new_id = params["value"]
 			if(new_id)
@@ -370,10 +370,10 @@
 	switch(type)
 		if(SIGH)
 			audible_message(span_hear("[src] makes a sighing buzz."))
-			playsound(src, 'sound/machines/buzz-sigh.ogg', 50, FALSE)
+			playsound(src, 'sound/machines/buzz/buzz-sigh.ogg', 50, FALSE)
 		if(ANNOYED)
 			audible_message(span_hear("[src] makes an annoyed buzzing sound."))
-			playsound(src, 'sound/machines/buzz-two.ogg', 50, FALSE)
+			playsound(src, 'sound/machines/buzz/buzz-two.ogg', 50, FALSE)
 		if(DELIGHT)
 			audible_message(span_hear("[src] makes a delighted ping!"))
 			playsound(src, 'sound/machines/ping.ogg', 50, FALSE)
@@ -479,7 +479,7 @@
 	else
 		. += text("No Cell Inserted!")
 	if(load)
-		. += "Current Load: [get_load_name()]"
+		. += "Current Load: [html_decode(get_load_name())]"
 
 /mob/living/simple_animal/bot/mulebot/call_bot()
 	..()

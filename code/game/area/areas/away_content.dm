@@ -11,7 +11,7 @@ Unused icons for new areas are "awaycontent1" ~ "awaycontent30"
 	has_gravity = STANDARD_GRAVITY
 	ambience_index = AMBIENCE_AWAY
 	sound_environment = SOUND_ENVIRONMENT_ROOM
-	area_flags = UNIQUE_AREA
+	area_flags = NONE
 
 /area/awaymission/beach
 	name = "Beach"
@@ -21,7 +21,7 @@ Unused icons for new areas are "awaycontent1" ~ "awaycontent30"
 	base_lighting_color = "#FFFFCC"
 	requires_power = FALSE
 	has_gravity = STANDARD_GRAVITY
-	ambientsounds = list('sound/ambience/shore.ogg', 'sound/ambience/seag1.ogg','sound/ambience/seag2.ogg','sound/ambience/seag2.ogg','sound/ambience/ambiodd.ogg','sound/ambience/ambinice.ogg')
+	ambientsounds = list('sound/ambience/beach/shore.ogg', 'sound/ambience/beach/seag1.ogg','sound/ambience/beach/seag2.ogg','sound/ambience/beach/seag2.ogg','sound/ambience/misc/ambiodd.ogg','sound/ambience/medical/ambinice.ogg')
 
 /area/awaymission/errorroom
 	name = "Super Secret Room"
@@ -31,7 +31,7 @@ Unused icons for new areas are "awaycontent1" ~ "awaycontent30"
 	has_gravity = STANDARD_GRAVITY
 
 /area/awaymission/secret
-	area_flags = UNIQUE_AREA|NOTELEPORT|HIDDEN_AREA
+	area_flags = NOTELEPORT | HIDDEN_AREA
 
 /area/awaymission/secret/unpowered
 	always_unpowered = TRUE

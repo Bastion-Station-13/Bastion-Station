@@ -75,6 +75,39 @@
 	taste_description = "science"
 	full_heal_flags = ~(HEAL_ADMIN|HEAL_BRUTE|HEAL_BURN|HEAL_TOX|HEAL_RESTRAINTS|HEAL_ALL_REAGENTS|HEAL_REFRESH_ORGANS)
 
+///Datum used in /obj/item/reagent_containers/medipen/lone_wanderer
+/datum/reagent/medicine/lonehope
+	name = "Lone Hope"
+	description = "Who knows what this is...Heals great though."
+	reagent_state = LIQUID
+	color = "#DCDCDC"
+	metabolization_rate = 1 * REAGENTS_METABOLISM
+	var/healing = 2.5
+	ph = 1
+	chemical_flags = REAGENT_NO_RANDOM_RECIPE | REAGENT_DEAD_PROCESS | REAGENT_UNAFFECTED_BY_METABOLISM | REAGENT_IGNORE_STASIS | REAGENT_DONOTSPLIT
+
+/datum/reagent/medicine/lonehope/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, times_fired)
+	var/healed = healing * REM * seconds_per_tick
+	affected_mob.adjustToxLoss(-healed, FALSE, TRUE, affected_biotype)
+	affected_mob.adjustOxyLoss(-healed, FALSE, TRUE, affected_biotype, required_respiration_type = affected_respiration_type)
+	affected_mob.adjustBruteLoss(-healed, FALSE, TRUE, affected_bodytype)
+	affected_mob.adjustFireLoss(-healed, FALSE, TRUE, affected_bodytype)
+	if(affected_mob.blood_volume < BLOOD_VOLUME_NORMAL - healed)
+		affected_mob.blood_volume += healed
+	..()
+	. = TRUE
+
+/datum/reagent/medicine/lonehope/on_mob_dead(mob/living/carbon/affected_mob, seconds_per_tick)
+	var/healed = healing * REM * seconds_per_tick
+	affected_mob.adjustToxLoss(-healed, FALSE, TRUE, affected_biotype)
+	affected_mob.adjustOxyLoss(-healed, FALSE, TRUE, affected_biotype, required_respiration_type = affected_respiration_type)
+	affected_mob.adjustBruteLoss(-healed, FALSE, TRUE, affected_bodytype)
+	affected_mob.adjustFireLoss(-healed, FALSE, TRUE, affected_bodytype)
+	if(affected_mob.blood_volume < BLOOD_VOLUME_NORMAL - healed)
+		affected_mob.blood_volume += healed
+	..()
+	. = TRUE
+
 /datum/reagent/medicine/synaptizine
 	name = "Synaptizine"
 	description = "Increases resistance to stuns as well as reducing drowsiness and hallucinations."
@@ -402,7 +435,7 @@
 	for(var/datum/reagent/target_reagent in affected_mob.reagents.reagent_list)
 		if(istype(target_reagent, /datum/reagent/medicine/calomel))
 			continue
-		affected_mob.reagents.remove_reagent(target_reagent.type, 3 * REM * seconds_per_tick)
+		affected_mob.reagents.remove_reagent(target_reagent.type, target_reagent.purge_multiplier * 3 * REM * seconds_per_tick)
 	var/toxin_amount = round(affected_mob.health / 40, 0.1)
 	affected_mob.adjustToxLoss(toxin_amount * REM * seconds_per_tick, FALSE, required_biotype = affected_biotype)
 	..()
@@ -432,12 +465,12 @@
 	var/toxin_chem_amount = 0
 	for(var/datum/reagent/toxin/target_reagent in affected_mob.reagents.reagent_list)
 		toxin_chem_amount += 1
-		affected_mob.reagents.remove_reagent(target_reagent.type, 5 * REM * seconds_per_tick)
+		affected_mob.reagents.remove_reagent(target_reagent.type, target_reagent.purge_multiplier * 5 * REM * seconds_per_tick)
 	var/toxin_amount = round(affected_mob.getBruteLoss() / 15, 0.1) + round(affected_mob.getFireLoss() / 30, 0.1) - 3
 	affected_mob.adjustToxLoss(toxin_amount * REM * seconds_per_tick, FALSE, required_biotype = affected_biotype)
 	if(toxin_chem_amount == 0)
 		for(var/datum/reagent/medicine/ammoniated_mercury/target_reagent in affected_mob.reagents.reagent_list)
-			affected_mob.reagents.remove_reagent(target_reagent.type, 1 * REM * seconds_per_tick)
+			affected_mob.reagents.remove_reagent(target_reagent.type, target_reagent.purge_multiplier * 1 * REM * seconds_per_tick)
 	..()
 	return TRUE
 
@@ -476,7 +509,7 @@
 	affected_mob.adjustToxLoss(-2 * REM * seconds_per_tick, FALSE, required_biotype = affected_biotype)
 	for(var/datum/reagent/R in affected_mob.reagents.reagent_list)
 		if(R != src)
-			affected_mob.reagents.remove_reagent(R.type, 2 * REM * seconds_per_tick)
+			affected_mob.reagents.remove_reagent(R.type, R.purge_multiplier * 2 * REM * seconds_per_tick)
 	..()
 	. = TRUE
 
@@ -1267,7 +1300,7 @@
 
 /datum/reagent/medicine/haloperidol/on_mob_life(mob/living/carbon/affected_mob, seconds_per_tick, times_fired)
 	for(var/datum/reagent/drug/R in affected_mob.reagents.reagent_list)
-		affected_mob.reagents.remove_reagent(R.type, 5 * REM * seconds_per_tick)
+		affected_mob.reagents.remove_reagent(R.type, R.purge_multiplier * 5 * REM * seconds_per_tick)
 	affected_mob.adjust_drowsiness_up_to(4 SECONDS * REM * seconds_per_tick, 30 SECONDS)
 
 	if(HAS_TRAIT_FROM(affected_mob, TRAIT_INCAPACITATED, STAMINA))

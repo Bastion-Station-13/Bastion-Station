@@ -3,7 +3,7 @@
 /obj/structure/disposalpipe
 	name = "disposal pipe"
 	desc = "An underfloor disposal pipe."
-	icon = 'icons/obj/atmospherics/pipes/disposal.dmi'
+	icon = 'icons/obj/pipes_n_cables/disposal.dmi'
 	anchored = TRUE
 	density = FALSE
 	obj_flags = CAN_BE_HIT
@@ -175,12 +175,13 @@
 	if(!(flags_1 & NODECONSTRUCT_1))
 		if(disassembled)
 			if(spawn_pipe)
-				if(isnull(stored)) // Don't have something? Make one now
-					stored = new construct_type(src, null, SOUTH, FALSE, src)
-				stored.forceMove(loc)
-				transfer_fingerprints_to(stored)
-				stored.setDir(dir)
+				var/obj/structure/disposalconstruct/construct = stored
+				if(!construct) // Don't have something? Make one now
+					construct = new /obj/structure/disposalconstruct(src, null, SOUTH, FALSE, src)
 				stored = null
+				construct.forceMove(loc)
+				transfer_fingerprints_to(construct)
+				construct.setDir(dir)
 				spawn_pipe = FALSE
 		else
 			var/turf/T = get_turf(src)

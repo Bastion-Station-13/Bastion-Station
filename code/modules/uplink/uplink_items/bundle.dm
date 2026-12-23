@@ -1,7 +1,7 @@
 //All bundles and telecrystals
 /datum/uplink_category/bundle
 	name = "Bundles"
-	weight = 10
+	weight = 14
 
 /datum/uplink_item/bundles_tc
 	category = /datum/uplink_category/bundle
@@ -77,7 +77,7 @@
 	name = "Syndicate Surplus Crate"
 	desc = "A dusty crate from the back of the Syndicate warehouse delivered directly to you via Supply Pod. \
 			If the rumors are true, it will fill it's contents based on your current reputation. Get on that grind. \
-			Contents are sorted to always be worth 100 TC. The Syndicate will only provide one surplus item per agent."
+			Contents are sorted to always be worth 75 TC. The Syndicate will only provide one surplus item per agent."
 	item = /obj/structure/closet/crate // will be replaced in purchase()
 	cost = 25
 	purchasable_from = ~(UPLINK_NUKE_OPS | UPLINK_CLOWN_OPS | UPLINK_SPY)
@@ -208,7 +208,7 @@
 	name = "Syndicate Lootbox Crate"
 	desc = "A dusty crate from the back of the Syndicate warehouse. Rumored to contain a valuable assortment of items, \
 			With their all new kit, codenamed 'scam' the syndicate attempted to extract the energy of the die of fate to \
-			make a loot-box style system but failed, so instead just fake their randomness using ook's evil twin brother to sniff out the items to shove in it. \
+			make a loot-box style system but failed, so instead just fake their randomness using a mothroach to sniff out the items to shove in it. \
 			Item price not guaranteed. Can contain normally unobtainable items. Purchasing this will prevent you from purchasing any non-random item. \
 			Cannot be purchased if you have already bought another item."
 

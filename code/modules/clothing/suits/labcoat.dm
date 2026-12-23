@@ -32,6 +32,7 @@
 		)
 	armor_type = /datum/armor/toggle_labcoat
 	species_exception = list(/datum/species/golem)
+	has_coat_pockets = TRUE
 
 /obj/item/clothing/suit/toggle/labcoat/cmo
 	name = "chief medical officer's labcoat"
@@ -156,12 +157,7 @@
 		destroy_on_removal = FALSE,\
 		parent_icon_state_suffix = "",\
 		down_overlay_state_suffix = "", \
-		overslot_check = CALLBACK(src, PROC_REF(can_overslot)),\
 	)
-
-/// Override to disable overslotting.
-/obj/item/clothing/suit/toggle/labcoat/paramedic/deforest/proc/can_overslot(obj/item/hat)
-	return TRUE
 
 /obj/item/clothing/head/hooded/winterhood/medical/deforest
 	name = "Deforest Hood"

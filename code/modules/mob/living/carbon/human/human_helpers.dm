@@ -65,7 +65,7 @@
 /mob/living/carbon/human/get_face_name(if_no_face = "Unknown")
 	if(HAS_TRAIT(src, TRAIT_UNKNOWN))
 		return if_no_face //We're Unknown, no face information for you
-	if(!is_face_visible()) //Wearing something which hides our face, use id-name if possible
+	if(obscured_slots & HIDEFACE) //Wearing something which hides our face, use id-name if possible
 		return if_no_face
 	var/obj/item/bodypart/O = get_bodypart(BODY_ZONE_HEAD)
 	if( !O || (HAS_TRAIT(src, TRAIT_DISFIGURED)) || (O.brutestate+O.burnstate)>2 || cloneloss>50 || !real_name || HAS_TRAIT(src, TRAIT_INVISIBLE_MAN)) //disfigured. use id-name if possible
@@ -286,3 +286,43 @@
 	socks = backup["socks"]
 	socks_color = backup["socks_color"]
 	jumpsuit_style = backup["jumpsuit_style"]
+
+/mob/living/carbon/human/proc/item_heal(mob/user, brute_heal, burn_heal, heal_message_brute, heal_message_burn, required_bodytype)
+	var/obj/item/bodypart/affecting = src.get_bodypart(check_zone(user.zone_selected))
+	if (!affecting || !(affecting.bodytype | required_bodytype))
+		to_chat(user, span_warning("[affecting] is already in good condition!"))
+		return FALSE
+
+	var/brute_damaged = affecting.brute_dam > 0
+	var/burn_damaged = affecting.burn_dam > 0
+
+	var/nothing_to_heal = ((brute_heal <= 0 || !brute_damaged) && (burn_heal <= 0 || !burn_damaged))
+	if (nothing_to_heal)
+		to_chat(user, span_notice("[affecting] is already in good condition!"))
+		return FALSE
+
+	src.update_damage_overlays()
+	var/message
+	if ((brute_damaged && brute_heal > 0) && (burn_damaged && burn_heal > 0))
+		message = "[heal_message_brute] and [heal_message_burn] on"
+	else if (brute_damaged && brute_heal > 0)
+		message = "[heal_message_brute] on"
+	else
+		message = "[heal_message_burn] on"
+	affecting.heal_damage(brute_heal, burn_heal, required_bodytype)
+	user.visible_message(span_notice("[user] fixes some of the [message] [src]'s [affecting.name]."), \
+		span_notice("You fix some of the [message] [src == user ? "your" : "[src]'s"] [affecting.name]."))
+	return TRUE
+/// Sets both mob's and eye organ's eye color values
+/// If color_right is not passed, its assumed to be the same as color_left
+/mob/living/carbon/human/proc/set_eye_color(color_left, color_right)
+	if (!color_right)
+		color_right = color_left
+	eye_color_left = color_left
+	eye_color_right = color_right
+	// Doesn't assign eye color if they already have one from their type
+	var/obj/item/organ/internal/eyes/eyes = get_organ_by_type(/obj/item/organ/internal/eyes)
+	if (istype(eyes) && !initial(eyes.eye_color_left) && !initial(eyes.eye_color_right))
+		eyes.eye_color_left = color_left
+		eyes.eye_color_right = color_right
+		eyes.refresh(src, FALSE)

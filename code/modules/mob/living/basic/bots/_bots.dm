@@ -136,9 +136,6 @@ GLOBAL_LIST_INIT(command_strings, list(
 		var/datum/atom_hud/datahud = GLOB.huds[data_hud_type]
 		datahud.show_to(src)
 
-	if(HAS_TRAIT(SSstation, STATION_TRAIT_BOTS_GLITCHED) && !SSticker.HasRoundStarted()) // monkestation edit: only glitch roundstart bots
-		randomize_language_if_on_station()
-
 	if(mapload && is_station_level(z) && (bot_mode_flags & BOT_MODE_GHOST_CONTROLLABLE) && (bot_mode_flags & BOT_MODE_ROUNDSTART_POSSESSION))
 		enable_possession(mapload = mapload)
 
@@ -257,6 +254,7 @@ GLOBAL_LIST_INIT(command_strings, list(
 			title = "Name change",
 			default = real_name,
 			max_length = MAX_NAME_LEN,
+			encode = FALSE,
 		)),
 		allow_numbers = TRUE,
 	)
@@ -353,6 +351,11 @@ GLOBAL_LIST_INIT(command_strings, list(
 		ui_interact(user)
 		return
 	to_chat(user, span_warning("[src]'s interface is not responding!"))
+
+/mob/living/basic/bot/allowed(mob/living/user)
+	if(bot_access_flags & BOT_CONTROL_PANEL_OPEN) // Unlocked.
+		return TRUE
+	return ..()
 
 /mob/living/basic/bot/ui_interact(mob/user, datum/tgui/ui)
 	ui = SStgui.try_update_ui(user, src, ui)

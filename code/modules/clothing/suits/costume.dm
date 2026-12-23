@@ -1,4 +1,5 @@
 /obj/item/clothing/suit/costume
+	abstract_type = /obj/item/clothing/suit/costume
 	icon = 'icons/obj/clothing/suits/costume.dmi'
 	worn_icon = 'icons/mob/clothing/suits/costume.dmi'
 
@@ -657,7 +658,7 @@
 	icon_state = "gorilla"
 	worn_icon_state = "gorilla"
 	hoodtype = /obj/item/clothing/head/hooded/gorilla
-	alternative_screams = list('sound/creatures/gorilla.ogg')
+	alternative_screams = list('sound/mobs/non-humanoids/gorilla/gorilla.ogg')
 
 /obj/item/clothing/head/hooded/gorilla
 	desc = "A gorilla costume hood."

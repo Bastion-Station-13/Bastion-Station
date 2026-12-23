@@ -23,6 +23,12 @@ SUBSYSTEM_DEF(ticker)
 	var/login_music_done = FALSE // monkestation edit: : fix-lobby-music
 	var/round_end_sound //music/jingle played when the world reboots
 	var/round_end_sound_sent = TRUE //If all clients have loaded it
+	/// How long the round end sound is, in deciseconds. 0 when rustg can't measure it, like admin uploads.
+	var/round_end_sound_length = 0
+	/// Timer that plays the round end sound so it finishes right as the world reboots.
+	var/round_end_sound_timer
+	/// Whether the round end sound already played, so Shutdown() doesn't play it twice.
+	var/round_end_sound_played = FALSE
 
 	var/list/datum/mind/minds = list() //The characters in the game. Used for objective tracking.
 
@@ -585,7 +591,7 @@ SUBSYSTEM_DEF(ticker)
 		list_clear_nulls(queued_players)
 		for (var/mob/dead/new_player/new_player in queued_players)
 			to_chat(new_player, span_userdanger("The alive players limit has been released!<br><a href='byond://?src=[REF(new_player)];late_join=override'>[html_encode(">>Join Game<<")]</a>"))
-			SEND_SOUND(new_player, sound('sound/misc/notice1.ogg'))
+			SEND_SOUND(new_player, sound('sound/announcer/notice/notice1.ogg'))
 			GLOB.latejoin_menu.ui_interact(new_player)
 		queued_players.len = 0
 		queue_delay = 0
@@ -600,7 +606,7 @@ SUBSYSTEM_DEF(ticker)
 			if(living_player_count() < hard_popcap)
 				if(next_in_line?.client)
 					to_chat(next_in_line, span_userdanger("A slot has opened! You have approximately 20 seconds to join. <a href='byond://?src=[REF(next_in_line)];late_join=override'>\>\>Join Game\<\<</a>"))
-					SEND_SOUND(next_in_line, sound('sound/misc/notice1.ogg'))
+					SEND_SOUND(next_in_line, sound('sound/announcer/notice/notice1.ogg'))
 					next_in_line.ui_interact(next_in_line)
 					return
 				queued_players -= next_in_line //Client disconnected, remove he
@@ -772,6 +778,7 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/proc/SetRoundEndSound(the_sound)
 	set waitfor = FALSE
 	round_end_sound_sent = FALSE
+	round_end_sound_length = SSsounds.get_sound_length(the_sound)
 	round_end_sound = fcopy_rsc(the_sound)
 	for(var/thing in GLOB.clients)
 		var/client/C = thing
@@ -779,6 +786,30 @@ SUBSYSTEM_DEF(ticker)
 			continue
 		C.Export("##action=load_rsc", round_end_sound)
 	round_end_sound_sent = TRUE
+	if(reboot_timer)
+		schedule_round_end_sound(timeleft(reboot_timer))
+
+/datum/controller/subsystem/ticker/proc/schedule_round_end_sound(time_left)
+	deltimer(round_end_sound_timer)
+	// no idea how long it is, so play it now while the server's still around to send it
+	var/wait = round_end_sound_length ? max(time_left - round_end_sound_length, 0) : 0
+	round_end_sound_timer = addtimer(CALLBACK(src, PROC_REF(play_round_end_sound)), wait, TIMER_STOPPABLE)
+
+/// Plays the round end sound to everyone with lobby music turned on.
+/datum/controller/subsystem/ticker/proc/play_round_end_sound()
+	round_end_sound_played = TRUE
+	if(!round_end_sound)
+		round_end_sound = choose_round_end_song()
+	for(var/mob/player as anything in GLOB.player_list)
+		play_round_end_sound_to(player)
+
+/// Its own proc so one player's client runtiming only skips that player, not everyone after them.
+/datum/controller/subsystem/ticker/proc/play_round_end_sound_to(mob/player)
+	var/client/player_client = player?.client
+	if(!player_client)
+		return
+	var/volume = clamp(calculate_mixed_volume(player_client, 100, CHANNEL_LOBBYMUSIC), 15, 100)
+	SEND_SOUND(player_client, sound(round_end_sound, wait = 0, channel = CHANNEL_LOBBYMUSIC, volume = volume))
 
 /datum/controller/subsystem/ticker/proc/Reboot(reason, end_string, delay)
 	set waitfor = FALSE
@@ -796,8 +827,14 @@ SUBSYSTEM_DEF(ticker)
 	to_chat(world, span_boldannounce("Rebooting World in [DisplayTimeText(delay)]. [reason]"))
 
 	var/start_wait = world.time
+	if(!round_end_sound)
+		var/song = choose_round_end_song()
+		if(song)
+			SetRoundEndSound(song)
 	UNTIL(round_end_sound_sent || (world.time - start_wait) > (delay * 2)) //don't wait forever
-	reboot_timer = addtimer(CALLBACK(src, PROC_REF(reboot_callback), reason, end_string), delay - (world.time - start_wait), TIMER_STOPPABLE)
+	var/time_left = delay - (world.time - start_wait)
+	reboot_timer = addtimer(CALLBACK(src, PROC_REF(reboot_callback), reason, end_string), time_left, TIMER_STOPPABLE)
+	schedule_round_end_sound(time_left)
 
 
 /datum/controller/subsystem/ticker/proc/reboot_callback(reason, end_string)
@@ -828,6 +865,8 @@ SUBSYSTEM_DEF(ticker)
 	to_chat(world, span_boldannounce("An admin has delayed the round end."))
 	deltimer(reboot_timer)
 	reboot_timer = null
+	deltimer(round_end_sound_timer)
+	round_end_sound_timer = null
 	return TRUE
 
 /datum/controller/subsystem/ticker/Shutdown()
@@ -835,14 +874,8 @@ SUBSYSTEM_DEF(ticker)
 	save_admin_data()
 	update_everything_flag_in_db()
 	save_mentor_data() //MONKE EDIT
-	if(!round_end_sound)
-		round_end_sound = choose_round_end_song()
-	///The reference to the end of round sound that we have chosen.
-	var/sound/end_of_round_sound_ref = sound(round_end_sound)
-	for(var/mob/M in GLOB.player_list)
-		if(M.client.prefs?.channel_volume["[CHANNEL_LOBBYMUSIC]"])
-			end_of_round_sound_ref.volume = calculate_mixed_volume(M.client, 100, CHANNEL_LOBBYMUSIC)
-			SEND_SOUND(M.client, end_of_round_sound_ref)
+	if(!round_end_sound_played)
+		play_round_end_sound()
 
 	// monkestation removal start: fix-lobby-music
 	// text2file(login_music, "data/last_round_lobby_music.txt")
@@ -1090,8 +1123,6 @@ SUBSYSTEM_DEF(ticker)
 
 	var/speed_round = (STATION_TIME_PASSED() <= 10 MINUTES)
 
-	var/list/rewards = calculate_rewards()
-
 	popcount = gather_roundend_feedback()
 
 	for(var/client/C in GLOB.clients)
@@ -1164,7 +1195,7 @@ SUBSYSTEM_DEF(ticker)
 
 	save_tokens()
 	refund_cassette()
-	distribute_rewards(rewards)
+	distribute_rewards()
 	sleep(5 SECONDS)
 	ready_for_reboot = TRUE
 	var/datum/discord_embed/embed = format_roundend_embed("<@&999008528595419278>")
@@ -1852,57 +1883,19 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/proc/save_tokens()
 	rustg_file_write(json_encode(GLOB.saved_token_values), "[GLOB.log_directory]/tokens.json")
 
-/datum/controller/subsystem/ticker/proc/calculate_rewards()
-	. = list()
-	for(var/client/client as anything in GLOB.clients)
-		calculate_rewards_for_client(client, .)
-
-/datum/controller/subsystem/ticker/proc/distribute_rewards(list/coin_rewards)
+/datum/controller/subsystem/ticker/proc/distribute_rewards()
 	var/hour = round((world.time - SSticker.round_start_time) / 36000)
 	var/minute = round(((world.time - SSticker.round_start_time) - (hour * 36000)) / 600)
 	var/added_xp = round(25 + (minute ** 0.85))
-	for(var/ckey in coin_rewards)
-		distribute_rewards_to_client(ckey, added_xp, coin_rewards[ckey])
+	for(var/client/client as anything in GLOB.clients)
+		distribute_rewards_to_client(client.ckey, added_xp)
 
-/datum/controller/subsystem/ticker/proc/distribute_rewards_to_client(ckey, added_xp, list/rewards)
+/datum/controller/subsystem/ticker/proc/distribute_rewards_to_client(ckey, added_xp)
 	var/client/client = GLOB.directory[ckey]
 	if(!client)
 		return
 	if(client?.mob?.mind?.assigned_role)
 		add_jobxp(client, added_xp, client?.mob?.mind?.assigned_role?.title)
-
-/datum/controller/subsystem/ticker/proc/calculate_rewards_for_client(client/client, list/queue)
-	if(!istype(client) || QDELING(client) || isnewplayer(client?.mob))
-		return
-	var/ckey = client?.ckey
-	if(!ckey)
-		return
-	var/datum/persistent_client/details = client.persistent_client
-
-	var/round_end_bonus = 100
-
-	LAZYINITLIST(queue[ckey])
-
-	queue[ckey] += list(list(round_end_bonus, "Played a Round"))
-
-	if(!isnull(GLOB.mentor_datums[ckey]) || !isnull(GLOB.dementors[ckey]))
-		if(details?.mob?.mind?.assigned_role?.departments_bitflags & DEPARTMENT_BITFLAG_COMMAND)
-			queue[ckey] += list(list(300, "Mentor Head of Staff Bonus"))
-		else
-			queue[ckey] += list(list(200, "Mentor Bonus"))
-
-	var/list/applied_challenges = details?.applied_challenges
-	if(LAZYLEN(applied_challenges))
-		var/mob/living/client_mob = details?.mob
-		if(!istype(client_mob) || QDELING(client_mob) || client_mob?.stat == DEAD)
-			return
-		var/total_payout = 0
-		for(var/datum/challenge/listed_challenge as anything in applied_challenges)
-			if(listed_challenge.failed)
-				continue
-			total_payout += listed_challenge.challenge_payout
-		if(total_payout)
-			queue[ckey] += list(list(total_payout, "Challenge Rewards"))
 
 /datum/controller/subsystem/ticker/proc/refund_cassette()
 	if(!length(GLOB.cassette_reviews))
