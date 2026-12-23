@@ -1,5 +1,0 @@
-author: "vinylspiders, TealSeer"
-delete-after: True
-changes:
-  - refactor: "Worn items know which body shapes they can adapt to, and their overlays and blood follow the body shape too. Report anything that looks off on digitigrade legs"
-  - image: "Digitigrade characters now get female shaping on their jumpsuits"
