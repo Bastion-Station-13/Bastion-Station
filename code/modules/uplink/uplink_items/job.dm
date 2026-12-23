@@ -563,7 +563,7 @@
 	surplus = 0
 	item = /obj/item/borg/upgrade/transform/syndicate_compact
 	restricted_roles = list(JOB_ROBOTICIST)
-	purchasable_from = ~(UPLINK_NUKE_OPS | UPLINK_CLOWN_OPS | UPLINK_SPY) // Excluded from spy to give them a special bundle.
+	purchasable_from = ~(UPLINK_NUKE_OPS | UPLINK_CLOWN_OPS | UPLINK_SPY) // Excluded from Spy to give them a special bundle.
 
 /datum/uplink_item/role_restricted/justice_skillchip
 	name = "JU571C3 skillchip"
