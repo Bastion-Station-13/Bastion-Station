@@ -164,7 +164,8 @@ GAME_VERB(/obj/item/gun/ballistic/revolver, spin, "Spin Chamber", "Object")
 	has_manufacturer = FALSE
 
 /obj/item/gun/ballistic/revolver/mateba/casull
-	desc = "A retro high-powered autorevolver. This specific model is chambered in .454 Casull, and is primarily used by high-ranking officers of Nanotrasen, though this is only because so few of this model still exist."
+	name = "Unica 6-C 'Casull' heavy auto-revolver"
+	desc = "A retro high-powered autorevolver. This specific model is chambered in .454 Casull, and is primarily used by high-ranking officers of Nanotrasen's Department of Asset Protection, though this is only because so few of this model still exist."
 	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/a454
 	recoil = 1
 
