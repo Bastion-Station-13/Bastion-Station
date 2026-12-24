@@ -177,6 +177,7 @@ GAME_VERB(/obj/item/clothing/head/soft, flipcap, "Flip cap", "Object")
 /obj/item/clothing/head/soft/fishing_hat/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/skill_reward, /datum/skill/fishing)
+	AddComponent(/datum/component/adjust_fishing_difficulty, -5)
 
 #define PROPHAT_MOOD "prophat"
 
