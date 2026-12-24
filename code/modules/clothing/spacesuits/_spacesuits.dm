@@ -57,15 +57,7 @@
 	slowdown = 1
 	armor_type = /datum/armor/suit_space
 	flags_inv = HIDEGLOVES|HIDESHOES|HIDEJUMPSUIT
-<<<<<<< HEAD
-
-=======
-	cold_protection = CHEST | GROIN | LEGS | FEET | ARMS | HANDS
-	///How much this suit affects fishing difficulty
-	var/fishing_modifier = 5
->>>>>>> 3c2bdfb6 (Fish update part 2 (#12888))
 	min_cold_protection_temperature = SPACE_SUIT_MIN_TEMP_PROTECT_OFF
-
 	max_heat_protection_temperature = SPACE_SUIT_MAX_TEMP_PROTECT
 	strip_delay = 80
 	equip_delay_other = 80
@@ -83,6 +75,8 @@
 	var/thermal_on = FALSE
 	/// If this is FALSE the batery status UI will be disabled. This is used for suits that don't use bateries like the changeling's flesh suit mutation.
 	var/show_hud = TRUE
+	///How much this suit affects fishing difficulty
+	var/fishing_modifier = 5
 
 /datum/armor/suit_space
 	bio = 100
