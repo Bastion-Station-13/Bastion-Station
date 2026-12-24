@@ -128,8 +128,8 @@
 			user.add_movespeed_modifier(/datum/movespeed_modifier/shove)
 		addtimer(CALLBACK(user, TYPE_PROC_REF(/mob/living/carbon, clear_shove_slowdown)), SHOVE_SLOWDOWN_LENGTH, TIMER_UNIQUE | TIMER_OVERRIDE)
 
-	user.throw_at(clicked_atom, range, speed, user, FALSE)
 	addtimer(CALLBACK(src, PROC_REF(resetTackle)), base_knockdown, TIMER_STOPPABLE)
+	user.throw_at(clicked_atom, range, speed, user, FALSE)
 	return(COMSIG_MOB_CANCEL_CLICKON)
 
 /**
@@ -181,13 +181,29 @@
 		user.get_up(TRUE)
 
 		if (ishuman(target))
+<<<<<<< HEAD
 			if (!target.has_movespeed_modifier(/datum/movespeed_modifier/shove))
 				target.add_movespeed_modifier(/datum/movespeed_modifier/shove)
 			addtimer(CALLBACK(target, TYPE_PROC_REF(/mob/living/carbon, clear_shove_slowdown)), SHOVE_SLOWDOWN_LENGTH, TIMER_UNIQUE | TIMER_OVERRIDE)
+=======
+			target.set_staggered_if_lower(STAGGERED_SLOWDOWN_LENGTH)
+		return COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH
+
+	if(defending_blade && (roll <= -9 || HAS_TRAIT(user, TRAIT_CLUMSY) || HAS_TRAIT(user, TRAIT_CURSED)) && user.blade_cut_limbs(target, defending_blade, zones = list(BODY_ZONE_HEAD)))
+		user.fly_past(target, tackle)
+>>>>>>> 4df481a31 (Botching a tackle will no longer get you Omnislashed. (#13322))
 		return COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH
 
 	switch(roll)
 		if(-INFINITY to -5)
+<<<<<<< HEAD
+=======
+			user.Paralyze(3 SECONDS)
+			if(defending_blade && user.blade_cut_limbs(target, defending_blade))
+				user.fly_past(target, tackle)
+				return COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH
+
+>>>>>>> 4df481a31 (Botching a tackle will no longer get you Omnislashed. (#13322))
 			user.visible_message(span_danger("[user] botches [user.p_their()] [tackle_word] and slams [user.p_their()] head into [target], knocking [user.p_them()]self silly!"), span_userdanger("You botch your [tackle_word] and slam your head into [target], knocking yourself silly!"), ignored_mobs = target)
 			to_chat(target, span_userdanger("[user] botches [user.p_their()] [tackle_word] and slams [user.p_their()] head into you, knocking [user.p_them()]self silly!"))
 
@@ -198,6 +214,14 @@
 			user.gain_trauma(/datum/brain_trauma/mild/concussion)
 
 		if(-4 to -2) // glancing blow at best
+<<<<<<< HEAD
+=======
+			user.Knockdown(30)
+			if(defending_blade && user.blade_cut_limbs(target, defending_blade, sever = FALSE))
+				user.fly_past(target, tackle)
+				return COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH
+
+>>>>>>> 4df481a31 (Botching a tackle will no longer get you Omnislashed. (#13322))
 			user.visible_message(span_warning("[user] lands a weak [tackle_word] on [target], briefly knocking [target.p_them()] off-balance!"), span_userdanger("You land a weak [tackle_word] on [target], briefly knocking [target.p_them()] off-balance!"), ignored_mobs = target)
 			to_chat(target, span_userdanger("[user] lands a weak [tackle_word] on you, briefly knocking you off-balance!"))
 
