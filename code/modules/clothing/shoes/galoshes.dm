@@ -15,6 +15,7 @@
 	supports_variations_flags = CLOTHING_DIGITIGRADE_MASK
 	/// How much wearing these galoshes affects fishing difficulty
 	var/fishing_modifier = -3
+	bodyshapes_with_variations = BODYSHAPE_DIGITIGRADE
 
 /obj/item/clothing/shoes/galoshes/generate_digitigrade_icons(icon/base_icon, greyscale_colors)
 	return icon(SSgreyscale.GetColoredIconByType(/datum/greyscale_config/digitigrade, greyscale_colors), "galoshes")
