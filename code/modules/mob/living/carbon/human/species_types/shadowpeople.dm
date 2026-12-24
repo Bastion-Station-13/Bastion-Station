@@ -343,7 +343,7 @@
 		return
 
 	var/turf/owner_turf = get_turf(owner)
-	if(owner_turf.get_lumcount() >= SHADOW_SPECIES_DIM_LIGHT)
+	if(owner_turf.check_lumcount_above(SHADOW_SPECIES_DIM_LIGHT))
 		return
 
 	var/datum/wound/wound = pick(owner.all_wounds)
@@ -354,7 +354,7 @@
 	SIGNAL_HANDLER
 	var/turf/dodge_turf = source.loc
 	SEND_SIGNAL(source, COMSIG_NIGHTMARE_SNUFF_CHECK, dodge_turf) // monkestation edit
-	if(!istype(dodge_turf) || dodge_turf.get_lumcount() >= SHADOW_SPECIES_DIM_LIGHT)
+	if(!istype(dodge_turf) || dodge_turf.check_lumcount_above(SHADOW_SPECIES_DIM_LIGHT))
 		return NONE
 	source.visible_message(
 		span_danger("[source] dances in the shadows, evading [hitting_projectile]!"),
@@ -546,8 +546,7 @@
 	if(!start_turf)
 		return
 
-	var/lumcount = start_turf.get_lumcount()
-	if(lumcount > PASSIVE_SNUFF_LIMIT)
+	if(start_turf.check_lumcount_above(PASSIVE_SNUFF_LIMIT))
 		return
 
 	var/snuffed_something = FALSE
@@ -597,9 +596,7 @@
 	if(!istype(T))
 		return
 
-	var/light_amount = T.get_lumcount()
-
-	if(light_amount >= SHADOW_SPECIES_DIM_LIGHT) //if there's enough light, start dying
+	if(T.check_lumcount_above(SHADOW_SPECIES_DIM_LIGHT)) //if there's enough light, start dying
 		H.take_overall_damage(0.5 * delta_time, 0.5 * delta_time, 0, BODYTYPE_ORGANIC)
 		if(H.has_movespeed_modifier(/datum/movespeed_modifier/shadow_sect))
 			H.remove_movespeed_modifier(/datum/movespeed_modifier/shadow_sect)
@@ -628,7 +625,7 @@
 	SIGNAL_HANDLER
 	var/turf/dodge_turf = source.loc
 	SEND_SIGNAL(source, COMSIG_NIGHTMARE_SNUFF_CHECK, dodge_turf)
-	if(!istype(dodge_turf) || dodge_turf.get_lumcount() >= SHADOW_SPECIES_DIM_LIGHT)
+	if(!istype(dodge_turf) || dodge_turf.check_lumcount_above(SHADOW_SPECIES_DIM_LIGHT))
 		return NONE
 	source.visible_message(
 		span_danger("[source] dances in the shadows, evading [hitting_projectile]!"),

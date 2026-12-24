@@ -165,6 +165,43 @@
 	light_color = new_color
 	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_COLOR, .)
 
+/// Setter for whether or not this atom's light is on.
+/atom/proc/set_light_on(new_value)
+	if(new_value == light_on)
+		return
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_ON, new_value) & COMPONENT_BLOCK_LIGHT_UPDATE)
+		return
+	. = light_on
+	light_on = new_value
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_ON, .)
+	return .
+
+/// Setter for the light flags of this atom.
+/atom/proc/set_light_flags(new_value)
+	if(new_value == light_flags)
+		return
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_FLAGS, new_value) & COMPONENT_BLOCK_LIGHT_UPDATE)
+		return
+	. = light_flags
+	light_flags = new_value
+	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_FLAGS, .)
+	return .
+
+// procs that only apply to OVERLAY_LIGHT
+
+/// Setter for an optional render_source to apply to this atom's light overlay
+/atom/proc/set_light_render_source(new_source)
+	if(new_source == light_flags)
+		return
+	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RENDER_SOURCE, new_source) & COMPONENT_BLOCK_LIGHT_UPDATE)
+		return
+	. = light_render_source
+	light_render_source = new_source
+	SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_RENDER_SOURCE, .)
+	return .
+
+// procs that only apply to COMPLEX_LIGHT
+
 /// Setter for the light angle of this atom
 /atom/proc/set_light_angle(new_value)
 	if(new_value == light_angle)
@@ -185,16 +222,6 @@
 	light_dir = new_value
 	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_DIR, .)
 
-/// Setter for whether or not this atom's light is on.
-/atom/proc/set_light_on(new_value)
-	if(new_value == light_on)
-		return
-	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_ON, new_value) & COMPONENT_BLOCK_LIGHT_UPDATE)
-		return
-	. = light_on
-	light_on = new_value
-	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_ON, .)
-
 /// Setter for the height of our light
 /atom/proc/set_light_height(new_value)
 	if(new_value == light_height)
@@ -204,16 +231,6 @@
 	. = light_height
 	light_height = new_value
 	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_HEIGHT, .)
-
-/// Setter for the light flags of this atom.
-/atom/proc/set_light_flags(new_value)
-	if(new_value == light_flags)
-		return
-	if(SEND_SIGNAL(src, COMSIG_ATOM_SET_LIGHT_FLAGS, new_value) & COMPONENT_BLOCK_LIGHT_UPDATE)
-		return
-	. = light_flags
-	light_flags = new_value
-	SEND_SIGNAL(src, COMSIG_ATOM_UPDATE_LIGHT_FLAGS, .)
 
 /atom/proc/get_light_offset()
 	return list(0, 0)

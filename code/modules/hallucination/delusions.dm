@@ -89,8 +89,13 @@
 
 	for(var/mob/living/carbon/human/found_human in funny_looking_mobs)
 		var/image/funny_image = make_delusion_image(found_human)
+		if(found_human != hallucinator)
+			RegisterSignal(found_human, COMSIG_QDELETING, PROC_REF(on_mob_delete))
 		LAZYADD(delusions, funny_image)
 		hallucinator.client.images |= funny_image
+		// ensures the delusion image's lighting updates if the mob's lighting changes
+		RegisterSignal(found_human, COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_APPLIED, PROC_REF(on_mob_light_add))
+		RegisterSignal(found_human, COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_REMOVED, PROC_REF(on_mob_light_remove))
 
 	if(play_wabbajack)
 		to_chat(hallucinator, span_hear("...wabbajack...wabbajack..."))
@@ -100,6 +105,12 @@
 		QDEL_IN(src, duration)
 	return TRUE
 
+/datum/hallucination/delusion/proc/on_mob_delete(mob/living/carbon/human/source)
+	SIGNAL_HANDLER
+
+	hallucinator.client.images -= delusions[source]
+	LAZYREMOVE(delusions, source)
+
 /datum/hallucination/delusion/proc/make_delusion_image(mob/over_who)
 	var/image/funny_image
 	if(delusion_appearance)
@@ -108,7 +119,25 @@
 		funny_image = image(delusion_icon_file, over_who, delusion_icon_state)
 	funny_image.name = delusion_name
 	funny_image.override = TRUE
+	// copies over lighting underlays
+	for(var/image/underlay as anything in over_who.underlays)
+		if(PLANE_TO_TRUE(underlay.plane) == O_LIGHTING_VISUAL_PLANE)
+			funny_image.underlays += underlay
 	return funny_image
+
+/datum/hallucination/delusion/proc/on_mob_light_add(mob/living/carbon/human/source, image/visible_mask, image/cone)
+	SIGNAL_HANDLER
+	var/image/funny_image = delusions[source]
+	funny_image.underlays |= visible_mask
+	if(cone)
+		funny_image.underlays |= cone
+
+/datum/hallucination/delusion/proc/on_mob_light_remove(mob/living/carbon/human/source)
+	SIGNAL_HANDLER
+	var/image/funny_image = delusions[source]
+	for(var/image/underlay as anything in funny_image.underlays)
+		if(PLANE_TO_TRUE(underlay.plane) == O_LIGHTING_VISUAL_PLANE)
+			funny_image.underlays -= underlay
 
 /// Used for making custom delusions.
 /datum/hallucination/delusion/custom

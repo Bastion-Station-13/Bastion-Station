@@ -52,6 +52,8 @@
 	var/automatic_refueling = FALSE
 	/// Should it process even when off?
 	var/always_processing = FALSE
+	/// Lighting middleman, lets us do a flicker effect
+	var/datum/light_middleman/middleman
 
 /datum/armor/item_weldingtool
 	fire = 100
@@ -59,6 +61,10 @@
 
 /obj/item/weldingtool/Initialize(mapload)
 	. = ..()
+	if(IS_OVERLAY_LIGHT_SYSTEM(light_system))
+		middleman = new(src, "flashlight")
+		RegisterSignal(middleman, COMSIG_LIGHT_MIDDLEMAN_UPDATED, PROC_REF(light_updated))
+		middleman.being_overriding_light()
 	AddElement(/datum/element/update_icon_updates_onmob, ITEM_SLOT_HANDS)
 	AddElement(/datum/element/tool_flash, light_outer_range)
 	AddElement(/datum/element/falling_hazard, damage = force, wound_bonus = wound_bonus, hardhat_safety = TRUE, crushes = FALSE, impact_sound = hitsound)
@@ -77,6 +83,14 @@
 	else
 		inhand_icon_state = "[initial(inhand_icon_state)]"
 	return ..()
+
+/obj/item/weldingtool/Destroy(force)
+	QDEL_NULL(middleman)
+	return ..()
+
+/obj/item/weldingtool/proc/light_updated(datum/source)
+	SIGNAL_HANDLER
+	fire_flicker_middleman(middleman)
 
 /obj/item/weldingtool/update_overlays()
 	. = ..()
