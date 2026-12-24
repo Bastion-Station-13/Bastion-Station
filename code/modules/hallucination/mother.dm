@@ -2,6 +2,18 @@
 /datum/hallucination/your_mother
 	random_hallucination_weight = 2
 	var/obj/effect/client_image_holder/hallucination/your_mother/mother
+	/// What file to pull things to say from
+	var/replacement_file = MOTHER_FILE
+	/// IDs for replacement. This is the order the replaced lines are said in, too.
+	var/replacemenmt_IDs = list("do_something", "be_upset", "get_reprimanded")
+	/// What they wear
+	var/datum/outfit = /datum/outfit/yourmother
+	/// If the person being hallucinated will point at and say the name of the hallucinator
+	var/point_and_name = TRUE
+	/// Name of the created mob
+	var/our_name = "Your Mother."
+	/// Desc of the created mob
+	var/our_desc = "She is not happy."
 
 /datum/hallucination/your_mother/start()
 	var/list/spawn_locs = list()
@@ -12,16 +24,19 @@
 
 	if(!length(spawn_locs))
 		return FALSE
+
 	var/turf/spawn_loc = pick(spawn_locs)
-	mother = new(spawn_loc, hallucinator, src)
+	mother = new(spawn_loc, hallucinator, src, outfit, our_name, our_desc)
 	mother.AddComponent(/datum/component/leash, owner = hallucinator, distance = get_dist(hallucinator, mother)) //basically makes mother follow them
-	point_at(hallucinator)
-	talk("[capitalize(hallucinator.real_name)]!!!!") // Your mother won't be fooled by paltry disguises
-	var/list/scold_lines = list(
-		pick_list_replacements(MOTHER_FILE, "do_something"),
-		pick_list_replacements(MOTHER_FILE, "be_upset"),
-		pick_list_replacements(MOTHER_FILE, "get_reprimanded"),
-	)
+
+	var/list/scold_lines = list()
+	for(var/replacement_id in replacemenmt_IDs)
+		scold_lines += pick_list_replacements(replacement_file, replacement_id)
+
+	if(point_and_name)
+		point_at(hallucinator)
+		talk("[capitalize(hallucinator.real_name)]!!!!") // Your mother won't be fooled by paltry disguises
+
 	var/delay = 2 SECONDS
 	for(var/line in scold_lines)
 		addtimer(CALLBACK(src, PROC_REF(talk), line), delay)
@@ -70,15 +85,15 @@
 /obj/effect/client_image_holder/hallucination/your_mother
 	gender = FEMALE
 	image_icon = 'icons/mob/simple/simple_human.dmi'
-	name = "Your mother"
-	desc = "She is not happy."
 	image_state = ""
 
-/obj/effect/client_image_holder/hallucination/your_mother/Initialize(mapload, list/mobs_which_see_us, datum/hallucination/parent)
+/obj/effect/client_image_holder/hallucination/your_mother/Initialize(mapload, list/mobs_which_see_us, datum/hallucination/parent, datum/outfit/what_we_wear, _name, _desc)
 	var/mob/living/hallucinator = parent.hallucinator
 	if (ishuman(hallucinator))
 		var/mob/living/carbon/dna_haver = hallucinator
-		image_icon = getFlatIcon(get_dynamic_human_appearance(/datum/outfit/yourmother, dna_haver.dna.species.type))
+		image_icon = getFlatIcon(get_dynamic_human_appearance(what_we_wear, dna_haver.dna.species.type))
+		name = _name
+		desc = _desc
 		return ..()
 
 	if (istype(hallucinator, /mob/living/basic/pet/dog/corgi/ian))
@@ -90,4 +105,14 @@
 	image_state = hallucinator.icon_state
 	image_pixel_x = hallucinator.pixel_x
 	image_pixel_y = hallucinator.pixel_y
+
 	return ..()
+
+///Honk Honk
+/datum/hallucination/your_mother/your_clowner
+	replacement_file = CLOWN_FILE
+	replacemenmt_IDs = list("bad_punchline", "bad_joke", "honk")
+	outfit = /datum/outfit/job/clown
+	point_and_name = FALSE
+	our_name = "Clown"
+	our_desc = "Honk Honk!"
