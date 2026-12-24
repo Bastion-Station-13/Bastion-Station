@@ -582,17 +582,6 @@ CREATE TABLE `achievement_metadata` (
 	PRIMARY KEY (`achievement_key`)
 ) ENGINE=InnoDB;
 
-<<<<<<< HEAD
-=======
-DROP TABLE IF EXISTS `metacoin_item_purchases`;
-CREATE TABLE `metacoin_item_purchases` (
-	`ckey` varchar(32) NOT NULL,
-	`purchase_date` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-	`item_id` varchar(50) NOT NULL,
-	`amount` tinyint(4) unsigned NOT NULL,
-	PRIMARY KEY (`ckey`,`item_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=UTF8MB4;
-
 -- Table structure for table 'x_progress'
 
 DROP TABLE IF EXISTS `fish_progress`;
@@ -603,7 +592,6 @@ CREATE TABLE `fish_progress` (
   PRIMARY KEY (`ckey`,`progress_entry`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
->>>>>>> 3c2bdfb6 (Fish update part 2 (#12888))
 --
 -- Table structure for table `ticket`
 --

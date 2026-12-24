@@ -20,10 +20,9 @@
 	var/sinking = FALSE
 	///If we have one then what should our player_sink max_sinkage be set to, leave unset for default sinkage
 	var/max_sinkage
-<<<<<<< HEAD
 	///How many pixels mobs standing in us are moved down, WATER_DEPTH_LAND for none. Not used by sinking water
 	var/depth = WATER_DEPTH_SHALLOW
-=======
+
 	/**
 	 * Used as the color arg/var for the immerse element. It should be kept more or less in line with
 	 * the hue of the turf, as semi-transparent vis overlays can opacify the semi-transparent bits of an icon,
@@ -37,7 +36,6 @@
 
 	/// Whether the immerse element has been added yet or not
 	var/immerse_added = FALSE
->>>>>>> 3c2bdfb6 (Fish update part 2 (#12888))
 
 /turf/open/water/Initialize(mapload)
 	. = ..()

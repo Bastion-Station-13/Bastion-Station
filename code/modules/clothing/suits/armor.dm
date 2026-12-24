@@ -474,13 +474,8 @@
 
 /obj/item/clothing/suit/armor/swat/Initialize(mapload)
 	. = ..()
-<<<<<<< HEAD
-=======
 	AddComponent(/datum/component/adjust_fishing_difficulty, 5)
 
-	create_storage(storage_type = /datum/storage/pockets/armor)
-
->>>>>>> 3c2bdfb6 (Fish update part 2 (#12888))
 //All of the armor below is mostly unused
 
 /datum/armor/armor_swat

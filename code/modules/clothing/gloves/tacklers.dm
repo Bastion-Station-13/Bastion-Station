@@ -3,13 +3,6 @@
 	desc = "Special gloves that manipulate the blood vessels in the wearer's hands, granting them the ability to launch headfirst into walls."
 	icon_state = "tackle"
 	inhand_icon_state = null
-<<<<<<< HEAD
-
-=======
-	cold_protection = HANDS
-	/// How much wearing these gloves affects fishing difficulty
-	var/fishing_modifier = -7
->>>>>>> 3c2bdfb6 (Fish update part 2 (#12888))
 	min_cold_protection_temperature = GLOVES_MIN_TEMP_PROTECT
 	resistance_flags = NONE
 	custom_premium_price = PAYCHECK_COMMAND * 3.5
@@ -28,6 +21,8 @@
 	var/tackle_speed = 1
 	/// See: [/datum/component/tackler/var/skill_mod]
 	var/skill_mod = 1.5 //monkestation edit: 0 to 2 to 1.5
+	/// How much wearing these gloves affects fishing difficulty
+	var/fishing_modifier = -7
 
 /obj/item/clothing/gloves/tackler/Destroy()
 	tackler = null

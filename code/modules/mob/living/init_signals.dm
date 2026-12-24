@@ -68,12 +68,9 @@
 	)
 	AddElement(/datum/element/connect_loc, loc_connections)
 
-<<<<<<< HEAD
 	RegisterSignal(src, SIGNAL_ADDTRAIT(TRAIT_COLD_BLOODED), PROC_REF(on_cold_blooded_trait_gain))
 	RegisterSignal(src, SIGNAL_REMOVETRAIT(TRAIT_COLD_BLOODED), PROC_REF(on_cold_blooded_trait_loss))
-=======
 	RegisterSignal(src, COMSIG_MOVABLE_EDIT_UNIQUE_IMMERSE_OVERLAY, PROC_REF(edit_immerse_overlay))
->>>>>>> 3c2bdfb6 (Fish update part 2 (#12888))
 
 /// Called when [TRAIT_KNOCKEDOUT] is added or removed from the mob.
 /mob/living/proc/on_knockedout_trait(datum/source)
