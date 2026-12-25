@@ -33,9 +33,9 @@ jobs:
         run: |
           set -e
 
-          # Build the title, then truncate it to 90 characters to avoid Discord's 100 character limit for thread names.
-          THREAD_NAME="PR #${PR_NUMBER} - ${PR_TITLE}"
-          THREAD_NAME="${THREAD_NAME:0:90}"
+          # Build the title, then truncate it to 100 characters to avoid going over Discord's 100 character limit for thread names.
+          THREAD_NAME="#${PR_NUMBER} - ${PR_TITLE}"
+          THREAD_NAME="${THREAD_NAME:0:100}"
 
           # Let jq escape all dynamic values so quotes, backslashes, and newlines
           # in PR metadata cannot break the JSON payload.
