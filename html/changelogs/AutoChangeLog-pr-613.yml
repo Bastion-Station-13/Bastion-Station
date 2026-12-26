@@ -1,9 +1,0 @@
-author: "EnterTheJake"
-delete-after: True
-changes:
-  - rscadd: "Added Syndicate Facility access. Every Syndicate facility's turrets and turret controls now use it, and Syndicate ghost roles, operatives and contractors start with it."
-  - balance: "Agent cards can hold unlimited wildcard accesses and can copy Syndicate accesses."
-  - bugfix: "Syndicate ghost roles no longer get shot by their own base's turrets."
-  - bugfix: "Syndicate Leader access now has a name and can be copied with an agent card."
-  - bugfix: "Station AIs can no longer control machinery locked behind any Syndicate access."
-  - spellcheck: "Renamed the Survivalist Bunker to Syndicate Bunker."

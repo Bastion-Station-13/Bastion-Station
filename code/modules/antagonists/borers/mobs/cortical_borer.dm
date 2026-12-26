@@ -118,6 +118,9 @@
 	icon_state = "brainslug"
 	icon_living = "brainslug"
 	icon_dead = "brainslug_dead"
+	held_lh = 'bastionstation/icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'bastionstation/icons/mob/inhands/pets_held_rh.dmi'
+	held_state = "brainslug"
 	maxHealth = 25
 	health = 25
 	// Allows them to understand any language their current host can.
