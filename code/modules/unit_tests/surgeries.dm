@@ -502,10 +502,15 @@
 	user.put_in_active_hand(posibrain)
 
 	var/obj/item/bodypart/chest = shell.get_bodypart(BODY_ZONE_CHEST)
+	shell.set_body_position(LYING_DOWN)
+	ADD_TRAIT(shell, TRAIT_READY_TO_OPERATE, TRAIT_SOURCE_UNIT_TESTS)
+	ADD_TRAIT(chest, TRAIT_READY_TO_OPERATE, TRAIT_SOURCE_UNIT_TESTS)
+	chest.add_surgical_state(SURGERY_SKIN_OPEN|SURGERY_ORGANS_CUT)
+
 	var/datum/surgery_operation/limb/install_brain/surgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
-	TEST_ASSERT(surgery.state_check(chest), "Installing a brain was not offered for a brainless IPC")
-	UNLINT(surgery.success(chest, user, posibrain, list()))
+	TEST_ASSERT(surgery.check_availability(shell, chest, user, posibrain, BODY_ZONE_CHEST), "Installing a brain was not offered for a brainless IPC")
+	surgery.install(chest, user, posibrain)
 
 	TEST_ASSERT_NOTNULL(shell.get_organ_slot(ORGAN_SLOT_BRAIN), "The IPC has no brain after the install operation")
 	TEST_ASSERT_EQUAL(shell.mind, personality, "The posibrain's personality was not transferred to the IPC")
-	TEST_ASSERT(!surgery.state_check(chest), "Installing a brain is still offered after the IPC got one")
+	TEST_ASSERT(!surgery.check_availability(shell, chest, user, posibrain, BODY_ZONE_CHEST), "Installing a brain is still offered after the IPC got one")
