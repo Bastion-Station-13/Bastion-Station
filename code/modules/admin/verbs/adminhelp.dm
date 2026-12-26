@@ -363,7 +363,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		src.player_text = text
 
 /datum/admin_help/proc/relay_line(line)
-	send2staffchat("Ticket #[id] | [line]", CONFIG_GET(string/channel_ahelp_log))
+	send2staffchat("**Ticket #[id]** | [line]", CONFIG_GET(string/channel_ahelp_log))
 
 /datum/admin_help/proc/relay_action(action, actor)
 	relay_line("[action] by [usr ? usr.ckey : actor]")
@@ -424,7 +424,9 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		send2adminchat_webhook(embed, urgent = TRUE)
 		webhook_sent = WEBHOOK_URGENT
 	//send it to TGS if nobody is on and tell us how many were on
-	var/admin_number_present = send2tgs_adminless_only(initiator_ckey, "Ticket #[id]: [message_to_send]")
+	var/admin_number_present = send2tgs_adminless_only(initiator_ckey, "Ticket #[id]: [message_to_send]", quiet = !!CONFIG_GET(string/channel_ahelp_log))
+	if(CONFIG_GET(string/channel_ahelp_log) && admin_number_present <= 0)
+		relay_line(adminless_status())
 	log_admin_private("Ticket #[id]: [key_name(initiator)]: [name] - heard by [admin_number_present] non-AFK admins who have +BAN.")
 	if(admin_number_present <= 3)
 		heard_by_no_admins = TRUE
@@ -971,7 +973,11 @@ GAME_VERB(/client, view_latest_ticket, "View Latest Ticket", "Admin")
 		else
 			.["present"] += X
 
-/proc/send2tgs_adminless_only(source, msg, requiredflags = R_BAN)
+/proc/adminless_status(requiredflags = R_BAN)
+	var/list/adm = get_admin_counts(requiredflags)
+	return "No active admins - [length(adm["stealth"])] stealthed, [length(adm["afk"])] AFK, [length(adm["noflags"])] without +BAN"
+
+/proc/send2tgs_adminless_only(source, msg, requiredflags = R_BAN, quiet = FALSE)
 	var/list/adm = get_admin_counts(requiredflags)
 	var/list/activemins = adm["present"]
 	. = activemins.len
@@ -985,7 +991,8 @@ GAME_VERB(/client, view_latest_ticket, "View Latest Ticket", "Admin")
 			final = "[msg] - No admins online"
 		else
 			final = "[msg] - All admins stealthed\[[english_list(stealthmins)]\], AFK\[[english_list(afkmins)]\], or lacks +BAN\[[english_list(powerlessmins)]\]! Total: [allmins.len] "
-		send2adminchat(source,final)
+		if(!quiet)
+			send2adminchat(source,final)
 		send2otherserver(source,final)
 
 /**
