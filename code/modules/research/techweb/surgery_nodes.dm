@@ -5,8 +5,7 @@
 	description = "Who would have known being more gentle with a hemostat decreases patient pain?"
 	prereq_ids = list("biotech")
 	design_ids = list(
-		"surgery_heal_brute_upgrade",
-		"surgery_heal_burn_upgrade",
+		"surgery_heal_upgrade",
 		"surgery_heal_robot_upgrade", // monke edit: improved mechanical surgery
 		"surgery_filter_upgrade", // monke edit: improved blood filter surgery
 	)
@@ -19,8 +18,7 @@
 	description = "When simple medicine doesn't cut it."
 	prereq_ids = list("imp_wt_surgery")
 	design_ids = list(
-		"surgery_heal_brute_upgrade_femto",
-		"surgery_heal_burn_upgrade_femto",
+		"surgery_heal_upgrade_femto",
 		"surgery_heal_combo",
 		"surgery_lobotomy",
 		"surgery_wing_reconstruction",

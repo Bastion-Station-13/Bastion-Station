@@ -19,41 +19,20 @@
 	if(isnull(linked_techweb))
 		linked_techweb = SSresearch.science_tech
 
-/obj/item/organ/internal/cyberimp/brain/linked_surgery/proc/on_step_completion(mob/living/user, datum/surgery_step/current_step, mob/living/target, target_zone, obj/item/tool, datum/surgery/surgery, default_display_results)
+/obj/item/organ/internal/cyberimp/brain/linked_surgery/proc/check_surgery(datum/source, mob/living/patient, list/operations)
 	SIGNAL_HANDLER
 	if(organ_flags & ORGAN_FAILING)
 		return
-	var/possible_steps = list()
-	if(current_step.repeatable)
-		possible_steps += "[current_step.name]"
-	var/datum/surgery_step/next_step = surgery.get_surgery_next_step()
-	if(!isnull(next_step))
-		possible_steps += "[next_step.name]"
-		qdel(next_step)
-	if(length(possible_steps))
-		target.balloon_alert(owner, "next step: [english_list(possible_steps, and_text = " or ")]")
-	else
-		target.balloon_alert(owner, "surgery done!")
-
-
-/obj/item/organ/internal/cyberimp/brain/linked_surgery/proc/check_surgery(mob/user, datum/surgery/surgery, mob/patient)
-	SIGNAL_HANDLER
-	if(organ_flags & ORGAN_FAILING)
-		return FALSE
-	if(surgery.replaced_by in loaded_surgeries)
-		return COMPONENT_CANCEL_SURGERY
-	if(surgery.type in loaded_surgeries)
-		return COMPONENT_FORCE_SURGERY
+	operations |= loaded_surgeries
 
 /obj/item/organ/internal/cyberimp/brain/linked_surgery/on_insert(mob/living/carbon/organ_owner, special)
 	. = ..()
 	update_surgeries(download_from_held = FALSE)
-	RegisterSignal(organ_owner, COMSIG_SURGERY_STARTING, PROC_REF(check_surgery))
-	RegisterSignal(organ_owner, COMSIG_MOB_SURGERY_STEP_SUCCESS, PROC_REF(on_step_completion))
+	RegisterSignal(organ_owner, COMSIG_LIVING_OPERATING_ON, PROC_REF(check_surgery))
 
 /obj/item/organ/internal/cyberimp/brain/linked_surgery/on_remove(mob/living/carbon/organ_owner, special)
 	. = ..()
-	UnregisterSignal(organ_owner, list(COMSIG_SURGERY_STARTING, COMSIG_MOB_SURGERY_STEP_SUCCESS))
+	UnregisterSignal(organ_owner, COMSIG_LIVING_OPERATING_ON)
 
 /obj/item/organ/internal/cyberimp/brain/linked_surgery/ui_action_click(mob/user, actiontype)
 	if(CHECK_BITFIELD(organ_flags, ORGAN_FAILING))
@@ -111,31 +90,30 @@
 	actions_types = null
 	implant_color = "#7a0875"
 	var/list/blocked_surgeries = list(
-		/datum/surgery/advanced/brainwashing_sleeper, // this one has special handling
-		/datum/surgery/advanced/necrotic_revival,
-		/datum/surgery/organ_extraction
+		/datum/surgery_operation/organ/brainwash/sleeper, // this one has special handling
+		/datum/surgery_operation/limb/bionecrosis,
+		/datum/surgery_operation/limb/incise_skin/abductor,
+		/datum/surgery_operation/limb/retract_skin/abductor,
+		/datum/surgery_operation/limb/clamp_bleeders/abductor,
+		/datum/surgery_operation/limb/unclamp_bleeders/abductor,
+		/datum/surgery_operation/limb/close_skin/abductor,
+		/datum/surgery_operation/limb/incise_organs/abductor,
+		/datum/surgery_operation/limb/organ_manipulation/internal/abductor,
+		/datum/surgery_operation/limb/organ_manipulation/external/abductor,
 	)
 
 // Special behavior to allow for sleeper agent surgery to be done if the traitor has the objective
-/obj/item/organ/internal/cyberimp/brain/linked_surgery/perfect/check_surgery(mob/user, datum/surgery/surgery, mob/patient)
+/obj/item/organ/internal/cyberimp/brain/linked_surgery/perfect/check_surgery(mob/living/source, mob/living/patient, list/operations)
 	. = ..()
-	if(istype(surgery, /datum/surgery/advanced/brainwashing_sleeper))
-		var/datum/antagonist/traitor/traitor_datum = user.mind?.has_antag_datum(/datum/antagonist/traitor)
-		var/list/active_objectives = traitor_datum?.uplink_handler?.active_objectives
-		if(!length(active_objectives))
-			return
-		if(locate(/datum/traitor_objective/sleeper_protocol) in active_objectives)
-			return COMPONENT_FORCE_SURGERY
-
+	var/datum/antagonist/traitor/traitor_datum = source.mind?.has_antag_datum(/datum/antagonist/traitor)
+	var/list/active_objectives = traitor_datum?.uplink_handler?.active_objectives
+	if(!length(active_objectives))
+		return
+	if(locate(/datum/traitor_objective/sleeper_protocol) in active_objectives)
+		operations |= /datum/surgery_operation/organ/brainwash/sleeper
 
 /obj/item/organ/internal/cyberimp/brain/linked_surgery/perfect/update_surgeries(download_from_held = TRUE)
-	loaded_surgeries.Cut()
-	for(var/datum/surgery/surgery as() in GLOB.surgeries_list)
-		if(surgery.type in blocked_surgeries)
-			continue
-		if(!length(surgery.steps))
-			continue
-		loaded_surgeries |= surgery.type
+	loaded_surgeries = GLOB.operations.locked - blocked_surgeries
 
 /obj/item/organ/internal/cyberimp/brain/linked_surgery/perfect/debug
 	blocked_surgeries = list()

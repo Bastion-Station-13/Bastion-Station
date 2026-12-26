@@ -30,7 +30,6 @@
 	///The rate that the stomach will transfer reagents to the body
 	var/metabolism_efficiency = 0.05 // the lowest we should go is 0.025
 
-	var/operated = FALSE //whether the stomach's been repaired with surgery and can be fixed again or not
 
 	/// Typecache of food we can eat that will never give us disease.
 	var/list/disease_free_foods
