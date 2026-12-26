@@ -529,7 +529,7 @@
 	operation_flags = parent_type::operation_flags | OPERATION_MECHANIC
 
 /datum/surgery_operation/organ/repair/brain/mechanic/state_check(obj/item/organ/internal/brain/organ)
-	return !istype(organ, /obj/item/organ/internal/brain/synth)
+	return !istype(organ, /obj/item/organ/internal/brain/positronic)
 
 /datum/surgery_operation/organ/repair/splenorrhaphy
 	name = "cauterize damaged spleen"

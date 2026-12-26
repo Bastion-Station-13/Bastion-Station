@@ -131,3 +131,16 @@ DEFINE_BITFIELD(surgery_state, list(
 #define BIOSTATE_HAS_VESSELS (BIO_BLOODED|BIO_WIRED)
 /// Checks if a bodypart lacks both blood and wires, meaning it has no vessels to manipulate.
 #define LIMB_HAS_VESSELS(limb) (limb?.biological_state & BIOSTATE_HAS_VESSELS)
+
+// Flag associatd with specific overlays on bodyparts
+// Used to determine how the overlay is handled in rendering
+/// Apply bodypart textures to this
+#define LIMB_OVERLAY_TEXTURED (1<<0)
+/// Contains meta-info used for rendering (i.e. emissives)
+#define LIMB_OVERLAY_META (1<<1)
+/// Overlay is chonky, at least 48 pixels wide
+#define LIMB_OVERLAY_WIDE_ICON (1<<2)
+/// Overlay is toll, at least 48 pixels tall
+#define LIMB_OVERLAY_TALL_ICON (1<<3)
+/// Core part of the bodypart, like the actual bodypart icon
+#define LIMB_OVERLAY_CORE (1<<4)

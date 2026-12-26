@@ -132,7 +132,7 @@
 	display_pain(patient, "Your [woundtype] sting like hell!")
 
 /datum/surgery_operation/basic/tend_wounds/proc/has_perfect_information(mob/living/surgeon, mob/living/patient)
-	if(issilicon(surgeon) || surgeon.is_holding_item_of_type(/obj/item/healthanalyzer))
+	if(issilicon(surgeon) || HAS_TRAIT(surgeon, TRAIT_MEDICAL_HUD) || surgeon.is_holding_item_of_type(/obj/item/healthanalyzer))
 		return TRUE
 	for(var/obj/machinery/computer/computer in range(2, patient))
 		if(istype(computer, /obj/machinery/computer/operating))

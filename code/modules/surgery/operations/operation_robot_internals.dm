@@ -182,7 +182,7 @@
 		/obj/item/pen = 6.67,
 	)
 	time = 12 SECONDS
-	target_type = /obj/item/organ/internal/brain/synth
+	target_type = /obj/item/organ/internal/brain/positronic
 	all_surgery_states_required = SURGERY_SKIN_OPEN|SURGERY_BONE_SAWED|SURGERY_ORGANS_CUT|SURGERY_PLATING_PRIED
 
 /datum/surgery_operation/organ/repair/brain/mechanic/posibrain/state_check(obj/item/organ/internal/brain/organ)
@@ -321,3 +321,73 @@
 
 #undef PLATING_WELD_DAMAGE
 #undef PLATING_IRON_COST
+
+/datum/surgery_operation/limb/install_brain
+	name = "install robotic brain"
+	desc = "Install an MMI or posibrain as the brain of a synthetic patient."
+	implements = list(
+		/obj/item/mmi = 1,
+	)
+	time = 3.2 SECONDS
+	operation_flags = OPERATION_MECHANIC | OPERATION_NOTABLE
+	required_bodytype = BODYTYPE_ROBOTIC
+	all_surgery_states_required = SURGERY_SKIN_OPEN|SURGERY_ORGANS_CUT
+
+/datum/surgery_operation/limb/install_brain/get_recommended_tool()
+	return "MMI / posibrain"
+
+/datum/surgery_operation/limb/install_brain/get_default_radial_image()
+	return image(/obj/item/mmi)
+
+/datum/surgery_operation/limb/install_brain/state_check(obj/item/bodypart/limb)
+	return limb.body_zone == BODY_ZONE_CHEST && isipc(limb.owner) && !limb.owner.get_organ_slot(ORGAN_SLOT_BRAIN) && !limb.owner.mind
+
+/datum/surgery_operation/limb/install_brain/all_required_strings()
+	return ..() + list("the patient must be a synthetic without a brain or a mind")
+
+/datum/surgery_operation/limb/install_brain/tool_check(obj/item/tool)
+	return istype(tool, /obj/item/mmi)
+
+/datum/surgery_operation/limb/install_brain/pre_preop(obj/item/bodypart/limb, mob/living/surgeon, obj/item/mmi/tool, list/operation_args)
+	. = ..()
+	if(!.)
+		return FALSE
+	return tool.ready_for_ipc_install(surgeon)
+
+/datum/surgery_operation/limb/install_brain/on_preop(obj/item/bodypart/limb, mob/living/surgeon, obj/item/mmi/tool, list/operation_args)
+	display_results(
+		surgeon,
+		limb.owner,
+		span_notice("You start installing [tool] into [limb.owner]'s [limb.plaintext_zone]."),
+		span_notice("[surgeon] starts installing [tool] into [limb.owner]'s [limb.plaintext_zone]."),
+		span_notice("[surgeon] starts installing [tool] into [limb.owner]'s [limb.plaintext_zone]."),
+	)
+
+/datum/surgery_operation/limb/install_brain/on_success(obj/item/bodypart/limb, mob/living/surgeon, obj/item/mmi/tool, list/operation_args)
+	var/mob/living/carbon/human/patient = limb.owner
+	if(!tool.ready_for_ipc_install(surgeon))
+		to_chat(surgeon, span_warning("[tool]'s personality is no longer ready for installation."))
+		return
+	if(!surgeon.temporarilyRemoveItemFromInventory(tool))
+		to_chat(surgeon, span_warning("You can no longer install [tool] into [patient]."))
+		return
+	if(!tool.attempt_become_ipc_organ(limb, patient, surgeon))
+		surgeon.put_in_hands(tool)
+		to_chat(surgeon, span_warning("You can no longer install [tool] into [patient]."))
+		return
+	display_results(
+		surgeon,
+		patient,
+		span_notice("You install [tool] into [patient]'s [limb.plaintext_zone]."),
+		span_notice("[surgeon] installs [tool] into [patient]'s [limb.plaintext_zone]."),
+		span_notice("[surgeon] installs [tool] into [patient]'s [limb.plaintext_zone]."),
+	)
+
+/datum/surgery_operation/limb/install_brain/on_failure(obj/item/bodypart/limb, mob/living/surgeon, obj/item/mmi/tool, list/operation_args)
+	display_results(
+		surgeon,
+		limb.owner,
+		span_warning("Your hand slips, mangling the delicate connections!"),
+		span_warning("[surgeon]'s hand slips, mangling the delicate connections!"),
+		span_warning("[surgeon]'s hand slips!"),
+	)

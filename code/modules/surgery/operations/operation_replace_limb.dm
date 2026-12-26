@@ -35,6 +35,8 @@
 		return FALSE
 	if(!tool.can_attach_limb(limb.owner))
 		return FALSE
+	if(IS_ROBOTIC_LIMB(limb) && !LIMB_HAS_SURGERY_STATE(limb, SURGERY_ORGANS_CUT))
+		return FALSE
 	return TRUE
 
 /datum/surgery_operation/limb/replace_limb/state_check(obj/item/bodypart/limb)

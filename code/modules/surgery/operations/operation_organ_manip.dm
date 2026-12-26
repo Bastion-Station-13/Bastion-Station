@@ -197,7 +197,12 @@
 	)
 	display_pain(limb.owner, "Your [limb.plaintext_zone] throbs with pain, you can't feel your [organ.name] anymore!")
 	log_combat(surgeon, limb.owner, "surgically removed [organ.name] from")
+	if(istype(organ, /obj/item/organ/internal/brain/positronic))
+		var/obj/item/organ/internal/brain/positronic/ipc_brain = organ
+		ipc_brain.surgical_extraction = TRUE
 	organ.Remove(limb.owner)
+	if(QDELETED(organ))
+		return
 	organ.forceMove(limb.owner.drop_location())
 	organ.on_surgical_removal(surgeon, limb.owner, limb.body_zone, tool)
 
