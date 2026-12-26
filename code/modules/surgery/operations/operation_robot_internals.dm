@@ -371,6 +371,11 @@
 	if(!surgeon.temporarilyRemoveItemFromInventory(tool))
 		to_chat(surgeon, span_warning("You can no longer install [tool] into [patient]."))
 		return
+	install(limb, surgeon, tool)
+
+/datum/surgery_operation/limb/install_brain/proc/install(obj/item/bodypart/limb, mob/living/surgeon, obj/item/mmi/tool)
+	set waitfor = FALSE
+	var/mob/living/carbon/human/patient = limb.owner
 	if(!tool.attempt_become_ipc_organ(limb, patient, surgeon))
 		surgeon.put_in_hands(tool)
 		to_chat(surgeon, span_warning("You can no longer install [tool] into [patient]."))

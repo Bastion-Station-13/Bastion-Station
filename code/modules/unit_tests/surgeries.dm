@@ -485,3 +485,27 @@
 		if(operation["name"] == "Prepare for surgery")
 			return TRUE
 	return FALSE
+
+/// Checks an MMI can be installed into a brainless IPC with surgery
+/datum/unit_test/ipc_brain_surgery
+
+/datum/unit_test/ipc_brain_surgery/Run()
+	var/mob/living/carbon/human/species/ipc/shell = allocate(/mob/living/carbon/human/species/ipc)
+	var/obj/item/organ/internal/brain/positronic/default_brain = shell.get_organ_slot(ORGAN_SLOT_BRAIN)
+	default_brain.Remove(shell, special = TRUE)
+	qdel(default_brain)
+
+	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/obj/item/mmi/posibrain/posibrain = allocate(/obj/item/mmi/posibrain)
+	posibrain.brainmob.mind_initialize()
+	var/datum/mind/personality = posibrain.brainmob.mind
+	user.put_in_active_hand(posibrain)
+
+	var/obj/item/bodypart/chest = shell.get_bodypart(BODY_ZONE_CHEST)
+	var/datum/surgery_operation/limb/install_brain/surgery = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	TEST_ASSERT(surgery.state_check(chest), "Installing a brain was not offered for a brainless IPC")
+	UNLINT(surgery.success(chest, user, posibrain, list()))
+
+	TEST_ASSERT_NOTNULL(shell.get_organ_slot(ORGAN_SLOT_BRAIN), "The IPC has no brain after the install operation")
+	TEST_ASSERT_EQUAL(shell.mind, personality, "The posibrain's personality was not transferred to the IPC")
+	TEST_ASSERT(!surgery.state_check(chest), "Installing a brain is still offered after the IPC got one")
