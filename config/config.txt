@@ -434,6 +434,9 @@ MINUTE_CLICK_LIMIT 400
 ## Which channel will have a message about a new game starting, message includes the round ID of the game that has just ended.
 #CHANNEL_ANNOUNCE_END_GAME
 
+## Which admin channel will have the full text of every ticket.
+#CHANNEL_AHELP_LOG
+
 ## Ping users who use the `notify` command when a new game starts.
 #CHAT_NEW_GAME_NOTIFICATIONS
 
