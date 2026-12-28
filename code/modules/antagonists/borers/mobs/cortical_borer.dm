@@ -118,6 +118,9 @@
 	icon_state = "brainslug"
 	icon_living = "brainslug"
 	icon_dead = "brainslug_dead"
+	held_lh = 'bastionstation/icons/mob/inhands/pets_held_lh.dmi'
+	held_rh = 'bastionstation/icons/mob/inhands/pets_held_rh.dmi'
+	held_state = "brainslug"
 	maxHealth = 25
 	health = 25
 	// Allows them to understand any language their current host can.
@@ -218,7 +221,7 @@
 	var/datum/atom_hud/borer_hud = GLOB.huds[DATA_HUD_BORER]
 	borer_hud.show_to(src)
 
-/mob/living/basic/cortical_borer/Destroy()
+/mob/living/basic/cortical_borer/Destroy(force)
 	QDEL_NULL(reagent_holder)
 	body_focuses = null
 	if(human_host)
@@ -367,6 +370,8 @@
 	REMOVE_TRAIT(src, TRAIT_WEATHER_IMMUNE, "borer_in_host")
 	bodytemp_heat_damage_limit = initial(bodytemp_heat_damage_limit) //reset body tempature
 	bodytemp_cold_damage_limit = initial(bodytemp_cold_damage_limit)
+	if(has_status_effect(/datum/status_effect/borer_sugar))
+		remove_status_effect(/datum/status_effect/borer_sugar)
 	human_host = null
 	SEND_SIGNAL(src, COMSIG_HOST_CHANGED)
 

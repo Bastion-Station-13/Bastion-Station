@@ -63,7 +63,7 @@
 		release()
 
 /obj/item/clothing/head/mob_holder/proc/release(del_on_release = TRUE, display_messages = TRUE)
-	if(!held_mob)
+	if(QDELETED(held_mob))
 		if(del_on_release && !QDELING(src))
 			qdel(src)
 		return FALSE
