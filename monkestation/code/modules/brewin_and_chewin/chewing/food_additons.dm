@@ -7,6 +7,7 @@
 
 obj/item/food/examine(mob/user)
 	. = ..()
+	. += span_notice("The food's level of quality is [food_quality]")
 
 	var/food_descriptor
 	if(food_quality < 0)
