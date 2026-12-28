@@ -457,3 +457,50 @@
   - rscadd: Added Borer inhand sprites
   - rscadd: Scangates can now search for borers infestation or borer eggs on a person
       belongings
+2026-12-23:
+  LettuceGuardian:
+  - rscadd: Syndicate command has authorized 'Drip or Drown' procedures. A MOD paint
+      kit is now located inside the infiltrator.
+  - rscadd: Two new altskins for blood-red MODs.
+  - image: Updated the alt skin for sec MODs.
+  Melbert, vinylspiders:
+  - bugfix: Large wings are now fully covered by limb textures and suit meshes
+  - bugfix: Emotes like blushing and visible implants no longer get covered by limb
+      textures or suit meshes
+  - refactor: Refactored bodypart rendering ever so slightly to fix some bodypart
+      texture issues, report anything weird like missing overlays
+  SmArtKar, Stonetear:
+  - sound: MODsuits no longer spam error buzzes when taken off with their parts retracted.
+  - sound: Retracting a sealed MODsuit part no longer plays the hiss twice.
+  - refactor: MODsuit modules render on the part they're attached to, report any weird
+      module overlays.
+  - bugfix: MODsuit modules don't get painted with the suit color anymore unless they're
+      meant to.
+  - rscadd: When a MODsuit part overslots an item, it shows underneath the part while
+      it's unsealed.
+  V2LenKagamine:
+  - admin: more larp to the stranger!
+  - admin: Hehe funny lone wanderer reference.
+  - balance: Emaged spiderbots now have explosion of (-1 -1 2 4) from (-1 -1 3 5)
+  - qol: exploding spiderbots now wait 2.5 seconds and beep and shake before doing
+      so.
+  - bugfix: 'TODO REMOVED: Having a medical hud allows you to see how much brute/burn
+      is left when doing surgery'
+  - bugfix: 'TODO REMOVED: Powergen artifacts now gausian their powergen, so higher
+      values much rarer.'
+  - admin: 'fix: the ancient medkit now accepts anything.'
+  - bugfix: powergen artifacts now have a SPAN DANGER warning because they will fucking
+      DUST YOU
+  - refactor: powergen artifacts can now be touched on aggressive to turn them off,
+      percussive maintenance style
+  vinylspiders:
+  - bugfix: Radios are blocked again in the abductor ship and the heretic sacrifice
+      areas.
+  - bugfix: You can no longer send credits from inside a virtual domain to real bank
+      accounts.
+  - code_imp: Mapping related area flags now live in their own var, area_flags_mapping.
+  vinylspiders, TealSeer:
+  - refactor: Worn items know which body shapes they can adapt to, and their overlays
+      and blood follow the body shape too. Report anything that looks off on digitigrade
+      legs
+  - image: Digitigrade characters now get female shaping on their jumpsuits
