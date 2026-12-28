@@ -773,11 +773,6 @@
 	return ..()
 
 /obj/item/restraints/legcuffs/bola/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
-<<<<<<< HEAD
-	if(..() || !iscarbon(hit_atom))//if it gets caught or the target can't be cuffed,
-		return//abort
-	ensnare(hit_atom)
-=======
 	if(..())//if it gets caught or the hit was prevented,
 		return TRUE//abort
 	if(!iscarbon(hit_atom))//or the target can't be cuffed
@@ -793,7 +788,6 @@
 	if(!isnull(ensnare_mob))
 		ensnare(ensnare_mob)
 	ensnare_mob_ref = null
->>>>>>> 858283e4 (Fixes bolas (#13392))
 
 /**
  * Attempts to legcuff someone with the bola
