@@ -133,20 +133,20 @@
 	set_rules(grouped, FALSE, list())
 	set_rules(copy, FALSE, list())
 
-	// sensors send their own signal codes when the check changes
+	// sensors send their codes when the check changes
 	RegisterSignal(host, COMSIG_NANITE_SIGNAL, PROC_REF(catch_signal))
 	var/datum/nanite_program/sensor/consciousness/signal_sensor = allocate(/datum/nanite_program/sensor/consciousness)
 	SEND_SIGNAL(host, COMSIG_NANITE_ADD_PROGRAM, signal_sensor)
-	var/datum/nanite_extra_setting/signal_code = signal_sensor.extra_settings[NES_SENT_CODE_SIGNAL]
-	var/datum/nanite_extra_setting/inverted_code = signal_sensor.extra_settings[NES_SENT_CODE_SIGNAL_INVERTED]
+	var/datum/nanite_extra_setting/signal_code = signal_sensor.extra_settings[NES_SENT_CODE]
+	var/datum/nanite_extra_setting/inverted_code = signal_sensor.extra_settings[NES_SENT_CODE_INVERTED]
 	signal_code.set_value(31)
 	inverted_code.set_value(32)
 	signal_sensor.active_effect()
-	TEST_ASSERT(31 in sent_codes, "The sensor didn't send its signal code when the check became true")
+	TEST_ASSERT(31 in sent_codes, "The sensor didn't send its code when the check became true")
 	TEST_ASSERT(!(32 in sent_codes), "The sensor sent its inverted code while the check was true")
 	host.set_stat(UNCONSCIOUS)
 	signal_sensor.active_effect()
-	TEST_ASSERT(32 in sent_codes, "The sensor didn't send its inverted signal code when the check became false")
+	TEST_ASSERT(32 in sent_codes, "The sensor didn't send its inverted code when the check became false")
 	host.set_stat(CONSCIOUS)
 
 	// the repeater sends its true code, or its false code when its rules don't allow the trigger

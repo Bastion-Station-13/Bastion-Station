@@ -18,13 +18,6 @@
 /datum/nanite_program/sensor/proc/check_event()
 	return FALSE
 
-// sensors have their own signal codes, the generic ones are for programs like the repeater
-/datum/nanite_program/sensor/send_code()
-	send_code_any(NES_SENT_CODE_SIGNAL)
-
-/datum/nanite_program/sensor/send_code_inverted()
-	send_code_any(NES_SENT_CODE_SIGNAL_INVERTED)
-
 /datum/nanite_program/sensor/active_effect()
 	var/event_result = check_event()
 
