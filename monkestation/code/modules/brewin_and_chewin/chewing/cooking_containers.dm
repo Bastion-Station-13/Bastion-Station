@@ -109,9 +109,9 @@
 
 	//OK, time to load the tracker
 	if(!tracker)
-		if(lower_quality_on_fail)
+	/*	if(lower_quality_on_fail)
 			for (var/obj/item/contained in contents)
-				contained.food_quality -= lower_quality_on_fail
+				contained.food_quality -= lower_quality_on_fail */
 		tracker = new /datum/chewin_cooking/recipe_tracker(src)
 
 	. = FALSE
@@ -167,18 +167,17 @@ GAME_VERB_SRC_DESC(/obj/item/reagent_containers/cooking_container, empty, view(1
 	#endif
 
 	if(contents.len != 0)
-		if(tracker && removal_penalty)
+	/*	if(tracker && removal_penalty)
 			for (var/obj/item/contained in contents)
 				contained?:food_quality -= removal_penalty
 			to_chat(user, span_warning("The quality of ingredients in the [src] was reduced by the extra jostling."))
-
 		//Handle quality reduction for reagents
 		if(reagents.total_volume != 0)
 			var/reagent_qual_reduction = round(reagents.total_volume/contents.len)
 			if(reagent_qual_reduction != 0)
 				for (var/obj/item/contained in contents)
 					contained?:food_quality -= reagent_qual_reduction
-				to_chat(user, span_warning("The quality of ingredients in the [src] was reduced by the presence of reagents in the container."))
+				to_chat(user, span_warning("The quality of ingredients in the [src] was reduced by the presence of reagents in the container.")) */
 
 
 		for (var/contained in contents)
