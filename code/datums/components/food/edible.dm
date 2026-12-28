@@ -653,7 +653,7 @@ Behavior that's still missing from this component that original food items had t
 	if(food_buffs && ishuman(eater))
 		var/mob/living/carbon/consumer = eater
 		//var/food_quality
-		if(isitem(parent))
+		//if(isitem(parent))
 		//	var/obj/item/parent_item = parent
 		//	food_quality = parent_item.food_quality
 		if(consumer.applied_food_buffs < consumer.max_food_buffs)
