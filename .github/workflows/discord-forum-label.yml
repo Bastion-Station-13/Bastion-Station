@@ -28,27 +28,28 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_BODY: ${{ github.event.pull_request.body }}
           PR_USER: ${{ github.event.pull_request.user.login }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-        # The CLEAN_BODY is just to shorten down the PR-Body to a snippet of the first 10 lines. Should ignore hidden GitHub text.
         run: |
           set -e
 
-          # Prepare a short snippet of the PR body
-          CLEAN_BODY=$(echo "$PR_BODY" | head -n 10)
+          # Build the title, then truncate it to 100 characters to avoid going over Discord's 100 character limit for thread names.
+          THREAD_NAME="#${PR_NUMBER} - ${PR_TITLE}"
+          THREAD_NAME="${THREAD_NAME:0:100}"
 
-          # Build JSON payload
-          JSON_PAYLOAD=$(cat <<JSON
-          {
-            "thread_name": "PR #${PR_NUMBER} - ${PR_TITLE}",
-            "content": "**New PR Discussion Opened!**\n\n**Author:** ${PR_USER}\n**Link:** ${PR_URL}"
-          }
-          JSON
-          )
+          # Let jq escape all dynamic values so quotes, backslashes, and newlines
+          # in PR metadata cannot break the JSON payload.
+          CONTENT=$(printf '**New PR Discussion Opened!**\n\n**Author:** %s\n**Link:** %s' "$PR_USER" "$PR_URL")
+          JSON_PAYLOAD=$(jq -n \
+            --arg thread_name "$THREAD_NAME" \
+            --arg content "$CONTENT" \
+            '{thread_name: $thread_name, content: $content}')
 
           # Send to Discord webhook
-          curl -sS -X POST -H "Content-Type: application/json" -d "$JSON_PAYLOAD" "$DISCORD_WEBHOOK_URL"
+          curl -sS --fail-with-body -X POST \
+            -H "Content-Type: application/json" \
+            -d "$JSON_PAYLOAD" \
+            "$DISCORD_WEBHOOK_URL"
 
       - name: Comment Discord Discussion Link on PR
         uses: actions/github-script@v7

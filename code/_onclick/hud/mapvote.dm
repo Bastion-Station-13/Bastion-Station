@@ -1,3 +1,5 @@
+INITIALIZE_IMMEDIATE(/atom/movable/screen/mapvote_hud)
+
 /atom/movable/screen/mapvote_hud
 	name = "map vote"
 	icon = 'icons/hud/screen_vote.dmi'
@@ -25,9 +27,9 @@
 			user_preference = initial(user_preference)
 */
 
-	// position this to the left if you're in the lobby, else it overlaps with the server buttons
+	// position this lower if you're in the lobby, else it overlaps with the server buttons
 	if(isnewplayer(hud_owner?.mymob))
-		screen_loc = UI_VOTEHUD_LEFT
+		screen_loc = UI_VOTEHUD_LOBBY
 
 	RegisterSignal(SSvote, COMSIG_VOTE_STARTED, PROC_REF(show))
 	RegisterSignal(SSvote, COMSIG_VOTE_ENDED, PROC_REF(hide))
