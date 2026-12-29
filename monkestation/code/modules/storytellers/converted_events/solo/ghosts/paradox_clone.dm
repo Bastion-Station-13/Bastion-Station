@@ -35,19 +35,17 @@
 	prompted_picking = cast_control.prompted_picking
 	var/list/candidates = cast_control.get_candidates()
 
-<<<<<<< HEAD
+	var/mob/living/carbon/human/prompt_victim = find_original() // Only really shows up on localhosts
+	if(!prompt_victim)
+		message_admins("Paradox Clone aborted: no living crew member with a client to copy.")
+		return
+
 	var/list/cliented_list = list()
 	for(var/mob/living/mob as anything in candidates)
 		cliented_list += mob.client
 	if(length(cliented_list))
 		mass_adjust_antag_rep(cliented_list, 1)
 
-=======
-	var/mob/living/carbon/human/prompt_victim = find_original() // Only really shows up on localhosts
-	if(!prompt_victim)
-		message_admins("Paradox Clone aborted: no living crew member with a client to copy.")
-		return
->>>>>>> 350bb715 (Paradox clone now tells you WHO you are the clone of when the prompt appears (#13301))
 
 	if(prompted_picking)
 		candidates = SSpolling.poll_ghost_candidates(
