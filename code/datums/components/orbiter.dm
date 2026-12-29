@@ -73,17 +73,10 @@
 	for(var/atom/movable/orbiter as anything in orbiter_list)
 		SEND_SIGNAL(parent, COMSIG_ATOM_ORBIT_STOP, orbiter)
 
-<<<<<<< HEAD
 /datum/component/orbiter/PostTransfer()
 	if(!isatom(parent) || isarea(parent) || !get_turf(parent))
 		return COMPONENT_INCOMPATIBLE
-	move_react(parent)
-=======
-/datum/component/orbiter/PostTransfer(datum/new_parent)
-	if(!isatom(new_parent) || isarea(new_parent) || !get_turf(new_parent))
-		return COMPONENT_INCOMPATIBLE
 	transferring = TRUE
->>>>>>> e1371e7a (The Red Queen's Huntsman: monster hunter revamp uwu~ (#12975))
 
 /datum/component/orbiter/proc/begin_orbit(atom/movable/orbiter, radius, clockwise, rotation_speed, rotation_segments, pre_rotation)
 	if(orbiter.orbiting)

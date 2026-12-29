@@ -9,11 +9,7 @@
 	health = 500
 	maxHealth = 500
 	speed = 5
-<<<<<<< HEAD
-	unsuitable_atmos_damage = NONE
-=======
 	lighting_cutoff = LIGHTING_CUTOFF_FULLBRIGHT
->>>>>>> e1371e7a (The Red Queen's Huntsman: monster hunter revamp uwu~ (#12975))
 	attack_verb_continuous = "claws"
 	attack_verb_simple = "claw"
 	attack_sound = 'sound/effects/magic/demon_attack1.ogg'
