@@ -1,4 +1,5 @@
 /turf/open
+	abstract_type = /turf/open
 	plane = FLOOR_PLANE
 	///negative for faster, positive for slower
 	var/slowdown = 0
@@ -364,7 +365,7 @@
 	SEND_SIGNAL(slipper, COMSIG_ON_CARBON_SLIP)
 	slipper.add_mood_event("slipped", /datum/mood_event/slipped)
 	if(force_drop)
-		for(var/obj/item/item in slipper.held_items)
+		for(var/obj/item/item as anything in slipper.get_held_items())
 			slipper.accident(item)
 
 	var/olddir = slipper.dir
@@ -374,7 +375,7 @@
 		slipper.Immobilize(1 SECONDS)
 		slipper.incapacitate(1 SECONDS)
 	else
-		slipper.bananeer(total_time = knockdown_amount * 0.1, stun_duration = knockdown_amount, height = (knockdown_amount * 0.5), flip_count = round(knockdown_amount * 0.1))
+		slipper.bananeer(total_time = knockdown_amount * 0.1, stun_duration = knockdown_amount, height = (knockdown_amount * 0.5))
 		slipper.Paralyze(paralyze_amount)
 		slipper.stop_pulling()
 
