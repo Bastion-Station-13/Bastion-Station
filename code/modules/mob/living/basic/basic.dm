@@ -353,8 +353,6 @@
 	return
 //MONKESTATION EDIT STOP
 
-<<<<<<< HEAD
-=======
 ///Makes the mob hop onto a random adjacent turf
 /mob/living/basic/proc/hop_on_nearby_turf()
 	var/dir = pick(GLOB.cardinals)
@@ -367,4 +365,3 @@
 		var/mob/living/carrier  = target_atom
 		if(can_be_held)
 			mob_try_stash(carrier )
->>>>>>> d0fd8ac9 (The pets demand uppies (#13054))
