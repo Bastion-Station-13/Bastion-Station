@@ -46,7 +46,6 @@
 	if(length(cliented_list))
 		mass_adjust_antag_rep(cliented_list, 1)
 
-
 	if(prompted_picking)
 		candidates = SSpolling.poll_ghost_candidates(
 			"Would you like to be a paradox clone of [prompt_victim.real_name], the [prompt_victim.dna.species.name] [prompt_victim.mind.assigned_role.title]?",
