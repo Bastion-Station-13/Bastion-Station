@@ -242,43 +242,7 @@
 		. += span_notice("[t_He] [t_is]n't responding to anything around [t_him] and seem[p_s()] to be asleep.")
 	else if(!appears_dead)
 		if(src != user)
-<<<<<<< HEAD
-			if(HAS_TRAIT(user, TRAIT_EMPATH))
-				if ((istate & ISTATE_HARM))
-					. += "[t_He] seem[p_s()] to be on guard."
-				if (getOxyLoss() >= 10)
-					. += "[t_He] seem[p_s()] winded."
-				if (getToxLoss() >= 10)
-					. += "[t_He] seem[p_s()] sickly."
-				if(mob_mood.sanity <= SANITY_DISTURBED)
-					. += "[t_He] seem[p_s()] distressed."
-					living_user.add_mood_event("empath", /datum/mood_event/sad_empath, src)
-				if(is_blind())
-					. += "[t_He] appear[p_s()] to be staring off into space."
-				if (HAS_TRAIT(src, TRAIT_DEAF))
-					. += "[t_He] appear[p_s()] to not be responding to noises."
-				else if (HAS_TRAIT(src, TRAIT_HARD_OF_HEARING))
-					if (HAS_TRAIT_FROM(src, TRAIT_HARD_OF_HEARING, EAR_DAMAGE))
-						. += "[t_He] appear[p_s()] to not be responding to <strong>quiet</strong> noises."
-					else
-						. += "[t_He] appear[p_s()] to not be responding to <strong>quiet voices</strong>."
-				if (bodytemperature > bodytemp_heat_damage_limit)
-					. += "[t_He] [t_is] flushed and wheezing."
-				if (bodytemperature < bodytemp_cold_damage_limit)
-					. += "[t_He] [t_is] shivering."
-				if(HAS_TRAIT(src, TRAIT_EVIL))
-					. += "[t_His] eyes radiate with a unfeeling, cold detachment. There is nothing but darkness within [t_his] soul."
-					if(living_user.mind?.holy_role >= HOLY_ROLE_PRIEST)
-						. += span_warning("PERFECT FOR SMITING!!")
-					else
-						if(!HAS_TRAIT(user, TRAIT_EVIL))
-							living_user.add_mood_event("encountered_evil", /datum/mood_event/encountered_evil)
-							living_user.set_jitter_if_lower(15 SECONDS)
-
-			if(HAS_TRAIT(user, TRAIT_SPIRITUAL) && mind?.holy_role)
-=======
 			if(HAS_TRAIT(user, TRAIT_SPIRITUAL) && mind?.holy_role && user != src)
->>>>>>> 255921e92 ([PORT] Quirkification and personalities (#12963))
 				. += "[t_He] [t_has] a holy aura about [t_him]."
 				living_user.add_mood_event("religious_comfort", /datum/mood_event/religiously_comforted)
 
@@ -336,11 +300,7 @@
 	if(length(hud_info))
 		. += hud_info
 
-<<<<<<< HEAD
-	if(HAS_TRAIT(user, TRAIT_EMPATH) && src.is_face_visible())
-=======
-	if(user.GetComponent(/datum/component/empathy) && !(obscured_slots & HIDEFACE))
->>>>>>> 255921e92 ([PORT] Quirkification and personalities (#12963))
+	if(user.GetComponent(/datum/component/empathy) && src.is_face_visible())
 		ADD_NEWLINE_IF_NECESSARY(.)
 		. += "<b>Quirks:</b> [get_quirk_string(FALSE, CAT_QUIRK_ALL)]"
 	if(isobserver(user))

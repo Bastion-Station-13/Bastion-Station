@@ -543,8 +543,6 @@
 	description = "What... what was that ominous feeling?"
 	mood_change = -10
 	timeout = 5 MINUTES
-<<<<<<< HEAD
-=======
 
 /datum/mood_event/empathetic_sad
 	description = "Seeing sad people makes me sad."
@@ -629,4 +627,3 @@
 	description = "Ugh, what a night."
 	mood_change = 0
 	timeout = 10 MINUTES
->>>>>>> 255921e92 ([PORT] Quirkification and personalities (#12963))

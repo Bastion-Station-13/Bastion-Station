@@ -242,11 +242,7 @@
 
 /datum/mood_event/heretics
 	description = "THE HIGHER I RISE, THE MORE I SEE."
-<<<<<<< HEAD
-	mood_change = 10 //maybe being a cultist isnt that bad after all
-=======
 	mood_change = 12 //maybe being a heretic isnt that bad after all
->>>>>>> 255921e92 ([PORT] Quirkification and personalities (#12963))
 	hidden = TRUE
 
 /datum/mood_event/family_heirloom

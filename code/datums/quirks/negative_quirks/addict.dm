@@ -1,15 +1,3 @@
-<<<<<<< HEAD:code/datums/quirks/negative_quirks/junkie.dm
-/datum/quirk/item_quirk/junkie
-	name = "Junkie"
-	desc = "You can't get enough of hard drugs."
-	icon = FA_ICON_PILLS
-	value = -6
-	gain_text = span_danger("You suddenly feel the craving for drugs.")
-	medical_record_text = "Patient has a history of hard drugs."
-	hardcore_value = 4
-	quirk_flags = QUIRK_HUMAN_ONLY | QUIRK_PROCESSES | QUIRK_DONT_CLONE
-	mail_goodies = list(/obj/effect/spawner/random/contraband/narcotics)
-=======
 /// Base for quirks that keep you addicted to one reagent and start you with a supply of it
 /datum/quirk/item_quirk/addict
 	name = "Addict"
@@ -18,7 +6,6 @@
 	medical_record_text = "Patient has a history with SOMETHING but he refuses to tell us what it is."
 	abstract_parent_type = /datum/quirk/item_quirk/addict
 	quirk_flags = QUIRK_HUMAN_ONLY | QUIRK_PROCESSES | QUIRK_DONT_CLONE | QUIRK_OOZELING_SAVE
->>>>>>> 255921e92 ([PORT] Quirkification and personalities (#12963)):code/datums/quirks/negative_quirks/addict.dm
 	no_process_traits = list(TRAIT_LIVERLESS_METABOLISM)
 	var/datum/reagent/reagent_type //!If this is defined, reagent_id will be unused and the defined reagent type will be instead.
 	var/datum/reagent/reagent_instance //! actual instanced version of the reagent

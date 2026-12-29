@@ -1423,21 +1423,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 ///A trait given to users as a mutex to prevent repeated unresolved attempts to christen a shuttle
 #define TRAIT_ATTEMPTING_CHRISTENING "attempting_christening"
 
-<<<<<<< HEAD
-=======
-/// Apply to movables to say "hey, this movable is technically flat on the floor, so it'd be mopped up by a mop"
-#define TRAIT_MOPABLE "mopable"
-
-/// Trait that signals to objects on this turf that its open (has UNDERFLOOR_INTERACTIBLE) but still covers them
-#define TRAIT_UNCOVERED_TURF "uncovered_turf"
-
-/// Apply this trait to mobs which can "buckle" to humans
-#define TRAIT_CAN_MOUNT_HUMANS "can_mount_humans"
-/// Apply this trait to mobs which can "buckle" to cyborgs
-#define TRAIT_CAN_MOUNT_CYBORGS "can_mount_cyborgs"
-
 /// Mob gets far less severe negative moodlets from seeing death / blood
 #define TRAIT_DESENSITIZED "desensitized"
 
->>>>>>> 255921e92 ([PORT] Quirkification and personalities (#12963))
 

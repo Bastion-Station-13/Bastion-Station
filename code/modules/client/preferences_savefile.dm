@@ -5,11 +5,7 @@
 // You do not need to raise this if you are adding new values that have sane defaults.
 // Only raise this value when changing the meaning/format/name/layout of an existing value
 // where you would want the updater procs below to run
-<<<<<<< HEAD
-#define SAVEFILE_VERSION_MAX 44
-=======
 #define SAVEFILE_VERSION_MAX 47
->>>>>>> 255921e92 ([PORT] Quirkification and personalities (#12963))
 
 /*
 SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Carn
