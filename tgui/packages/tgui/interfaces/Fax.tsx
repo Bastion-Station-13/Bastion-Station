@@ -11,7 +11,7 @@ type FaxData = {
   fax_id: string;
   fax_name: string;
   visible: boolean;
-  has_paper: string;
+  has_paper: boolean;
   syndicate_network: boolean;
   fax_history: FaxHistory[];
   special_faxes: FaxSpecial[];
