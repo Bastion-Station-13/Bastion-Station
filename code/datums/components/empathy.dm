@@ -64,9 +64,9 @@
 				examine_list += "[t_They] appear[target.p_s()] to not be responding to <strong>quiet</strong> noises."
 			else
 				examine_list += "[t_They] appear[target.p_s()] to not be responding to <strong>quiet voices</strong>."
-	if((visible_info & EMPATH_SEE_HOT) && target.bodytemperature > target.get_body_temp_heat_damage_limit())
+	if((visible_info & EMPATH_SEE_HOT) && target.bodytemperature > target.bodytemp_heat_damage_limit)
 		examine_list += "[t_They] [t_are] flushed and wheezing."
-	if((visible_info & EMPATH_SEE_COLD) && target.bodytemperature < target.get_body_temp_cold_damage_limit())
+	if((visible_info & EMPATH_SEE_COLD) && target.bodytemperature < target.bodytemp_cold_damage_limit)
 		examine_list += "[t_They] [t_are] shivering."
 	if((visible_info & EMPATH_SEE_EVIL) && HAS_TRAIT(target, TRAIT_EVIL))
 		examine_list += "[t_Their] eyes radiate with a unfeeling, cold detachment. There is nothing but darkness within [t_their] soul."

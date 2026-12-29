@@ -92,9 +92,13 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy)
 		qdel(delete)
 
 /mob/living/carbon/human/dummy/has_equipped(obj/item/item, slot, initial = FALSE)
+	SHOULD_CALL_PARENT(FALSE) // assuming direct control
 	item.item_flags |= IN_INVENTORY
-	. = item.visual_equipped(src, slot, initial)
-	update_obscured_slots(item.flags_inv)
+	if(!item.visual_equipped(src, slot, initial))
+		return FALSE
+
+	add_item_coverage(item)
+	return TRUE
 
 /mob/living/carbon/human/dummy/proc/wipe_state()
 	delete_equipment()
@@ -131,6 +135,7 @@ INITIALIZE_IMMEDIATE(/mob/living/carbon/human/dummy)
 	target.dna.features["tail_shadekin"] = get_consistent_feature_entry(GLOB.tails_list_shadekin)
 	target.dna.features["ears_shadekin"] = get_consistent_feature_entry(GLOB.ears_list_shadekin)
 	target.dna.features["tail_monkey"] = get_consistent_feature_entry(GLOB.tails_list_monkey)
+	target.dna.features["fish_tail"] = get_consistent_feature_entry(GLOB.tails_list_fish)
 	target.dna.features["pod_hair"] = get_consistent_feature_entry(GLOB.pod_hair_list)
 	target.dna.features["fur"] = COLOR_MONKEY_BROWN //Monkestation Addition
 	target.dna.features["ethereal_horns"] = get_consistent_feature_entry(GLOB.ethereal_horns_list) //Monkestation Addition

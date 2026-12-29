@@ -1,5 +1,6 @@
 //Boxes of ammo
 /obj/item/ammo_box
+	abstract_type = /obj/item/ammo_box
 	name = "ammo box (null_reference_exception)"
 	desc = "A box of ammo."
 	icon = 'icons/obj/weapons/guns/ammo.dmi'
@@ -70,7 +71,8 @@
 		readout += "Up to [span_warning("[max_ammo] [caliber] rounds")] can be found within this magazine. \
 		\nAccidentally discharging any of these projectiles may void your insurance contract."
 
-	var/obj/item/ammo_casing/mag_ammo = get_and_shuffle_round()
+	var/list/rounds = ammo_list()
+	var/obj/item/ammo_casing/mag_ammo = length(rounds) ? rounds[length(rounds)] : null
 
 	if(istype(mag_ammo))
 		readout += "\n[mag_ammo.add_notes_ammo()]"
@@ -227,6 +229,7 @@
 
 
 /obj/item/ammo_box/magazine
+	abstract_type = /obj/item/ammo_box/magazine
 	w_class = WEIGHT_CLASS_SMALL
 
 ///Count of number of bullets in the magazine

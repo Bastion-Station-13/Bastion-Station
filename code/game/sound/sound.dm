@@ -179,6 +179,7 @@
 	set waitfor = FALSE
 	UNTIL(SSticker.login_music_done) //wait for SSticker init to set the login music // monkestation edit: fix-lobby-music
 	UNTIL(fully_created)
+	sleep(3 SECONDS) //Sometimes the lobby music decides to randomly not play on connect so maybe this will make it more consistent
 	var/list/channel_volume = prefs?.channel_volume
 	if("[CHANNEL_LOBBYMUSIC]" in channel_volume)
 		vol = channel_volume["[CHANNEL_LOBBYMUSIC]"]
@@ -206,7 +207,7 @@
 
 	GLOB.lobby_media.add_listener(mob)
 	var/datum/media_track/track = SSmedia_tracks.current_lobby_track
-	to_chat(src, span_notice("Lobby music: <b>[track.title]</b> by <b>[track.artist]</b>."))
+	to_chat(src, span_notice("Lobby music: <b>[html_encode(track.title)]</b> by <b>[html_encode(track.artist)]</b>."))
 
 /proc/get_rand_frequency()
 	return rand(73, 125) / 100 // multiplier, so it works with any sample rate
