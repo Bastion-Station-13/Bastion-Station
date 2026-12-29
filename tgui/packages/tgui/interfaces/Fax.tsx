@@ -6,10 +6,7 @@ import { Box, Button, LabeledList, Section, Table } from '../components';
 import { Window } from '../layouts';
 
 type FaxData = {
-<<<<<<< HEAD
-=======
   ai_fax: BooleanLike;
->>>>>>> 9d135a60 (Fax machines stop gossiping in binary (#13126))
   faxes: FaxInfo[];
   fax_id: string;
   fax_name: string;
@@ -55,11 +52,7 @@ export const Fax = (props) => {
       )
     : [];
   return (
-<<<<<<< HEAD
-    <Window width={340} height={540}>
-=======
     <Window width={data.ai_fax ? 540 : 340} height={540}>
->>>>>>> 9d135a60 (Fax machines stop gossiping in binary (#13126))
       <Window.Content scrollable>
         <Section title="About Fax">
           <LabeledList.Item label="Network name">
@@ -73,11 +66,6 @@ export const Fax = (props) => {
         <Section
           title="Paper"
           buttons={
-<<<<<<< HEAD
-            <Button onClick={() => act('remove')} disabled={!data.has_paper}>
-              Remove
-            </Button>
-=======
             <>
               {!!data.ai_fax && (
                 <Button
@@ -103,7 +91,6 @@ export const Fax = (props) => {
                 Remove
               </Button>
             </>
->>>>>>> 9d135a60 (Fax machines stop gossiping in binary (#13126))
           }
         >
           <LabeledList.Item label="Paper">
