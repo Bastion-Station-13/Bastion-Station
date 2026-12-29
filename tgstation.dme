@@ -6809,7 +6809,6 @@
 #include "code\modules\smithing\material_changes\alloy_stats.dm"
 #include "code\modules\smithing\material_changes\material_stats.dm"
 #include "code\modules\smithing\material_changes\materials.dm"
-#include "code\modules\smithing\material_changes\new_materials.dm"
 #include "code\modules\smithing\material_changes\material_traits\_base_trait.dm"
 #include "code\modules\smithing\material_changes\material_traits\chemical_injector.dm"
 #include "code\modules\smithing\material_changes\material_traits\firestorm_bane.dm"
