@@ -11,7 +11,6 @@ GLOBAL_LIST_INIT(allergy_reagent_blacklist, typecacheof(list(
 	/datum/reagent/medicine/epinephrine,
 	/datum/reagent/medicine/insulin,
 	/datum/reagent/medicine/muscle_stimulant,
-	/datum/reagent/medicine/oculine/flumpuline,
 	/datum/reagent/medicine/omnizine/godblood,
 	/datum/reagent/medicine/omnizine/protozine,
 	/datum/reagent/medicine/regen_jelly,
