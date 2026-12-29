@@ -363,7 +363,7 @@ GLOBAL_DATUM_INIT(ahelp_tickets, /datum/admin_help_tickets, new)
 		src.player_text = text
 
 /datum/admin_help/proc/relay_line(line)
-	send2staffchat("**Ticket #[id]** | [line]", CONFIG_GET(string/channel_ahelp_log))
+	send2staffchat("**[GLOB.round_id ? "Round [GLOB.round_id] " : ""]Ticket #[id]** | [line]", CONFIG_GET(string/channel_ahelp_log))
 
 /datum/admin_help/proc/relay_action(action, actor)
 	relay_line("[action] by [usr ? usr.ckey : actor]")
