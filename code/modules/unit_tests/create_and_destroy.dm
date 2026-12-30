@@ -70,7 +70,12 @@ GLOBAL_VAR_INIT(running_create_and_destroy, FALSE)
 		var/list/to_del = spawn_at.contents - cached_contents
 		if(length(to_del))
 			for(var/atom/to_kill in to_del)
+<<<<<<< HEAD
 				qdel(to_kill, force = TRUE)
+=======
+				qdel(to_kill)
+			to_del.Cut() // we need this, else we might harddel when sleeping below
+>>>>>>> 554f9c480 (adds the native refscanner to CI (#13374))
 
 	GLOB.running_create_and_destroy = FALSE
 
