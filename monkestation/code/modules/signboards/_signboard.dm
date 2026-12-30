@@ -194,7 +194,10 @@
 	. = TRUE
 	// Store the text html encoded so every consumer of sign_text is safe by default
 	if(istext(new_text))
-		new_text = html_encode(new_text)
+		sign_text = html_encode(new_text)
+	else
+		sign_text = null
+		text_holder.maptext = null
 	update_text()
 	update_appearance()
 

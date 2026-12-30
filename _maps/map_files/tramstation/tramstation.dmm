@@ -78371,10 +78371,7 @@
 /area/station/maintenance/central/lesser)
 "wXp" = (
 /obj/effect/turf_decal/siding/wood,
-/obj/structure/chair/comfy{
-	color = "#596479";
-	dir = 1
-	},
+/obj/structure/chair/comfy/brown/ntr,
 /turf/open/floor/wood/parquet,
 /area/station/command/heads_quarters/nt_rep)
 "wXv" = (
