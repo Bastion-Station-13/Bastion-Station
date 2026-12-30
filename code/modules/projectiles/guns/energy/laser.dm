@@ -30,7 +30,51 @@
 	ammo_x_offset = 3
 	weapon_weight = WEAPON_HEAVY
 	shaded_charge = FALSE
+<<<<<<< HEAD
 	slot_flags = ITEM_SLOT_BACK
+=======
+
+/obj/item/gun/energy/laser/cannon/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/scope, range_modifier = 3)
+
+/obj/item/gun/energy/laser/cannon/hitscan
+	name = "\improper Allstar SC-1B laser cannon"
+	desc = "An advanced energy-based laser cannon that fires heavily concentrated beams of light which pass through glass and thin metal."
+	ammo_type = list(/obj/item/ammo_casing/energy/laser/hitscan, /obj/item/ammo_casing/energy/laser/accelerator)
+
+/obj/item/gun/energy/laser/cannon/accelerator
+	name = "accelerator laser cannon"
+	desc = "An advanced laser cannon that does more damage the farther away the target is." //Findable in space ruins
+	ammo_type = list(/obj/item/ammo_casing/energy/laser/accelerator)
+	pin = null
+
+/obj/item/ammo_casing/energy/laser/accelerator
+	projectile_type = /obj/projectile/beam/laser/accelerator
+	e_cost = LASER_SHOTS(4, STANDARD_CELL_CHARGE) // triple cost
+	delay = 2 SECONDS
+	select_name = "accelerator"
+	fire_sound = 'sound/items/weapons/lasercannonfire.ogg'
+	firing_effect_type = null
+
+/obj/projectile/beam/laser/accelerator
+	name = "accelerator laser"
+	icon_state = null
+	hitscan = TRUE
+	range = 255
+	damage = 6
+	tracer_type = /obj/effect/projectile/tracer/solar
+	muzzle_type = /obj/effect/projectile/muzzle/solar
+	impact_type = /obj/effect/projectile/impact/solar
+	impact_effect_type = /obj/effect/temp_visual/impact_effect/yellow_laser
+	hitscan_light_color_override = LIGHT_COLOR_FIRE
+	impact_light_color_override = LIGHT_COLOR_FIRE
+	var/damage_cap = 75
+
+/obj/projectile/beam/laser/accelerator/reduce_range()
+	..()
+	damage = min(damage + 7, damage_cap)
+>>>>>>> 5f82780ff (Accelerlator lasers are now orange/yellow (#13384))
 
 /obj/item/gun/energy/laser/lasrifle
 	name = "laser rifle"
