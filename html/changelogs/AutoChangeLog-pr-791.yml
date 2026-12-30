@@ -1,4 +1,0 @@
-author: "HIDgamer"
-delete-after: True
-changes:
-  - bugfix: "hard delete flaky test failure"
