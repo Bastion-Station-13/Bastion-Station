@@ -37,8 +37,12 @@
 
 	mutanteyes = /obj/item/organ/internal/eyes/lizard
 	// Lizards are coldblooded and can stand a greater temperature range than humans
+<<<<<<< HEAD
 	bodytemp_normal = (BODYTEMP_NORMAL - 7.5)
 	bodytemp_heat_damage_limit = BODYTEMP_HEAT_LAVALAND_SAFE + 5 KELVIN // This puts lizards 10 above lavaland max heat for ash lizards.
+=======
+	bodytemp_heat_damage_limit = BODYTEMP_HEAT_DAMAGE_LIMIT + 33
+>>>>>>> e9e195ca0 (Lizards get hungry slower and handle more heat (#13439))
 	bodytemp_cold_damage_limit = (BODYTEMP_COLD_DAMAGE_LIMIT - 10)
 
 	bodypart_overrides = list(
