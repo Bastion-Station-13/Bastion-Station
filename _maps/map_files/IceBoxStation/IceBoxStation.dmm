@@ -14697,13 +14697,10 @@
 /area/station/security/range)
 "eqU" = (
 /obj/machinery/light/small/directional/east,
-<<<<<<< HEAD
 /obj/structure/chair/comfy/brown/ntr{
 	dir = 8
 	},
-=======
 /obj/item/reagent_containers/cup/fish_feed,
->>>>>>> 3c2bdfb6 (Fish update part 2 (#12888))
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/nt_rep)
 "eqV" = (
