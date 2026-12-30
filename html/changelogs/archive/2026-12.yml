@@ -504,3 +504,98 @@
       and blood follow the body shape too. Report anything that looks off on digitigrade
       legs
   - image: Digitigrade characters now get female shaping on their jumpsuits
+2026-12-28:
+  Absolucy, mc-oofert:
+  - code_imp: slightly cleans up dance machine code
+  - bugfix: disco dances are less comparable to having a seizure
+  - qol: disco dances are now synchronized
+  EnterTheJake:
+  - bugfix: Hostile mobs no longer try to attack lightning and supermatter bolts that
+      shock them.
+  - bugfix: Atmos thermal goggles and the advanced T-ray scanner's thermal mode now
+      show floor temperatures again.
+  - bugfix: Blind cultists now see their own message when using the stun spell.
+  - balance: Roundstart nuclear operatives are slightly more common.
+  - bugfix: Bola victims now get their own warning message when they're ensnared.
+  - bugfix: People nearby can now see when a cult bola ensnares someone who picked
+      it up.
+  - balance: Electrolyzers now spawn with a cell.
+  - bugfix: Getting flashed now shows you who did it, and people nearby can see it.
+  - code_imp: Deleted antag teams now clear themselves from their objectives.
+  - rscadd: Thermal pistols can be reloaded by spinning them while wearing a holster.
+  - balance: Thermal pistol rounds deal 20 damage, up from 18.
+  - balance: Thermal pistols have a tighter dual wield spread.
+  LettuceGuardian:
+  - image: Cleans up the alt sec MOD mob sprites.
+  Longestarmlonglaw:
+  - qol: updates combat information on guns.
+  - bugfix: 'fixed combat information not properly displaying stats on some guns like
+      microfusions and disablers
+
+      :cl: Longestarmlonglaw'
+  - bugfix: Tactical tutels can reload shotguns with empty shells in them... like
+      a fired  DB shotguns
+  - qol: They also repeat their do-after when reloading like shotgun boxes. (This
+      is for consistency)
+  - bugfix: fixed bolas not working
+  - bugfix: 'Marksman revolver can now fire coins
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  - qol: 'Added autocrafting.
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  - bugfix: 'Advanced DNA injectors can be made now
+
+      :cl: Longestarmlonglaw
+
+      ## Pre-Merge Checklist
+
+      - [x] You tested this on a local server.
+
+      - [x] This code did not runtime during testing.
+
+      - [x] You documented all of your changes.'
+  - bugfix: Fixed getting pressure warnings when you are immune to it from being fully
+      augmented to be consistent with other forms of pressure immunity.
+  - qol: shotgun boxes now keep loading one shell at a time until the gun is full
+      or the box is empty. Less spamclicking yay!
+  - bugfix: shotgun shell boxes can now load guns that still have spent shells inside,
+      such as double-barreled shotguns.
+  - bugfix: Checking a gun's or magazine's ammo info no longer shuffles its rounds
+      or rotates it's cylinder.
+  - bugfix: Spent shells that fire multiple pellets no longer look unused.
+  - bugfix: Toggling internals no longer pulls down your welding gas mask.
+  V2LenKagamine:
+  - qol: Free golems now move faster
+  - qol: Free golems now can expand their power range with the blueprints to new rooms.
+  - qol: The wumpa now starts silent.
+  - code_imp: The golem blueprints check if the person is a free golem[job] or nuke
+      immune, because that means they're probably an admin.
+  - code_imp: Create Area proc now accepts the type of area it should be making as
+      an input, defaulting to just /area
+  - code_imp: Slime-person cooldowns now use `SECONDS` proc so you don't have to convert
+      deci-seconds.
+  - balance: Sepia slime-people cooldown for major from 90 seconds to 120.
+  - balance: Sepia Timestop reaction duration 14 seconds -> 7 seconds.
+  - balance: Sepia-Chilled extract timestop 30 Seconds -> 9 Seconds
+  byondsucks, EnterTheJake:
+  - balance: Unreadied players now count as 1/2 of a ready player when the storyteller
+      picks roundstart antagonists (bumped from 1/3rd previously)
+  notghosti:
+  - bugfix: Fixed typo in borer inhabit host abliity
