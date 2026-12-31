@@ -1,0 +1,4 @@
+author: "JupiterJaeden"
+delete-after: True
+changes:
+  - qol: "You can now open storage containers with right click normally while holding the forensic scanner."
