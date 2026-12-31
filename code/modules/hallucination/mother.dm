@@ -30,7 +30,7 @@
 	mother.AddComponent(/datum/component/leash, owner = hallucinator, distance = get_dist(hallucinator, mother)) //basically makes mother follow them
 
 	var/list/scold_lines = list()
-	for(var/replacement_id in replacemenmt_IDs)
+	for(var/replacement_id in replacement_IDs)
 		scold_lines += pick_list_replacements(replacement_file, replacement_id)
 
 	if(point_and_name)
