@@ -13,6 +13,13 @@
 	throw_speed = 3
 	throw_range = 7
 	item_flags = NOBLUDGEON
+<<<<<<< HEAD
+=======
+	slot_flags = ITEM_SLOT_BELT
+	///are we allowed to place another sign/thing when there is already one here?
+	var/ignore_other_signs = FALSE
+	/// List of all signs that we own.
+>>>>>>> 42ae98d78 (stops/fixes unlimited creation of holosigns/holofans (#13423))
 	var/list/signs
 	var/max_signs = 10
 	var/creation_time = 0 //time to create a holosign in deciseconds.
@@ -33,9 +40,7 @@
 
 /obj/item/holosign_creator/examine(mob/user)
 	. = ..()
-	if(!signs)
-		return
-	. += span_notice("It is currently maintaining <b>[length(signs)]/[max_signs]</b> projections.")
+	. += span_notice("It is currently maintaining <b>[LAZYLEN(signs)/max_signs]</b> projections.")
 
 /obj/item/holosign_creator/emp_act(severity)
 	. = ..()
@@ -53,8 +58,14 @@
 			if(our_barrier.openable)
 				our_barrier.open(user)
 				return ITEM_INTERACT_SUCCESS
+<<<<<<< HEAD
 			else
 				qdel(our_barrier)
+=======
+			if(interacting_with in signs)
+				LAZYREMOVE(signs, interacting_with)
+				qdel(interacting_with)
+>>>>>>> 42ae98d78 (stops/fixes unlimited creation of holosigns/holofans (#13423))
 				return ITEM_INTERACT_SUCCESS
 
 	var/turf/target_turf = get_turf(interacting_with)
@@ -85,6 +96,13 @@
 			return ITEM_INTERACT_BLOCKING
 
 	target_holosign = create_holosign(interacting_with, user)
+<<<<<<< HEAD
+=======
+	LAZYADD(signs, target_holosign)
+	var/obj/structure/holosign/new_sign = target_holosign
+	if(istype(new_sign))
+		new_sign.projector = src
+>>>>>>> 42ae98d78 (stops/fixes unlimited creation of holosigns/holofans (#13423))
 	return ITEM_INTERACT_SUCCESS
 
 /obj/item/holosign_creator/interact_with_atom_secondary(atom/interacting_with, mob/living/user, list/modifiers)
@@ -93,9 +111,19 @@
 
 	var/turf/target_turf = get_turf(interacting_with)
 	var/obj/structure/holosign/target_holosign = locate(holosign_type) in target_turf
+<<<<<<< HEAD
 	if(target_holosign)
 		qdel(target_holosign)
 	return ITEM_INTERACT_SUCCESS
+=======
+	if(target_holosign && (target_holosign in signs))
+		LAZYREMOVE(signs, interacting_with)
+		qdel(target_holosign)
+		return ITEM_INTERACT_SUCCESS
+	if(target_holosign)
+		balloon_alert(user, "[src] does not own hologram!")
+	return NONE
+>>>>>>> 42ae98d78 (stops/fixes unlimited creation of holosigns/holofans (#13423))
 
 /obj/item/holosign_creator/attack(mob/living/carbon/human/M, mob/user)
 	return
@@ -108,6 +136,7 @@
 	return new_holosign
 
 /obj/item/holosign_creator/attack_self(mob/user)
+<<<<<<< HEAD
 	if(LAZYLEN(signs))
 		for(var/obj/structure/holosign/hologram as anything in signs)
 			qdel(hologram)
@@ -118,6 +147,16 @@
 	if(LAZYLEN(signs))
 		for(var/obj/structure/holosign/hologram as anything in signs)
 			qdel(hologram)
+=======
+	if(!LAZYLEN(signs))
+		return
+	QDEL_LAZYLIST(signs)
+	balloon_alert(user, "holograms cleared")
+
+/obj/item/holosign_creator/Destroy()
+	. = ..()
+	QDEL_LAZYLIST(signs)
+>>>>>>> 42ae98d78 (stops/fixes unlimited creation of holosigns/holofans (#13423))
 
 /obj/item/holosign_creator/janibarrier
 	name = "custodial holobarrier projector"
