@@ -723,13 +723,7 @@
 	icon = 'icons/obj/clothing/donator/suits.dmi'
 	worn_icon = 'icons/mob/clothing/donator/suit.dmi'
 	icon_state = "chernocoat"
-<<<<<<< HEAD
-	body_parts_covered = CHEST|GROIN|ARMS
-
-=======
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
-	cold_protection = CHEST|GROIN|ARMS
->>>>>>> 5a41cc24 (ensure clothes cover what their sprites imply they cover (#12915))
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 
 // Donation reward for GoldenAlpharex

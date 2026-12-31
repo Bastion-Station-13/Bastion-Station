@@ -248,13 +248,7 @@
 	desc = "In stark contrast to the undersuit, this large and armored coat is as white as snow, perfect for the bloodstains."
 	icon_state = "soldier"
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
-<<<<<<< HEAD
-	body_parts_covered = CHEST|GROIN|ARMS
-
-=======
 	body_parts_covered = CHEST|GROIN|LEGS|ARMS
-	cold_protection = CHEST|GROIN|ARMS
->>>>>>> 5a41cc24 (ensure clothes cover what their sprites imply they cover (#12915))
 	min_cold_protection_temperature = FIRE_SUIT_MIN_TEMP_PROTECT
 	armor_type = /datum/armor/suit_gautumn
 

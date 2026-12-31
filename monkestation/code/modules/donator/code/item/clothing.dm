@@ -334,13 +334,7 @@
 	worn_icon = 'monkestation/code/modules/donator/icons/mob/clothing.dmi'
 	icon_state = "org_thirteen"
 	inhand_icon_state = null
-<<<<<<< HEAD
-	body_parts_covered = CHEST|ARMS
-
-=======
 	body_parts_covered = CHEST|GROIN|ARMS
-	cold_protection = CHEST|ARMS
->>>>>>> 5a41cc24 (ensure clothes cover what their sprites imply they cover (#12915))
 	allowed = list()
 	armor_type = /datum/armor/hooded_wintercoat
 	hoodtype = /obj/item/clothing/head/hooded/org_thirteen
