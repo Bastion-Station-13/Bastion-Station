@@ -1490,6 +1490,30 @@
 /obj/machinery/light/directional/north,
 /turf/open/floor/carpet/red,
 /area/ruin/space/has_grav/syndicate_depot/control_room)
+<<<<<<< HEAD
+=======
+"pQ" = (
+/obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
+/obj/structure/table/reinforced/plastitaniumglass,
+/obj/item/paper/crumpled{
+	default_raw_text = "HEY. LISTEN. THE RESEARCH SHIT IS A PRIVELEGE. BEHAVE. ASK COMMAND IF YOU AREN'T SURE WHAT'S OKAY AND WHAT'S NOT OR IT WILL BE TAKEN AWAY AGAIN.";
+	color = "#ff5050";
+	name = "exceptionally important note";
+	desc = "It's red because you really oughta read it.";
+	pixel_x = -5;
+	pixel_y = 6
+	},
+/obj/item/machining_intermediates/universalcircuit{
+	pixel_x = 3;
+	pixel_y = -8
+	},
+/obj/item/disk/plantgene/syndicate{
+	pixel_x = 6;
+	pixel_y = 2
+	},
+/turf/open/floor/iron/dark/smooth_large,
+/area/ruin/space/has_grav/syndicate_depot/manufacturing)
+>>>>>>> 385f17ec (gives syndicate plant data disk to Depot & Lavaland Listening Post (#13390))
 "pT" = (
 /obj/machinery/vending/boozeomat/syndicate_access,
 /obj/machinery/light/small/directional/south,
