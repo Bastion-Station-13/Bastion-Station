@@ -15,6 +15,7 @@
 	equip_sound = 'sound/items/equip/toolbelt_equip.ogg'
 	w_class = WEIGHT_CLASS_NORMAL
 	var/content_overlays = FALSE //If this is true, the belt will gain overlays based on what it's holding
+	storage_type = /datum/storage/belt
 
 /obj/item/storage/belt/suicide_act(mob/living/carbon/user)
 	user.visible_message(span_suicide("[user] begins belting [user.p_them()]self with \the [src]! It looks like [user.p_theyre()] trying to commit suicide!"))
@@ -441,6 +442,7 @@
 /obj/item/storage/belt/security/webbing/Initialize(mapload)
 	. = ..()
 	atom_storage.max_slots = 6
+	atom_storage.max_total_storage = 15
 
 /obj/item/storage/belt/mining
 	name = "explorer's webbing"
@@ -449,6 +451,7 @@
 	inhand_icon_state = "explorer1"
 	worn_icon_state = "explorer1"
 	w_class = WEIGHT_CLASS_BULKY
+	storage_type = /datum/storage
 
 /obj/item/storage/belt/mining/Initialize(mapload)
 	. = ..()
@@ -921,6 +924,7 @@
 	worn_icon_state = "sheath"
 	w_class = WEIGHT_CLASS_BULKY
 	interaction_flags_click = parent_type::interaction_flags_click | NEED_DEXTERITY | NEED_HANDS
+	storage_type = /datum/storage
 
 /obj/item/storage/belt/sabre/Initialize(mapload)
 	. = ..()

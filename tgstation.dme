@@ -2056,6 +2056,7 @@
 #include "code\datums\storage\storage_interface.dm"
 #include "code\datums\storage\subtypes\bag_of_holding.dm"
 #include "code\datums\storage\subtypes\bags.dm"
+#include "code\datums\storage\subtypes\belts.dm"
 #include "code\datums\storage\subtypes\cards.dm"
 #include "code\datums\storage\subtypes\cyborg.dm"
 #include "code\datums\storage\subtypes\fish_case.dm"
