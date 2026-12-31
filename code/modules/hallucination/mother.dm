@@ -5,7 +5,7 @@
 	/// What file to pull things to say from
 	var/replacement_file = MOTHER_FILE
 	/// IDs for replacement. This is the order the replaced lines are said in, too.
-	var/replacemenmt_IDs = list("do_something", "be_upset", "get_reprimanded")
+	var/replacement_IDs = list("do_something", "be_upset", "get_reprimanded")
 	/// What they wear
 	var/datum/outfit = /datum/outfit/yourmother
 	/// If the person being hallucinated will point at and say the name of the hallucinator
@@ -111,7 +111,7 @@
 ///Honk Honk
 /datum/hallucination/your_mother/your_clowner
 	replacement_file = CLOWN_FILE
-	replacemenmt_IDs = list("bad_punchline", "bad_joke", "honk")
+	replacement_IDs = list("bad_joke", "bad_punchline", "honk")
 	outfit = /datum/outfit/job/clown
 	point_and_name = FALSE
 	our_name = "Clown"
