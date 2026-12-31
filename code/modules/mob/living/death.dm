@@ -75,6 +75,14 @@
 	ghostize()
 	QDEL_IN(src, DUST_ANIMATION_TIME) // since this is sometimes called in the middle of movement, allow half a second for movement to finish, ghosting to happen and animation to play. Looks much nicer and doesn't cause multiple runtimes.
 
+/// Kills and deletes the mob without leaving any remains, only what it was wearing or carrying.
+/mob/living/proc/be_eaten()
+	investigate_log("has been eaten.", INVESTIGATE_DEATHS)
+	unequip_everything()
+	death(TRUE)
+	ghostize()
+	qdel(src)
+
 /// Animates turning into dust.
 /// Does not delete src afterwards, BUT it will become invisible (and grey), so ensure you handle that yourself
 /atom/movable/proc/dust_animation(atom/anim_loc = src.loc)
