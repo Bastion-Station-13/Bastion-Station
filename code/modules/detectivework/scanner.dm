@@ -104,6 +104,12 @@
 	safe_scan(user, interacting_with)
 	return ITEM_INTERACT_SUCCESS
 
+/obj/item/detective_scanner/interact_with_atom_secondary(atom/interacting_with, mob/living/user, list/modifiers)
+	if(istype(interacting_with, /obj/item/storage) || SHOULD_SKIP_INTERACTION(interacting_with, src, user))
+		return NONE
+	safe_scan(user, interacting_with)
+	return ITEM_INTERACT_SUCCESS
+
 /obj/item/detective_scanner/ranged_interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
 	safe_scan(user, interacting_with)
 	return ITEM_INTERACT_SUCCESS
