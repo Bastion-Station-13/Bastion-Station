@@ -1,0 +1,7 @@
+author: "HIDgamer"
+delete-after: True
+changes:
+  - admin: "Full ticket text, asay and mentorhelps can be relayed to Discord"
+  - admin: "Discord chat can be relayed to asay"
+  - bugfix: "Closing tickets from Discord works"
+  - server: "New CHANNEL_AHELP_LOG, CHANNEL_ASAY_LOG and DISCORD_ config options"
