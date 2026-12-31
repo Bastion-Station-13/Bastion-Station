@@ -173,6 +173,7 @@
 #include "language_transfer.dm"
 #include "leash.dm"
 #include "lesserform.dm"
+#include "light_source_owner.dm"
 #include "limbsanity.dm"
 #include "load_map_security.dm"
 #include "loadout_duplicates.dm"
