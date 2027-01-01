@@ -159,19 +159,19 @@ End Monkestation Removal*/
 	crate_name = "Strong-Arm implant crate"
 
 /datum/supply_pack/medical/dumpstercorpse
-    name = "Morgue Dumpster"
-    desc = "Why does it smell so bad...."
-    cost = CARGO_CRATE_VALUE * 3
-    contains = list(/mob/living/carbon/human)
-    crate_name = "putrid dumpster"
-    crate_type = /obj/structure/closet/crate/trashcart
+	name = "Morgue Dumpster"
+	desc = "Why does it smell so bad...."
+	cost = CARGO_CRATE_VALUE * 3
+	contains = list(/mob/living/carbon/human)
+	crate_name = "putrid dumpster"
+	crate_type = /obj/structure/closet/crate/trashcart
 
 /datum/supply_pack/medical/dumpstercorpse/fill(obj/container)
-    var/mob/living/carbon/human/corpse = new(container)
+	var/mob/living/carbon/human/corpse = new(container)
 
-    var/species_type = GLOB.species_list[pick(get_selectable_species())]
-    if(species_type)
-        corpse.set_species(species_type)
-    corpse.death()
-    if(admin_spawned)
-        corpse.flags_1 |= ADMIN_SPAWNED_1
+	var/species_type = GLOB.species_list[pick(get_selectable_species())]
+	if(species_type)
+		corpse.set_species(species_type)
+	corpse.death()
+	if(admin_spawned)
+		corpse.flags_1 |= ADMIN_SPAWNED_1
