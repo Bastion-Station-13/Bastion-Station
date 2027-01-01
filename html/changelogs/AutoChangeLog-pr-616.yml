@@ -1,4 +1,0 @@
-author: "JupiterJaeden"
-delete-after: True
-changes:
-  - config: "Changes the default welcome sound for new players joining on the arrivals shuttle to the generic 'welcome to the station crew, enjoy your stay' line instead of the 'welcome to monkestation' duke nukem line."

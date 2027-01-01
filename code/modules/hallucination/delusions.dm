@@ -276,3 +276,9 @@
 	delusion_name = "Mind Gate"
 	duration = 60 SECONDS
 	affects_us = TRUE
+
+/datum/hallucination/delusion/preset/clown
+	delusion_icon_file = 'icons/mob/simple/clown_mobs.dmi'
+	delusion_icon_state = "clown"
+	delusion_name = "Clown"
+	affects_others = TRUE

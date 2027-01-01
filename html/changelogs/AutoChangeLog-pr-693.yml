@@ -1,0 +1,5 @@
+author: "Mantlecrawler"
+delete-after: True
+changes:
+  - rscadd: "Bananadine, a new chemical that can be found in banana peels when grinded"
+  - rscadd: "A bunch of new clown themed hallucinations"
