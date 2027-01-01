@@ -1,4 +1,0 @@
-author: "EnterTheJake"
-delete-after: True
-changes:
-  - bugfix: "Masks no longer shift out of place or lag behind when a lizard turns."
