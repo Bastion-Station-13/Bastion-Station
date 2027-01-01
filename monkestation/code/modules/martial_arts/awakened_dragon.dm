@@ -41,8 +41,10 @@
 		return FALSE
 	return TRUE
 
-/datum/martial_art/the_sleeping_carp/awakened_dragon/teach(mob/living/carbon/human/target, make_temporary)
+/datum/martial_art/the_sleeping_carp/awakened_dragon/activate_style(mob/living/carbon/human/target)
 	. = ..()
+	if(!ishuman(target))
+		return
 	target.physiology.stamina_mod *= 0.7
 	if(title && findtext_char(target.real_name, title) == 1)
 		return
@@ -55,10 +57,11 @@
 	titled_name = "[title] [original_name]"
 	target.fully_replace_character_name(original_name, titled_name)
 
-/datum/martial_art/the_sleeping_carp/awakened_dragon/remove(mob/living/carbon/human/target)
-	. = ..()
-	target.physiology.stamina_mod /= 0.7
-	target.fully_replace_character_name(titled_name, original_name)
+/datum/martial_art/the_sleeping_carp/awakened_dragon/deactivate_style(mob/living/carbon/human/target)
+	if(ishuman(target))
+		target.physiology.stamina_mod /= 0.7
+		target.fully_replace_character_name(titled_name, original_name)
+	return ..()
 
 /datum/martial_art/the_sleeping_carp/awakened_dragon/strongPunch(mob/living/attacker, mob/living/defender, set_damage)
 	damage = 55

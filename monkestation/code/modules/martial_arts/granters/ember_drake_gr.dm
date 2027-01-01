@@ -66,8 +66,7 @@
 	for(var/mob/living/carbon/human/student in get_step(success_rune, NORTH))
 		if(!can_be_taught(student))
 			continue
-		var/datum/martial_art/ember_drake/style = new
-		if(!style.teach(student))
+		if(!student.mind.AddComponent(/datum/component/mindbound_martial_arts, /datum/martial_art/ember_drake))
 			continue
 		to_chat(student, span_sciradio("The elders' hands guide yours through every hunt of the Ember Drake, until your body remembers on its own. \
 		Check the combos you are now able to perform using the Recall Teachings verb in the Ember Drake tab."))
@@ -79,6 +78,6 @@
 /datum/ash_ritual/rite_of_the_elder/proc/can_be_taught(mob/living/carbon/human/student)
 	if(student.stat == DEAD || !student.mind || !islizard(student))
 		return FALSE
-	if(student.mind.has_martialart(MARTIALART_EMBERDRAKE))
+	if((locate(/datum/martial_art/ember_drake) in student.martial_arts))
 		return FALSE
 	return ember_drake_age_ready(student)
