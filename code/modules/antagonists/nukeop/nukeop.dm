@@ -63,11 +63,11 @@
 		move_to_spawnpoint()
 		// grant extra TC for the people who start in the nukie base ie. not the lone op
 		var/extra_tc = CEILING(GLOB.joined_player_list.len/5, 5)
-		var/datum/component/uplink/uplink = owner.find_syndicate_uplink()
+		var/datum/component/uplink/uplink = owner.find_syndicate_uplink(preferred_flag = UPLINK_ALL_SYNDIE_OPS)
 		if (uplink)
 			uplink.add_telecrystals(extra_tc)
 
-	var/datum/component/uplink/uplink = owner.find_syndicate_uplink()
+	var/datum/component/uplink/uplink = owner.find_syndicate_uplink(preferred_flag = UPLINK_ALL_SYNDIE_OPS)
 	if(uplink)
 		var/datum/team/nuclear/nuke_team = get_team()
 		if(!nuke_team.team_discounts)
@@ -104,7 +104,7 @@
 /datum/antagonist/nukeop/proc/assign_nuke()
 	if(nuke_team && !nuke_team.tracked_nuke)
 		nuke_team.memorized_code = random_nukecode()
-		var/obj/machinery/nuclearbomb/syndicate/nuke = locate() in SSmachines.get_machines_by_type(/obj/machinery/nuclearbomb/syndicate)
+		var/obj/machinery/nuclearbomb/syndicate/nuke = locate() in SSmachines.get_machines_by_type_and_subtypes(/obj/machinery/nuclearbomb/syndicate)
 		if(nuke)
 			nuke_team.tracked_nuke = nuke
 			if(nuke.r_code == NUKE_CODE_UNSET)
@@ -257,7 +257,7 @@
 	suit_store = /obj/item/tank/jetpack/oxygen
 
 /datum/outfit/nuclear_operative_elite/post_equip(mob/living/carbon/human/H, visualsOnly)
-	var/obj/item/shield/energy/shield = locate() in H.held_items
+	var/obj/item/shield/energy/shield = H.is_holding_item_of_type(__IMPLIED_TYPE__)
 	shield.icon_state = "[shield.base_icon_state]1"
 	H.update_held_items()
 
@@ -319,7 +319,7 @@
 
 /datum/antagonist/nukeop/leader/proc/ask_name()
 	var/randomname = pick(GLOB.last_names)
-	var/newname = tgui_input_text(owner.current, "You are the nuclear operative [title]. Please choose a last name for your family.", "Name change", randomname, MAX_NAME_LEN)
+	var/newname = tgui_input_text(owner.current, "You are the nuclear operative [title]. Please choose a last name for your family.", "Name change", randomname, MAX_NAME_LEN, encode = FALSE)
 	if (!newname)
 		newname = randomname
 	else
@@ -533,15 +533,15 @@ their person at all times.
 			parts += "<B>[syndicate_name] operatives have destroyed [station_name()]!</B>"
 		if(NUKE_RESULT_NOSURVIVORS)
 			parts += "<span class='neutraltext big'>Total Annihilation!</span>"
-			parts += "<B>[syndicate_name] operatives destroyed [station_name()] but did not leave the area in time and got caught in the explosion.</B> Next time, don't lose the disk!"
+			parts += "<B>[syndicate_name] operatives destroyed [station_name()] but did not leave the area in time and got caught in the explosion.</B> Next time, leave before it goes off!"
 		if(NUKE_RESULT_WRONG_STATION)
 			parts += "<span class='redtext big'>Crew Minor Victory!</span>"
 			parts += "<B>[syndicate_name] operatives secured the authentication disk but blew up something that wasn't [station_name()].</B> Next time, don't do that!"
 		if(NUKE_RESULT_WRONG_STATION_DEAD)
-			parts += "<span class='redtext big'>[syndicate_name] operatives have earned Darwin Award!</span>"
+			parts += "<span class='redtext big'>[syndicate_name] operatives have earned a Darwin Award!</span>"
 			parts += "<B>[syndicate_name] operatives blew up something that wasn't [station_name()] and got caught in the explosion.</B> Next time, don't do that!"
 		if(NUKE_RESULT_HIJACK_DISK)
-			parts += "<span class='greentext big'>Syndicate Miniscule Victory!</span>"
+			parts += "<span class='greentext big'>Syndicate Minuscule Victory!</span>"
 			parts += "<B>[syndicate_name] operatives failed to destroy [station_name()], but they managed to secure the disk and hijack the emergency shuttle, causing it to land on the syndicate base. Good job?</B>"
 		if(NUKE_RESULT_HIJACK_NO_DISK)
 			parts += "<span class='greentext big'>Syndicate Insignificant Victory!</span>"

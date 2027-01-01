@@ -76,4 +76,5 @@ GAME_VERB(/client, mentorhelp, "Mentorhelp", "Mentor")
 	var/datum/request/request = GLOB.mentor_requests.requests[ckey][length(GLOB.mentor_requests.requests[ckey])]
 	if(request)
 		SSplexora.mticket_new(request)
+		send2mentorchat("Mentorhelp #[request.id] | [key]: [message]\nReply with: mhelp [request.id] your answer")
 	return

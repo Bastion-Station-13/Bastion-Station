@@ -10,6 +10,7 @@
 	always_unpowered = FALSE
 	// Loading the same shuttle map at a different time will produce distinct area instances.
 	area_flags = NONE
+	area_flags_mapping = NONE
 	icon = 'icons/area/areas_station.dmi'
 	icon_state = "shuttle"
 	flags_1 = CAN_BE_DIRTY_1
@@ -30,6 +31,7 @@
 
 /area/shuttle/custom
 	requires_power = TRUE
+	area_flags = parent_type::area_flags | ALWAYS_VALID_BLOODSUCKER_LAIR
 
 ////////////////////////////Multi-area shuttles////////////////////////////
 
@@ -75,13 +77,20 @@
 
 /area/shuttle/hunter
 	name = "Hunter Shuttle"
-	static_lighting = FALSE
-	base_lighting_alpha = 255
+	requires_power = TRUE
+	area_limited_icon_smoothing = /area/shuttle/hunter
 
 /area/shuttle/hunter/russian
-	name = "Russian Cargo Hauler"
-	requires_power = TRUE
-	static_lighting = TRUE
+	name = "Russian Cargo Runner"
+
+/area/shuttle/hunter/spacepol
+	name = "Spacepol Cutter"
+
+/area/shuttle/hunter/bounty
+	name = "Bounty Hunter Frigate"
+
+/area/shuttle/hunter/psyker
+	name = "Psyker Ship"
 
 ////////////////////////////White Ship////////////////////////////
 
@@ -121,14 +130,15 @@
 
 /area/shuttle/arrival
 	name = "Arrival Shuttle"
-	area_flags = UNIQUE_AREA// SSjob refers to this area for latejoiners
+	area_flags = NONE // SSjob refers to this area for latejoiners
+	area_flags_mapping = UNIQUE_AREA
 
 
 /area/shuttle/arrival/on_joining_game(mob/living/boarder)
 	if(SSshuttle.arrivals?.mode == SHUTTLE_CALL)
 		var/atom/movable/screen/splash/Spl = new(null, null, boarder.client, TRUE)
 		Spl.Fade(TRUE)
-		boarder.playsound_local(get_turf(boarder), 'sound/announcer/duke/welcome/welcome2.ogg', 50) //MONKESTATION EDIT
+		boarder.playsound_local(get_turf(boarder), 'sound/announcer/default/welcome.ogg', 50)
 	boarder.update_parallax_teleport()
 
 
@@ -165,9 +175,11 @@
 /area/shuttle/escape
 	name = "Emergency Shuttle"
 	area_flags = BLOBS_ALLOWED
+	area_flags_mapping = NONE
 	area_limited_icon_smoothing = /area/shuttle/escape
 	flags_1 = CAN_BE_DIRTY_1
 	area_flags = CULT_PERMITTED
+	area_flags_mapping = NONE
 
 /area/shuttle/escape/backup
 	name = "Backup Emergency Shuttle"
