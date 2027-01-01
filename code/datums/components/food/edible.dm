@@ -660,15 +660,15 @@ Behavior that's still missing from this component that original food items had t
 	// monkestation start: food buffs
 	if(food_buffs && ishuman(eater))
 		var/mob/living/carbon/consumer = eater
-		var/food_quality
-		if(isitem(parent))
-			var/obj/item/parent_item = parent
-			food_quality = parent_item.food_quality
+		//var/food_quality
+		//if(isitem(parent))
+		//	var/obj/item/parent_item = parent
+		//	food_quality = parent_item.food_quality
 		if(consumer.applied_food_buffs < consumer.max_food_buffs)
-			eater.apply_status_effect(food_buffs, food_quality)
+			eater.apply_status_effect(food_buffs, 1) //quality hardcoded to 1
 			consumer.applied_food_buffs++
 		else if(food_buffs in consumer.status_effects)
-			eater.apply_status_effect(food_buffs, food_quality)
+			eater.apply_status_effect(food_buffs, 1) //quality hardcoded to 1
 	// monkestation end
 
 	to_chat(feeder, span_warning("There is nothing left of [parent], oh no!"))

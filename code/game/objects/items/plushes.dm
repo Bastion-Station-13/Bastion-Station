@@ -1076,10 +1076,10 @@
 
 	if(golden)
 		has_fried = FALSE
-		new_rice.food_quality = 100 // masterchef
+	//	new_rice.food_quality = 100 // masterchef
 	else
 		has_fried = TRUE
-		new_rice.food_quality = 20 // medicorechef
+	//	new_rice.food_quality = 20 // medicorechef
 	target_reagents.remove_reagent(/datum/reagent/consumable/rice, 30)
 	playsound(get_turf(new_rice), 'sound/effects/kero.ogg', 75, frequency = 0.5)
 	user.do_attack_animation(interacting_with)

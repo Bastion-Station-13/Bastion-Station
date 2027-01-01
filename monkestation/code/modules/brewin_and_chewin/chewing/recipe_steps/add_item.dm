@@ -57,8 +57,9 @@
 //passes it along.
 //May need "Balancing" with var/inherited_quality_modifier
 /datum/chewin_cooking/recipe_step/add_item/calculate_quality(obj/added_item, datum/chewin_cooking/recipe_tracker/tracker)
-	var/raw_quality = added_item?:food_quality * inherited_quality_modifier
-	return clamp_quality(raw_quality)
+//	var/raw_quality = added_item?:food_quality * inherited_quality_modifier
+//	return clamp_quality(raw_quality)
+	return 1 //quality hardcoded to 1
 
 /datum/chewin_cooking/recipe_step/add_item/follow_step(obj/added_item, datum/chewin_cooking/recipe_tracker/tracker)
 	#ifdef CHEWIN_DEBUG

@@ -760,7 +760,7 @@ Food quality is calculated based on the steps taken.
 			QDEL_LIST(container.contents)
 			container.contents = list()
 
-			var/reagent_quality = calculate_reagent_quality(pointer)
+		//	var/reagent_quality = calculate_reagent_quality(pointer)
 
 			//Produce Item descriptions based on the steps taken
 			var/cooking_description_modifier = ""
@@ -784,18 +784,18 @@ Food quality is calculated based on the steps taken.
 				#endif
 				slurry.trans_to(new_item.reagents, amount=slurry.total_volume)
 
-				new_item?:food_quality = pointer.tracked_quality + reagent_quality
+			//	new_item?:food_quality = pointer.tracked_quality + reagent_quality
 				new_item?:cooking_description_modifier = cooking_description_modifier
 				if(user)
 					ADD_TRAIT(new_item, TRAIT_FOOD_CHEF_MADE, user)
 				if(istype(new_item, /obj/item/food) && food_buff_override)
 					var/obj/item/food/food_item = new_item
 					food_item?:food_buffs = food_buff_override
-
+				/*
 				if(istype(new_item, /obj/item/food))
 					var/obj/item/food/food_type = new_item
 					if(food_type.food_quality < 0)
-						food_type.food_buffs = /datum/status_effect/food/food_poisoning
+						food_type.food_buffs = /datum/status_effect/food/food_poisoning */
 				//TODO: Consider making an item's base components show up in the reagents of the product.
 		else
 			//Purge the contents of the container we no longer need it
