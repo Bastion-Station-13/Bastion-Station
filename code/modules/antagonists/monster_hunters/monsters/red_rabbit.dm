@@ -13,6 +13,7 @@
 	attack_sound = 'sound/effects/magic/demon_attack1.ogg'
 	attack_vis_effect = ATTACK_EFFECT_CLAW
 	speak_emote = list("roars")
+	mob_biotypes = MOB_ORGANIC | MOB_BEAST | MOB_SPECIAL
 
 	armour_penetration = 40
 	melee_damage_upper = 40

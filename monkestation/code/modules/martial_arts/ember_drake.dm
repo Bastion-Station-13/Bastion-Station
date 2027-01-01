@@ -51,7 +51,7 @@
 /datum/martial_art/ember_drake
 	name = "Ember Drake"
 	id = MARTIALART_EMBERDRAKE
-	allow_temp_override = FALSE
+	locked_to_use = TRUE
 	help_verb = /mob/living/carbon/human/proc/ember_drake_help
 	smashes_tables = TRUE
 	display_combos = TRUE
@@ -60,16 +60,14 @@
 	/// world.time of the last time a fauna went for us in melee, so the damage it deals that tick can be cut
 	var/fauna_attack_time = 0
 
-/datum/martial_art/ember_drake/teach(mob/living/holder_living, make_temporary = FALSE)
+/datum/martial_art/ember_drake/activate_style(mob/living/holder_living)
 	. = ..()
-	if(!.)
-		return
 	holder_living.add_traits(ember_traits, REF(src))
 	RegisterSignal(holder_living, COMSIG_ATOM_ATTACK_ANIMAL, PROC_REF(thick_hide_note_attack))
 	RegisterSignal(holder_living, COMSIG_MOB_APPLY_DAMAGE_MODIFIERS, PROC_REF(thick_hide_reduce_damage))
 	RegisterSignal(holder_living, COMSIG_SPECIES_GAIN, PROC_REF(on_species_gain))
 
-/datum/martial_art/ember_drake/on_remove(mob/living/holder_living)
+/datum/martial_art/ember_drake/deactivate_style(mob/living/holder_living)
 	UnregisterSignal(holder_living, list(COMSIG_ATOM_ATTACK_ANIMAL, COMSIG_MOB_APPLY_DAMAGE_MODIFIERS, COMSIG_SPECIES_GAIN))
 	holder_living.remove_traits(ember_traits, REF(src))
 	return ..()
@@ -79,7 +77,7 @@
 	if(istype(new_species, /datum/species/lizard))
 		return
 	to_chat(source, span_warning("The hunts of the Ember Drake slip away. This body was never made to move like that."))
-	remove(source)
+	unlearn(source)
 
 /datum/martial_art/ember_drake/proc/is_fauna(mob/living/target)
 	return istype(target) && (ismining(target) || ismegafauna(target))
@@ -269,7 +267,7 @@
 		span_userdanger("[attacker] slams you down and pins you!"),
 	)
 	defender.Knockdown(scale_stun(setting, defender, PIN_THE_PREY_DURATION))
-	defender.grabbedby(attacker, TRUE)
+	INVOKE_ASYNC(defender, TYPE_PROC_REF(/mob/living, grabbedby), attacker, TRUE)
 	if(attacker.pulling == defender)
 		attacker.setGrabState(GRAB_AGGRESSIVE)
 
