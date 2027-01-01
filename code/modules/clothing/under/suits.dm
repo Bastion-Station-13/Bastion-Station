@@ -144,11 +144,19 @@
 	icon_state = "tuxedo"
 	inhand_icon_state = null
 
+/obj/item/clothing/under/suit/tuxedo/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/adjust_fishing_difficulty, 4) //You aren't going to fish with this are you?
+
 /obj/item/clothing/under/suit/carpskin
 	name = "carpskin suit"
 	desc = "An luxurious suit made with only the finest scales, perfect for conducting dodgy business deals."
 	icon_state = "carpskin_suit"
 	inhand_icon_state = null
+
+/obj/item/clothing/under/suit/carpskin/Initialize(mapload)
+	. = ..()
+	AddComponent(/datum/component/adjust_fishing_difficulty, -4)
 
 /obj/item/clothing/under/suit/butler
 	name = "butler uniform"
@@ -167,20 +175,9 @@
 	worn_icon = 'icons/mob/clothing/under/suits.dmi'
 	icon_state = "starsuit"
 	can_adjust = FALSE
-<<<<<<< HEAD
-=======
 
 /obj/item/clothing/under/suit/sweatervest
 	name = "sweater vest"
 	desc = "The vest is also a sweater! Stylish and comfy."
 	icon_state = "sweatervest"
 	inhand_icon_state = null
-
-/obj/item/clothing/under/suit/tuxedo/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/adjust_fishing_difficulty, 4) //You aren't going to fish with this are you?
-
-/obj/item/clothing/under/suit/carpskin/Initialize(mapload)
-	. = ..()
-	AddComponent(/datum/component/adjust_fishing_difficulty, -4)
->>>>>>> 9ec7a1e73 (Levs hair and clothes (#13321))
