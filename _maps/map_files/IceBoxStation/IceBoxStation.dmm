@@ -686,6 +686,7 @@
 /obj/item/cigbutt,
 /obj/structure/sign/warning/cold_temp/directional/south,
 /obj/structure/sign/warning/gas_mask/directional/north,
+/obj/structure/cable,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
 "amN" = (
@@ -8515,6 +8516,7 @@
 	name = "External Access"
 	},
 /obj/effect/mapping_helpers/airlock/access/all/engineering/external,
+/obj/structure/cable,
 /turf/open/floor/plating,
 /area/station/maintenance/port/fore)
 "cyI" = (
@@ -12596,6 +12598,10 @@
 	},
 /turf/open/floor/carpet/grimey,
 /area/station/hallway/secondary/entry)
+"dHH" = (
+/obj/structure/cable,
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/underground/explored)
 "dHJ" = (
 /obj/structure/cable/multilayer/multiz,
 /obj/effect/turf_decal/stripes/line,
@@ -24841,6 +24847,10 @@
 "hBZ" = (
 /turf/closed/wall/r_wall,
 /area/station/command/heads_quarters/blueshield)
+"hCj" = (
+/obj/machinery/mining_weather_monitor/directional/east,
+/turf/open/floor/iron,
+/area/station/commons/storage/mining)
 "hCn" = (
 /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{
 	dir = 8
@@ -26458,6 +26468,7 @@
 	},
 /obj/machinery/door/airlock/external,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/external,
+/obj/structure/cable,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
 "icY" = (
@@ -28273,6 +28284,11 @@
 /obj/structure/cable/layer3,
 /turf/open/floor/iron,
 /area/mine/laborcamp/security)
+"iGk" = (
+/obj/machinery/power/weather_tower,
+/obj/structure/cable,
+/turf/open/floor/plating/snowed/smoothed/icemoon,
+/area/icemoon/underground/explored)
 "iGp" = (
 /obj/machinery/defibrillator_mount/directional/north,
 /obj/machinery/stasis{
@@ -34897,6 +34913,10 @@
 /obj/effect/landmark/event_spawn,
 /turf/open/floor/wood/large,
 /area/station/command/heads_quarters/hos)
+"kGg" = (
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/station/maintenance/starboard/upper)
 "kGp" = (
 /obj/structure/rack,
 /obj/item/clothing/mask/breath,
@@ -46888,6 +46908,11 @@
 /obj/effect/mapping_helpers/airlock/access/all/security/brig,
 /turf/open/floor/iron/smooth,
 /area/station/security/processing)
+"oma" = (
+/obj/machinery/power/weather_tower,
+/obj/structure/cable,
+/turf/open/floor/plating/snowed/smoothed/icemoon,
+/area/icemoon/surface/outdoors/nospawn)
 "omg" = (
 /obj/effect/spawner/random/clothing/wardrobe_closet_colored,
 /obj/effect/turf_decal/tile/neutral/fourcorners,
@@ -56062,6 +56087,11 @@
 /obj/effect/mapping_helpers/airlock/access/all/engineering/general,
 /turf/open/floor/plating,
 /area/station/maintenance/solars/port/aft)
+"rbe" = (
+/obj/effect/decal/cleanable/dirt,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/station/maintenance/starboard/upper)
 "rbm" = (
 /obj/machinery/camera/directional/east{
 	c_tag = "MiniSat External NorthWest";
@@ -57838,6 +57868,11 @@
 	},
 /turf/open/floor/iron/white,
 /area/station/medical/pharmacy)
+"rEu" = (
+/obj/machinery/power/weather_tower,
+/obj/structure/cable,
+/turf/open/misc/asteroid/snow/icemoon,
+/area/icemoon/surface/outdoors/nospawn)
 "rEx" = (
 /obj/effect/turf_decal/bot_white,
 /turf/open/floor/iron/dark,
@@ -74959,6 +74994,17 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/plating,
 /area/station/ai_monitored/turret_protected/aisat/atmos)
+"wSx" = (
+/obj/machinery/door/airlock/external{
+	name = "External Access"
+	},
+/obj/effect/mapping_helpers/airlock/cyclelink_helper{
+	dir = 1
+	},
+/obj/effect/mapping_helpers/airlock/access/all/engineering/external,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/station/maintenance/port/fore)
 "wSz" = (
 /obj/structure/chair/stool/directional/west,
 /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2,
@@ -77811,6 +77857,7 @@
 	},
 /obj/machinery/door/airlock/external,
 /obj/effect/mapping_helpers/airlock/access/all/engineering/external,
+/obj/structure/cable,
 /turf/open/floor/plating,
 /area/station/maintenance/starboard/upper)
 "xKp" = (
@@ -102222,7 +102269,7 @@ iDt
 scw
 scw
 scw
-scw
+iGk
 mJZ
 iDt
 scw
@@ -167508,7 +167555,7 @@ lvQ
 sUE
 sdc
 mPq
-scw
+wrV
 qau
 iDt
 iDt
@@ -167765,7 +167812,7 @@ rsY
 rsY
 rsY
 scw
-scw
+wrV
 qau
 iDt
 iDt
@@ -168022,7 +168069,7 @@ cCb
 qQt
 scw
 scw
-iDt
+dHH
 nqv
 iDt
 iDt
@@ -168279,7 +168326,7 @@ scw
 scw
 scw
 iDt
-scw
+iGk
 qau
 ijY
 iDt
@@ -223210,9 +223257,9 @@ wNO
 bln
 bln
 bln
-bln
-bln
-sEB
+rEu
+tZf
+tmR
 sEB
 sEB
 mGf
@@ -223469,7 +223516,7 @@ ozo
 bln
 bln
 bln
-bln
+tZf
 sEB
 lJO
 lJO
@@ -223726,11 +223773,11 @@ bln
 bln
 bln
 bln
-bln
-sEB
+tZf
+tmR
 cyH
-hjI
-nbj
+anl
+wSx
 eUf
 xyO
 eUf
@@ -240221,7 +240268,7 @@ jQI
 uLo
 jQI
 rFD
-qQC
+hCj
 pAZ
 bep
 iuv
@@ -246192,7 +246239,7 @@ bln
 bln
 bln
 bln
-bln
+rEu
 tCr
 bln
 bln
@@ -246449,7 +246496,7 @@ bln
 bln
 bln
 bln
-bln
+tZf
 mVm
 bln
 bln
@@ -260516,7 +260563,7 @@ ayo
 omh
 kJc
 ozE
-fTW
+kGg
 dxm
 sHM
 elw
@@ -260773,7 +260820,7 @@ pnj
 omh
 omh
 omh
-dbw
+rbe
 omh
 sHM
 elw
@@ -261801,9 +261848,9 @@ sEB
 sEB
 sEB
 sEB
-sEB
-sEB
-sEB
+tmR
+tmR
+tmR
 sEB
 sEB
 sEB
@@ -262060,7 +262107,7 @@ lSu
 bln
 bln
 bln
-bln
+tZf
 lSu
 lSu
 bln
@@ -262317,7 +262364,7 @@ bln
 bln
 lSu
 bln
-lSu
+oma
 lSu
 bln
 bln

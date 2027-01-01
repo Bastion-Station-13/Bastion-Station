@@ -139,7 +139,6 @@
 		var/atom/movable/screen/splash/Spl = new(null, null, boarder.client, TRUE)
 		Spl.Fade(TRUE)
 		boarder.playsound_local(get_turf(boarder), 'sound/announcer/default/welcome.ogg', 50)
-	boarder.update_parallax_teleport()
 
 
 /area/shuttle/pod_1
