@@ -105,10 +105,6 @@
 
 /obj/structure/ladder/proc/start_travelling(mob/user, going_up)
 	show_initial_fluff_message(user, going_up)
-<<<<<<< HEAD
-	if(do_after(user, travel_time, target = src, interaction_key = DOAFTER_SOURCE_CLIMBING_LADDER))
-		travel(user, going_up)
-=======
 
 	// Our climbers athletics ability
 	var/fitness_level = user.mind?.get_skill_level(/datum/skill/athletics)
@@ -124,10 +120,7 @@
 
 	var/success = do_after(user, final_travel_time, target = src, interaction_key = DOAFTER_SOURCE_CLIMBING_LADDER)
 	if(success)
-		success = travel(user, going_up, grant_exp = TRUE)
-	completion?.Invoke(success)
-	return success
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))
+		travel(user, going_up, grant_exp = TRUE)
 
 /// The message shown when the player starts climbing the ladder
 /obj/structure/ladder/proc/show_initial_fluff_message(mob/user, going_up)
@@ -145,18 +138,12 @@
 		return
 
 	var/turf/target = get_turf(ladder)
-<<<<<<< HEAD
 	user.zMove(target = target, z_move_flags = ZMOVE_CHECK_PULLEDBY|ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED)
-=======
-	. = user.zMove(target = target, z_move_flags = ZMOVE_CHECK_PULLEDBY|ZMOVE_ALLOW_BUCKLED|ZMOVE_INCLUDE_PULLED)
-	if(!.)
-		return FALSE
 
 	if(grant_exp)
 		var/fitness_level = user.mind?.get_skill_level(/datum/skill/athletics)
 		user.mind?.adjust_experience(/datum/skill/athletics, round(ATHLETICS_SKILL_MISC_EXP/(fitness_level || 1), 1)) //get a little experience for our trouble
 
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))
 	if(HAS_TRAIT(user, TRAIT_EXERTION_OVERHEAT))
 		if(iscarbon(user))
 			var/mob/living/carbon/guy = user

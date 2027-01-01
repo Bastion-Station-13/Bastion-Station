@@ -31,8 +31,6 @@
 /obj/item/clothing/gloves/boxing/yellow
 	icon_state = "boxingyellow"
 	greyscale_colors = "#d2a800"
-<<<<<<< HEAD
-=======
 
 /obj/item/clothing/gloves/boxing/golden
 	name = "golden gloves"
@@ -46,4 +44,3 @@
 /obj/item/clothing/gloves/boxing/golden/Initialize(mapload)
 	. = ..()
 	AddElement(/datum/element/skill_reward, /datum/skill/athletics)
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))

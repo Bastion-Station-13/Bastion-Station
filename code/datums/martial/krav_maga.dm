@@ -82,20 +82,12 @@
 	legsweep.Grant(new_holder)
 	lungpunch.Grant(new_holder)
 
-<<<<<<< HEAD
-/datum/martial_art/krav_maga/on_remove(mob/living/owner)
-	to_chat(owner, span_userdanger("You suddenly forget the arts of [name]..."))
-	neckchop.Remove(owner)
-	legsweep.Remove(owner)
-	lungpunch.Remove(owner)
-=======
 /datum/martial_art/krav_maga/deactivate_style(mob/living/remove_from)
 	to_chat(remove_from, span_userdanger("You suddenly forget the arts of [name]..."))
 	neckchop?.Remove(remove_from)
 	legsweep?.Remove(remove_from)
 	lungpunch?.Remove(remove_from)
 	return ..()
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))
 
 /datum/martial_art/krav_maga/proc/check_streak(mob/living/attacker, mob/living/defender)
 	switch(streak)
@@ -237,11 +229,7 @@
 //Krav Maga Gloves
 
 /obj/item/clothing/gloves/krav_maga
-<<<<<<< HEAD
-	var/datum/martial_art/krav_maga/style = new
-=======
 	abstract_type = /obj/item/clothing/gloves/krav_maga
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))
 	clothing_traits = list(TRAIT_FAST_CUFFING)
 
 /obj/item/clothing/gloves/krav_maga/Initialize(mapload)

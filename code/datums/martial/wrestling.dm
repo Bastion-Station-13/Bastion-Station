@@ -142,15 +142,6 @@ If you make a derivative work from this code, you must include this notification
 	throw_wrassle.Grant(new_holder)
 	strike.Grant(new_holder)
 
-<<<<<<< HEAD
-/datum/martial_art/wrestling/on_remove(mob/living/owner)
-	to_chat(owner, span_userdanger("You no longer feel that the tower of power is too sweet to be sour..."))
-	wrestle_drop.Remove(owner)
-	wrestle_kick.Remove(owner)
-	wrestle_slam.Remove(owner)
-	wrestle_throw.Remove(owner)
-	wrestle_strike.Remove(owner)
-=======
 /datum/martial_art/wrestling/deactivate_style(mob/living/remove_from)
 	to_chat(remove_from, span_userdanger("You no longer feel that the tower of power is too sweet to be sour..."))
 	drop?.Remove(remove_from)
@@ -159,7 +150,6 @@ If you make a derivative work from this code, you must include this notification
 	throw_wrassle?.Remove(remove_from)
 	strike?.Remove(remove_from)
 	return ..()
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))
 
 /datum/martial_art/wrestling/harm_act(mob/living/attacker, mob/living/defender)
 	return check_streak(attacker, defender) ? MARTIAL_ATTACK_SUCCESS : MARTIAL_ATTACK_INVALID

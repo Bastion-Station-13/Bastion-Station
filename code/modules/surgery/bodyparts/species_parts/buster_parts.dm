@@ -30,13 +30,8 @@
 	style.arm_index = 1
 	style.teach(new_arm_owner)
 
-<<<<<<< HEAD
-/obj/item/bodypart/arm/left/robot/buster/drop_limb(special, dismembered, violent)
-	style.remove(owner)
-=======
 /obj/item/bodypart/arm/left/robot/buster/drop_limb(special, dismembered, violent, move_to_floor = TRUE)
 	style.unlearn(owner)
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))
 	return ..()
 
 /obj/item/bodypart/arm/left/robot/buster/dismember(dam_type, silent, wounding_type, sound)
@@ -99,13 +94,8 @@
 	style.arm_index = 2
 	style.teach(new_arm_owner)
 
-<<<<<<< HEAD
-/obj/item/bodypart/arm/right/robot/buster/drop_limb(special, dismembered, violent)
-	style.remove(owner)
-=======
 /obj/item/bodypart/arm/right/robot/buster/drop_limb(special, dismembered, violent, move_to_floor = TRUE)
 	style.unlearn(owner)
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))
 	return ..()
 
 /obj/item/bodypart/arm/right/robot/buster/dismember(dam_type, silent, wounding_type, sound)

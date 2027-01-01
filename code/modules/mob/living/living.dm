@@ -2649,8 +2649,6 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 		return TRUE
 
 	return FALSE
-<<<<<<< HEAD
-=======
 
 /// Returns an arbitrary number which very roughly correlates with how buff you look
 /mob/living/proc/calculate_fitness()
@@ -2674,9 +2672,3 @@ GLOBAL_LIST_EMPTY(fire_appearances)
 		return "[span_notice("You'd estimate [p_their()] fitness level at about...")] [span_boldwarning("What?!? [our_fitness_level]???")]"
 
 	return span_notice("You'd estimate [p_their()] fitness level at about [our_fitness_level]. [comparative_fitness <= 0.33 ? "Pathetic." : ""]")
-/// Makes the mob scream in pain, unless it can't feel pain
-/mob/living/proc/painful_scream(force = FALSE)
-	if(HAS_TRAIT(src, TRAIT_ANALGESIA) && !force)
-		return
-	INVOKE_ASYNC(src, PROC_REF(emote), "scream")
->>>>>>> 7221e5c1d (Athletics, gym rework, martial arts refactor, tg punching and boxing (#12825))
