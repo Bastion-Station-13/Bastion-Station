@@ -267,7 +267,7 @@
 		span_userdanger("[attacker] slams you down and pins you!"),
 	)
 	defender.Knockdown(scale_stun(setting, defender, PIN_THE_PREY_DURATION))
-	defender.grabbedby(attacker, TRUE)
+	INVOKE_ASYNC(defender, TYPE_PROC_REF(/mob/living, grabbedby), attacker, TRUE)
 	if(attacker.pulling == defender)
 		attacker.setGrabState(GRAB_AGGRESSIVE)
 
