@@ -198,7 +198,7 @@
 			filter_info["target_ref"] = string_plane
 			filter_queue += list(filter_info)
 
-		plane_info[plane_string] = this_plane
+		plane_info[string_plane] = this_plane
 		render_target_to_plane[plane.render_target] = this_plane
 
 	for(var/list/filter in filter_queue)

@@ -454,16 +454,11 @@
 /datum/weather/proc/weather_act_mob(mob/living/living)
 	if(!isnull(weather_temperature))
 		var/temperature_delta = weather_temperature - living.bodytemperature
-		if(iscarbon(living))
-			var/mob/living/carbon/carbon_living = living
-			var/insulation_flag = !(weather_flags & WEATHER_TEMPERATURE_BYPASS_CLOTHING)
-			carbon_living.adjust_bodytemperature(temperature_delta, use_insulation=insulation_flag, use_steps=TRUE)
-		else // stolen from carbon/adjust_bodytemperature() which should really be universally applied to living/adjust_bodytemperature()
-			// Use the bodytemp divisors to get the change step, with max step size
-			temperature_delta = (temperature_delta > 0) ? (temperature_delta / BODYTEMP_HEAT_DIVISOR) : (temperature_delta / BODYTEMP_COLD_DIVISOR)
-			// Clamp the results to the min and max step size
-			temperature_delta = (temperature_delta > 0) ? min(temperature_delta, BODYTEMP_HEATING_MAX) : max(temperature_delta, BODYTEMP_COOLING_MAX)
-			living.adjust_bodytemperature(temperature_delta)
+		// Use the bodytemp divisors to get the change step, with max step size
+		temperature_delta = (temperature_delta > 0) ? (temperature_delta / BODYTEMP_HEAT_DIVISOR) : (temperature_delta / BODYTEMP_COLD_DIVISOR)
+		// Clamp the results to the min and max step size
+		temperature_delta = (temperature_delta > 0) ? min(temperature_delta, BODYTEMP_HEATING_MAX) : max(temperature_delta, BODYTEMP_COOLING_MAX)
+		living.adjust_bodytemperature(temperature_delta, use_insulation = !(weather_flags & WEATHER_TEMPERATURE_BYPASS_CLOTHING))
 
 	if(!weather_reagent || !weather_reagent_holder || living.IsObscured())
 		return

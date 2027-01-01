@@ -68,3 +68,8 @@ GLOBAL_LIST_INIT(thunder_chance_options, list(
 
 /// Maximum possible weather severity value
 #define MAXIMUM_WEATHER_SEVERITY 100
+
+#define BODYTEMP_COLD_DIVISOR 15
+#define BODYTEMP_HEAT_DIVISOR 15
+#define BODYTEMP_COOLING_MAX -30
+#define BODYTEMP_HEATING_MAX 30

@@ -45,7 +45,7 @@
 	var/atom/parent_atom = parent
 	if (!isturf(parent_atom.loc))
 		return
-	parent_atom.fade_into_nothing(life_time = 3 SECONDS, fade_time = 2 SECONDS)
+	parent.AddElement(/datum/element/temporary_atom, life_time = 3 SECONDS, fade_time = 2 SECONDS)
 	qdel(src)
 
 /datum/component/storm_hating/proc/on_login(datum/source)
