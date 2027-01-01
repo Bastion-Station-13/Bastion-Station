@@ -358,8 +358,6 @@
 	documentation = "Holds the areas themselves, which ends up meaning it holds any overlays/effects we apply to areas. NOT snow or rad storms, those go on above lighting"
 	plane = AREA_PLANE
 
-<<<<<<< HEAD
-=======
 /atom/movable/screen/plane_master/weather
 	name = "Non-Particle Weather"
 	documentation = "Holds the main tiling 32x32 sprites of weather. We mask against walls that are on the edge of weather effects. Used when the player has particle weather disabled."
@@ -414,7 +412,6 @@
 		return
 	home.AddComponent(/datum/component/hide_weather_planes, src)
 
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 /atom/movable/screen/plane_master/massive_obj
 	name = "Massive object"
 	documentation = "Huge objects need to render above everything else on the game plane, otherwise they'd well, get clipped and look not that huge. This does that."
@@ -621,19 +618,6 @@
 	SIGNAL_HANDLER
 	var/mob/our_mob = home?.our_hud?.mymob
 	hide_plane(our_mob)
-
-/atom/movable/screen/plane_master/weather
-	name = "Weather"
-	documentation = "Holds the main tiling 32x32 sprites of weather. We mask against walls that are on the edge of weather effects."
-	plane = WEATHER_PLANE
-	start_hidden = TRUE
-	critical = PLANE_CRITICAL_DISPLAY
-
-/atom/movable/screen/plane_master/weather/set_home(datum/plane_master_group/home)
-	. = ..()
-	if(!.)
-		return
-	home.AddComponent(/datum/component/hide_weather_planes, src)
 
 /atom/movable/screen/plane_master/weather_glow
 	name = "Weather Glow"

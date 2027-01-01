@@ -166,16 +166,6 @@ SUBSYSTEM_DEF(weather)
 			break
 	return A
 
-<<<<<<< HEAD
-ADMIN_VERB(stop_weather, R_DEBUG | R_ADMIN, FALSE, "Stop All Active Weather", "Stop all currently active weather.", ADMIN_CATEGORY_DEBUG) // Probably not needed but added incase.
-	log_admin("[key_name(user)] stopped all currently active weather.")
-	message_admins("[key_name_admin(user)] stopped all currently active weather.")
-	for(var/datum/weather/current_weather as anything in SSweather.processing)
-		if(current_weather in SSweather.processing)
-			current_weather.end()
-	BLACKBOX_LOG_ADMIN_VERB("Stop All Active Weather")
-=======
 ///Returns an active storm by its type
 /datum/controller/subsystem/weather/proc/get_weather_by_type(type)
 	return locate(type) in processing
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))

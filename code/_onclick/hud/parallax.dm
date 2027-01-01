@@ -13,75 +13,6 @@
 		REMOVE_TRAIT(owner, TRAIT_PARALLAX_DISPLAYED(submap), TRAIT_GENERIC)
 		owner.screen -= src
 
-<<<<<<< HEAD
-	for(var/atom/movable/screen/plane_master/parallax as anything in get_true_plane_masters(PLANE_SPACE_PARALLAX))
-		parallax.unhide_plane(screenmob)
-
-	if(isnull(C.parallax_rock))
-		C.parallax_rock = new(null, src)
-	C.screen |= C.parallax_rock
-
-	if(!length(C.parallax_layers_cached))
-		C.parallax_layers_cached = list()
-		C.parallax_layers_cached += new /atom/movable/screen/parallax_layer/layer_1(null, src)
-		C.parallax_layers_cached += new /atom/movable/screen/parallax_layer/stars(null, src) //monkestation edit
-		/* monkestation removal
-		C.parallax_layers_cached += new /atom/movable/screen/parallax_layer/layer_2(null, src)
-		C.parallax_layers_cached += new /atom/movable/screen/parallax_layer/planet(null, src)
-		C.parallax_layers_cached += new /atom/movable/screen/parallax_layer/nebula(null, src)
-		if(SSparallax.random_layer)
-			C.parallax_layers_cached += new SSparallax.random_layer(null, src)
-		C.parallax_layers_cached += new /atom/movable/screen/parallax_layer/layer_3(null, src)
-		*/ //monkestation removal end
-
-	C.parallax_layers = C.parallax_layers_cached.Copy()
-
-	if (length(C.parallax_layers) > C.parallax_layers_max)
-		C.parallax_layers.len = C.parallax_layers_max
-
-	C.parallax_rock.vis_contents = C.parallax_layers
-	// We could do not do parallax for anything except the main plane group
-	// This could be changed, but it would require refactoring this whole thing
-	// And adding non client particular hooks for all the inputs, and I do not have the time I'm sorry :(
-	for(var/atom/movable/screen/plane_master/plane_master as anything in screenmob.hud_used.get_true_plane_masters(PLANE_SPACE))
-		if(screenmob != mymob)
-			C.screen -= locate(/atom/movable/screen/plane_master/parallax_white) in C.screen
-			C.screen += plane_master
-		// this color makes parallax not black
-		plane_master.color = list(
-			0, 0, 0, 0,
-			0, 0, 0, 0,
-			0, 0, 0, 0,
-			1, 1, 1, 1,
-			0, 0, 0, 0
-			)
-
-/datum/hud/proc/remove_parallax(mob/viewmob)
-	var/mob/screenmob = viewmob || mymob
-	var/client/C = screenmob.client
-	C.screen -= (C.parallax_rock)
-	for(var/atom/movable/screen/plane_master/plane_master as anything in screenmob.hud_used.get_true_plane_masters(PLANE_SPACE))
-		if(screenmob != mymob)
-			C.screen -= locate(/atom/movable/screen/plane_master/parallax_white) in C.screen
-			C.screen += plane_master
-		plane_master.color = initial(plane_master.color)
-	C.parallax_layers = null
-
-/datum/hud/proc/apply_parallax_pref(mob/viewmob)
-	var/mob/screenmob = viewmob || mymob
-	var/turf/screen_location = get_turf(screenmob)
-
-	if(SSmapping.level_trait(screen_location?.z, ZTRAIT_NOPARALLAX))
-		for(var/atom/movable/screen/plane_master/white_space as anything in get_true_plane_masters(PLANE_SPACE))
-			white_space.hide_plane(screenmob)
-		return FALSE
-
-	for(var/atom/movable/screen/plane_master/white_space as anything in get_true_plane_masters(PLANE_SPACE))
-		white_space.unhide_plane(screenmob)
-
-	if (SSlag_switch.measures[DISABLE_PARALLAX] && !HAS_TRAIT(viewmob, TRAIT_BYPASS_MEASURES))
-		return FALSE
-=======
 /atom/movable/screen/parallax_home/proc/apply_parallax_pref()
 	var/turf/screen_location = get_turf(perspective)
 
@@ -92,49 +23,26 @@
 	if (SSlag_switch.measures[DISABLE_PARALLAX] && (!owner?.mob || !HAS_TRAIT(owner.mob, TRAIT_BYPASS_MEASURES)))
 		set_layer_settings(layers_to_draw = 0, animate_parallax = FALSE)
 		return
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 	// Default to HIGH
 	var/parallax_selection = owner?.prefs.read_preference(/datum/preference/choiced/parallax) || PARALLAX_HIGH
 
 	switch(parallax_selection)
 		if (PARALLAX_INSANE)
-<<<<<<< HEAD
-			C.parallax_layers_max = 5
-			C.do_parallax_animations = TRUE
-			return TRUE
-
-		if(PARALLAX_HIGH)
-			C.parallax_layers_max = 4
-			C.do_parallax_animations = TRUE
-			return TRUE
-=======
-			set_layer_settings(layers_to_draw = 8, animate_parallax = TRUE)
+			set_layer_settings(layers_to_draw = 5, animate_parallax = TRUE)
 			return
 
 		if(PARALLAX_HIGH)
-			set_layer_settings(layers_to_draw = 6, animate_parallax = TRUE)
-			return
-
-		if (PARALLAX_MED)
 			set_layer_settings(layers_to_draw = 4, animate_parallax = TRUE)
 			return
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 		if (PARALLAX_MED)
-			C.parallax_layers_max = 3
-			C.do_parallax_animations = TRUE
-			return TRUE
+			set_layer_settings(layers_to_draw = 3, animate_parallax = TRUE)
+			return
 
 		if (PARALLAX_LOW)
-<<<<<<< HEAD
-			C.parallax_layers_max = 1
-			C.do_parallax_animations = FALSE
-			return TRUE
-=======
-			set_layer_settings(layers_to_draw = 2, animate_parallax = FALSE)
+			set_layer_settings(layers_to_draw = 1, animate_parallax = FALSE)
 			return
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 		if (PARALLAX_DISABLE)
 			set_layer_settings(layers_to_draw = 0, animate_parallax = FALSE)
@@ -209,12 +117,6 @@
 	var/area/areaobj = viewing_from.loc
 	set_perspective_area(areaobj)
 
-<<<<<<< HEAD
-	var/force = FALSE
-	if(!C.previous_turf || (C.previous_turf.z != posobj.z))
-		C.previous_turf = posobj
-		force = TRUE
-=======
 	// Update the movement direction of the parallax if necessary (for shuttles and such)
 	var/quickstart_parallax = FALSE
 	if(!current_turf || (current_turf.z != viewing_from.z))
@@ -222,22 +124,16 @@
 		quickstart_parallax = TRUE
 
 	set_parallax_movedir(areaobj.parallax_movedir, quickstart_parallax)
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 	//Doing it this way prevents parallax layers from "jumping" when you change Z-Levels.
 	var/offset_x = viewing_from.x - current_turf.x
 	var/offset_y = viewing_from.y - current_turf.y
 
-<<<<<<< HEAD
-	if(!offset_x && !offset_y && !force)
+	if(!offset_x && !offset_y && !quickstart_parallax)
 		return
 
-	var/glide_rate = round(world.icon_size / screenmob.glide_size * world.tick_lag, world.tick_lag)
-	C.previous_turf = posobj
-=======
 	var/glide_rate = round(ICON_SIZE_ALL / perspective.glide_size * world.tick_lag, world.tick_lag)
 	current_turf = viewing_from
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 	var/largest_change = max(abs(offset_x), abs(offset_y))
 	var/max_allowed_dist = (glide_rate / world.tick_lag) + 1
@@ -427,13 +323,6 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_home)
 		/atom/movable/screen/parallax_layer/layer_1,
 		/atom/movable/screen/parallax_layer/stars,
 	)
-	if(SSparallax.nebula_layer)
-		layer_types += SSparallax.nebula_layer
-	layer_types += /atom/movable/screen/parallax_layer/layer_2
-	layer_types += /atom/movable/screen/parallax_layer/planet
-	if(SSparallax.random_layer)
-		layer_types += SSparallax.random_layer
-	layer_types += /atom/movable/screen/parallax_layer/layer_3
 
 	parallax_layers_cached = list()
 	for(var/layer_type in layer_types.Copy(1, min(layers_to_draw, length(layer_types)) + 1))
@@ -498,16 +387,12 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 	working_view = new_view
 	update_appearance()
 
-<<<<<<< HEAD
-	var/static/parallax_scaler = world.icon_size / PARALLAX_ICON_SIZE //monkestation edit
-=======
 /atom/movable/screen/parallax_layer/update_overlays()
 	. = ..()
 	var/overlay_view = working_view
 	if (!overlay_view)
 		overlay_view = world.view
 	var/parallax_scaler = ICON_SIZE_ALL / PARALLAX_ICON_SIZE
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
 
 	// Turn the view size into a grid of correctly scaled overlays
 	var/list/viewscales = getviewsize(overlay_view)
@@ -524,7 +409,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 			. += texture_overlay
 
 /atom/movable/screen/parallax_layer/layer_1
-	icon_state = "dyable" // monkestation edit
+	icon_state = "dyable"
 	blend_mode = BLEND_OVERLAY
 	speed = 0.5
 	layer = 1
@@ -536,100 +421,7 @@ INITIALIZE_IMMEDIATE(/atom/movable/screen/parallax_layer)
 /atom/movable/screen/parallax_layer/stars
 	icon_state = "stars"
 	blend_mode = BLEND_OVERLAY
-	layer = 1
 	speed = 0.5
-//monkestation edit end
-/* monkestation removal start
-	icon_state = "layer1"
-	speed = 0.6
 	layer = 1
-
-<<<<<<< HEAD
-=======
-/// Gassy background that nebula station traits put over space
-/atom/movable/screen/parallax_layer/space_gas
-	icon_state = "space_gas"
-	blend_mode = BLEND_OVERLAY
-	speed = 2
-	layer = 4
-	/// The color we are
-	var/parallax_color
-
-/atom/movable/screen/parallax_layer/space_gas/Initialize(mapload, datum/hud/hud_owner, atom/movable/screen/parallax_home/home)
-	. = ..()
-	add_atom_colour(parallax_color, ADMIN_COLOUR_PRIORITY)
-
-/// Space gas but green for the radioactive nebula station trait
-
-/atom/movable/screen/parallax_layer/space_gas/radioactive
-	parallax_color = list(0,0,0,0, 0,2,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0) //very vibrant green
-
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
-/atom/movable/screen/parallax_layer/layer_2
-	icon_state = "layer2"
-	speed = 1
-	layer = 2
-
-/atom/movable/screen/parallax_layer/layer_3
-	icon_state = "layer3"
-	speed = 1.4
-	layer = 3
-
-<<<<<<< HEAD
-/atom/movable/screen/parallax_layer/random
-	blend_mode = BLEND_OVERLAY
-	speed = 3
-	layer = 3
-=======
-/atom/movable/screen/parallax_layer/layer_3/Initialize(mapload, datum/hud/hud_owner, atom/movable/screen/parallax_home/home)
-	. = ..()
-	var/month_day = text2num(time2text(world.realtime, "DD"))
-	if(month_day >= 17 && month_day <= 20) // This is a reference to the game Star Control 2, published 1992. Shows an extra green star between the 17th and 20th of each month.
-		icon_state = "stars3_quasi"
-		update_appearance()
->>>>>>> 10788290a (weather catch-up: tg's weather rework, particle weather, weather anomalies, radar towers and the parallax rewrite (#13237))
-
-/atom/movable/screen/parallax_layer/random/space_gas
-	icon_state = "space_gas"
-
-/atom/movable/screen/parallax_layer/random/space_gas/Initialize(mapload, datum/hud/hud_owner)
-	. = ..()
-	add_atom_colour(SSparallax.random_parallax_color, ADMIN_COLOUR_PRIORITY)
-
-/atom/movable/screen/parallax_layer/random/asteroids
-	icon_state = "asteroids"
-	layer = 4
-/atom/movable/screen/parallax_layer/planet
-	icon_state = "planet"
-	blend_mode = BLEND_OVERLAY
-	absolute = TRUE //Status of seperation
-	speed = 3
-	layer = 30
-
-/atom/movable/screen/parallax_layer/planet/Initialize(mapload, datum/hud/hud_owner, atom/movable/screen/parallax_home/home)
-	. = ..()
-	RegisterSignal(home, COMSIG_PARALLAX_PERSPECTIVE_CHANGED, PROC_REF(perspective_changed))
-	perspective_changed(home, null, home.perspective)
-
-/atom/movable/screen/parallax_layer/planet/proc/perspective_changed(datum/source, atom/old_perspective, atom/new_perspective)
-	SIGNAL_HANDLER
-	if(old_perspective == new_perspective)
-		return
-	if(old_perspective)
-		UnregisterSignal(old_perspective, COMSIG_MOVABLE_Z_CHANGED)
-	if(new_perspective)
-		RegisterSignal(new_perspective, COMSIG_MOVABLE_Z_CHANGED, PROC_REF(on_z_change))
-	on_z_change(new_perspective)
-
-/atom/movable/screen/parallax_layer/planet/proc/on_z_change(atom/source)
-	SIGNAL_HANDLER
-	var/turf/viewing_from = get_turf(home?.perspective)
-	if(isnull(viewing_from))
-		return
-	invisibility = is_station_level(viewing_from.z) ? 0 : INVISIBILITY_ABSTRACT
-
-/atom/movable/screen/parallax_layer/planet/update_o()
-	return //Shit won't move
-*/ //monkestation removal end
 
 #undef PARALLAX_ICON_SIZE
