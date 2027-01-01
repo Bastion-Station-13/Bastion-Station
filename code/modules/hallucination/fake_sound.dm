@@ -148,6 +148,16 @@
 	volume = 90
 	sound_type = 'sound/items/weapons/flash.ogg'
 
+/datum/hallucination/fake_sound/normal/honk
+	volume = 90
+	sound_type = list(
+		'sound/mobs/non-humanoids/honkbot/honkbot_evil_laugh.ogg',
+		'sound/announcer/vox_fem/honk.ogg',
+		'sound/announcer/vox_fem/shonk.ogg',
+		'sound/machines/pda_ringtones/bikehorn.ogg',
+		'sound/items/bikehorn.ogg',
+	)
+
 /datum/hallucination/fake_sound/weird
 	abstract_hallucination_parent = /datum/hallucination/fake_sound/weird
 	random_hallucination_weight = 1
