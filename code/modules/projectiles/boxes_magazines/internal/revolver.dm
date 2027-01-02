@@ -39,6 +39,11 @@
 	caliber = CALIBER_500
 	max_ammo = 6
 
+/obj/item/ammo_box/magazine/internal/cylinder/a454
+	ammo_type = /obj/item/ammo_casing/a454
+	caliber = CALIBER_454
+	max_ammo = 6
+
 /obj/item/ammo_box/magazine/internal/cylinder/rev45l
 	name = ".45 Long revolver cylinder"
 	ammo_type = /obj/item/ammo_casing/g45l

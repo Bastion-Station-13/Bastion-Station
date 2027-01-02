@@ -27,6 +27,12 @@
 	// zLevel which the map is a map for. Change this to have mapload holomaps look at other zlevels.
 	var/current_z_level
 
+	// Toggles rendering the little decal thing that says MAP
+	var/spawn_floor_decal = TRUE
+
+	//If TRUE will forcibly pixelshift the holomap overlay so it doesnt look horrible on the strategic holomap
+	var/holotable_not_wallmount = FALSE
+
 	/// The various images and icons for the map are stored in here, as well as the actual big map itself.
 	var/datum/station_holomap/holomap_datum
 	var/bonus_parts = /obj/item/stock_parts/micro_laser
@@ -55,8 +61,9 @@
 
 	holomap_datum.initialize_holomap(current_turf, current_z_level, reinit_base_map = TRUE, extra_overlays = handle_overlays())
 
-	floor_markings = image('monkestation/code/modules/holomaps/icons/stationmap.dmi', "decal_station_map")
-	floor_markings.dir = src.dir
+	if(spawn_floor_decal)
+		floor_markings = image('monkestation/code/modules/holomaps/icons/stationmap.dmi', "decal_station_map")
+		floor_markings.dir = src.dir
 
 	update_icon()
 
@@ -184,7 +191,10 @@
 		icon_state = initial(icon_state)
 
 		if(!holomap_datum.bogus)
-			small_station_map = image(SSholomaps.extra_holomaps["[HOLOMAP_EXTRA_STATIONMAPSMALL]_[current_z_level]"], dir = src.dir)
+			if(holotable_not_wallmount)
+				small_station_map = image(SSholomaps.extra_holomaps["[HOLOMAP_EXTRA_STATIONMAPSMALL]_[current_z_level]"], dir = src.dir, pixel_x = 16, pixel_y = 20) //avoids ugly offset shenanigans with the table map
+			else
+				small_station_map = image(SSholomaps.extra_holomaps["[HOLOMAP_EXTRA_STATIONMAPSMALL]_[current_z_level]"], dir = src.dir)
 			add_overlay(small_station_map)
 
 	// Put the little "map" overlay down where it looks nice
@@ -413,9 +423,25 @@
 /obj/machinery/station_map/strategic
 	name = "strategic station holomap"
 	icon = 'monkestation/code/modules/holomaps/icons/strategic_stationmap.dmi'
+	desc = "A virtual map table of the surrounding station."
 	icon_state = "strat_holomap"
+	density = 1 //it takes up the whole tile come on
+	spawn_floor_decal = FALSE
+	holotable_not_wallmount = TRUE //two snowflake variables for one subtype my god someone please put this on one of those youtube compilations of code comments so someone can know how FRUSTRATING it is to do all this just so my OFFICE doesnt SUCK BALLS (and maybe so i can use this for station maps but who cares about them amirite (please help))
 	pixel_x = -16
 	pixel_y = -16
+
+/obj/machinery/station_map/strategic/remote
+	desc = "A virtual map table of the main station."
+
+/obj/machinery/station_map/strategic/remote/centcom
+	name = "CentCom map table"
+	desc = "A strategic map of the main station, presented via a perfectly financially reasonable (and very stylish) table with a screen on it."
+
+/obj/machinery/station_map/strategic/remote/Initialize(mapload)
+	. = ..()
+	var/tracked_z_level = SSmapping.levels_by_trait(ZTRAIT_STATION)[1]
+	current_z_level = tracked_z_level
 
 /obj/machinery/station_map/syndicate
 	name = "recon holomap"

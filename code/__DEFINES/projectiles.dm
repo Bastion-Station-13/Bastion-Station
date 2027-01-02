@@ -28,10 +28,12 @@
 #define CALIBER_77 ".77"
 /// The caliber used by the C-20r SMG, the tommygun, and the M1911 pistol.
 #define CALIBER_45 ".45"
-/// The caliber used by sniper rifles and the desert eagle.
+/// The caliber used by sniper rifles and the desert eagle. (WHY?????????????)
 #define CALIBER_50 ".50"
 /// The caliber used by the giant admin only revolver
 #define CALIBER_500 ".500"
+/// The caliber used by the other less giant admin only revolver
+#define CALIBER_454 ".454"
 /// The caliber used by the gyrojet pistol.
 #define CALIBER_75 ".75"
 /// The caliber used by [one revolver variant][/obj/item/gun/ballistic/revolver/nagant].

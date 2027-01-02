@@ -94,3 +94,16 @@
 	desc = "A monsterous bullet casing."
 	caliber = CALIBER_500
 	projectile_type = /obj/projectile/bullet/a500
+
+// .454 Casull
+
+/obj/item/ammo_casing/a454
+	name = ".454 Casull bullet casing"
+	desc = "A .454 Casull bullet casing. Exotic."
+	caliber = CALIBER_454
+	projectile_type = /obj/projectile/bullet/a454
+
+/obj/item/ammo_casing/a454/rubber
+	name = ".454 Casull rubber bullet casing"
+	desc = "You probably won't be getting up either way after this one, honestly."
+	projectile_type = /obj/projectile/bullet/a454/less_lethal

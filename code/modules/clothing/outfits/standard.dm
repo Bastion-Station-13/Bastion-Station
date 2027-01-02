@@ -14,6 +14,7 @@
 	mask = /obj/item/clothing/mask/cigarette/cigar/havana
 	shoes = /obj/item/clothing/shoes/combat/swat
 	r_pocket = /obj/item/lighter
+	box = /obj/item/storage/box/survival/ert
 
 /datum/outfit/centcom/spec_ops/post_equip(mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(visualsOnly)
@@ -23,11 +24,37 @@
 	W.registered_name = H.real_name
 	W.update_label()
 	W.update_icon()
-
-	var/obj/item/radio/headset/R = H.ears
-	R.set_frequency(FREQ_CENTCOM)
-	R.freqlock = RADIO_FREQENCY_LOCKED
 	..()
+
+/datum/outfit/centcom/spec_ops/elite
+	name = "Department of Asset Protection Rear-Admiral"
+
+	uniform = /obj/item/clothing/under/rank/centcom/ccofficerturtleneck
+	suit = /obj/item/clothing/suit/space/officer
+	back = /obj/item/mod/control/pre_equipped/apocryphal/elite
+	belt = /obj/item/storage/belt/sabre
+	ears = /obj/item/radio/headset/headset_cent/alt/commander
+	glasses = /obj/item/clothing/glasses/hud/security/sunglasses/eyepatch
+	gloves = /obj/item/clothing/gloves/tackler/combat/insulated
+	head = /obj/item/clothing/head/helmet/space/beret
+	mask = null
+	shoes = /obj/item/clothing/shoes/combat/swat/admiral
+	l_pocket = /obj/item/tank/internals/emergency_oxygen/double
+	r_pocket = /obj/item/flashlight/seclite
+	suit_store = /obj/item/gun/energy/pulse/carbine/loyalpin
+	backpack_contents = list(
+		/obj/item/gun/ballistic/revolver/mateba/casull = 1,
+		/obj/item/ammo_box/a454 = 2,
+		/obj/item/storage/medkit/combat = 1,
+		/obj/item/melee/energy/sword/saber/red = 1,
+		/obj/item/shield/energy/advanced = 1,
+		/obj/item/stack/spacecash/c10000 = 1,
+		/obj/item/modular_computer/pda/heads/ntrep = 1,
+		/obj/item/clothing/mask/gas/sechailer/swat/ert = 1
+	)
+	skillchips = list(
+		/obj/item/skillchip/disk_verifier, //probably gonna be leading deathsquaddies
+	)
 
 /datum/outfit/space
 	name = "Standard Space Gear"

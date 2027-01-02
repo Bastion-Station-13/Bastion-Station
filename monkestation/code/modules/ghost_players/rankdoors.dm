@@ -12,6 +12,7 @@
 	damage_deflection = 70
 	///what rights do we need to be used
 	var/needed_rights = RIGHTS_NONE
+	smoothing_groups = SMOOTH_GROUP_AIRLOCK
 
 /obj/machinery/door/admin_rank/mentor
 	name = "mentor door"

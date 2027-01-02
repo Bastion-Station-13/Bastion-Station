@@ -211,3 +211,17 @@
 	paralyze = 5
 	dismemberment = 50
 	catastropic_dismemberment = TRUE
+
+// .454 Casull (also admin only but better for clean executions than 500), wont delimb you but more likely to wound
+
+/obj/projectile/bullet/a454
+	name = "huge pistol bullet"
+	damage = 70
+	wound_bonus = 65
+	paralyze = 6
+	dismemberment = 0
+
+/obj/projectile/bullet/a454/less_lethal
+	damage = 25 //"less"
+	wound_bonus = 0
+	paralyze = 25

@@ -41,6 +41,23 @@
 	item_flags = NO_MAT_REDEMPTION
 	w_class = WEIGHT_CLASS_SMALL
 
+/obj/item/ammo_box/a454
+	name = "speed loader (.454)"
+	desc = "Designed to quickly reload revolvers."
+	icon_state = "38"
+	ammo_type = /obj/item/ammo_casing/a454
+	max_ammo = 6
+	caliber = CALIBER_454
+	multiple_sprites = AMMO_BOX_PER_BULLET
+	item_flags = NO_MAT_REDEMPTION
+	w_class = WEIGHT_CLASS_SMALL
+
+
+/obj/item/ammo_box/a454/rubber
+	name = "speed loader (.454 Rubber)"
+	desc = "Designed to quickly reload revolvers. The less-lethal 'rubber' loads for .454 Casull are still quite lethal, though they are somewhat better for stunning than the proper lethal shots."
+	ammo_type = /obj/item/ammo_casing/a454/rubber
+
 
 /obj/item/ammo_box/c38/trac
 	name = "speed loader (.38 TRAC)"

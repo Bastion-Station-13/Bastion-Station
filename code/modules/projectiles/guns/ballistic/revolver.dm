@@ -163,6 +163,15 @@ GAME_VERB(/obj/item/gun/ballistic/revolver, spin, "Spin Chamber", "Object")
 	icon_state = "mateba"
 	has_manufacturer = FALSE
 
+/obj/item/gun/ballistic/revolver/mateba/casull
+	name = "Unica 6-C 'Casull' heavy auto-revolver"
+	desc = "A retro high-powered autorevolver. This specific model is chambered in .454 Casull, and is primarily used by high-ranking officers of Nanotrasen's Department of Asset Protection, though this is only because so few of this model still exist."
+	accepted_magazine_type = /obj/item/ammo_box/magazine/internal/cylinder/a454
+	recoil = 1
+
+/obj/item/gun/ballistic/revolver/mateba/casull/lawpin
+	pin = /obj/item/firing_pin/implant/mindshield
+
 /obj/item/gun/ballistic/revolver/golden
 	name = "\improper Golden revolver"
 	desc = "This ain't no game, ain't never been no show, And I'll gladly gun down the oldest lady you know. Uses .357 ammo."
