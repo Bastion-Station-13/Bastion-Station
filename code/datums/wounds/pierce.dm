@@ -23,6 +23,8 @@
 	default_scar_file = FLESH_SCAR_FILE
 
 
+	/// If TRUE the blood vessels have been realigned by a surgeon and are ready to be sealed
+	VAR_FINAL/mend_state = FALSE
 	/// How much blood we start losing when this wound is first applied
 	var/initial_flow
 	/// If gauzed, what percent of the internal bleeding actually clots of the total absorption rate

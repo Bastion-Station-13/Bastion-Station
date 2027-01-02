@@ -290,6 +290,7 @@
 	bodypart_flags = BODYPART_UNREMOVABLE
 	max_damage = 500
 	bodytype = BODYTYPE_ALIEN | BODYTYPE_ORGANIC
+	biological_state = BIO_STANDARD_ALIEN
 	bodyshape = BODYSHAPE_HUMANOID
 
 /obj/item/bodypart/head/larva

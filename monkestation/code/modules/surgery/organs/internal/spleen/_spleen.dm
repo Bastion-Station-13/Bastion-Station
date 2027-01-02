@@ -32,7 +32,6 @@ If you have > 135 toxin damage and dont have spleenless/liverless metabolism you
 	grind_results = list(/datum/reagent/consumable/nutriment/peptides = 4)
 
 	var/blood_regen_mult = 0.10 //how much the spleen will multiply your blood regen
-	var/operated = FALSE //whether the spleens been repaired with surgery and can be fixed again or not
 	var/internal_blood_buffer_max = 24 //a buffer that hold blood unside the spleen, when you get low on blood it releases this and takes a while to regenerate it fully
 	var/stored_blood = 24 //current blood in your spleen buffer
 	var/toxResistance = -0.2 //how much the spleen will heal when you are messed up from toxins (damages iteself in process), does nothing when 0
@@ -187,4 +186,3 @@ If you have > 135 toxin damage and dont have spleenless/liverless metabolism you
 		COOLDOWN_START(src, severe_cooldown, 10 SECONDS)
 	if(prob(emp_vulnerability/severity)) //Chance of permanent effects
 		organ_flags |= ORGAN_EMP //Starts organ faliure - gonna need replacing soon.
-

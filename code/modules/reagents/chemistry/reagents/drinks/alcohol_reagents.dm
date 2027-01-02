@@ -87,14 +87,8 @@
 
 	exposed_mob.adjust_fire_stacks(reac_volume / 15)
 
-	if(!iscarbon(exposed_mob))
-		return
-
-	var/mob/living/carbon/exposed_carbon = exposed_mob
 	var/power_multiplier = boozepwr / 65 // Weak alcohol has less sterilizing power
-
-	for(var/datum/surgery/surgery as anything in exposed_carbon.surgeries)
-		surgery.speed_modifier = max(0.1 * power_multiplier, surgery.speed_modifier)
+	exposed_mob.add_surgery_speed_mod(SURGERY_SPEED_MOD_STERILIZED, 1 / (1 + 0.1 * power_multiplier), min(reac_volume * 1 MINUTES, 5 MINUTES))
 
 /datum/reagent/consumable/ethanol/beer
 	name = "Beer"

@@ -1038,3 +1038,50 @@ GAME_VERB_PROC(/mob/dead/observer, tray_view, "T-ray view", "Ghost")
 	if(!prefs || (client?.combo_hud_enabled && prefs.toggles & COMBOHUD_LIGHTING))
 		return ..()
 	return GLOB.ghost_lighting_options[prefs.read_preference(/datum/preference/choiced/ghost_lighting)]
+
+///Notify a ghost that its body is being revived
+/mob/proc/notify_revival(message = "Someone is trying to revive you. Re-enter your corpse if you want to be revived!", sound = 'sound/effects/genetics.ogg', atom/source = null, flashwindow = TRUE)
+	var/mob/dead/observer/ghost = get_ghost()
+	if(ghost)
+		ghost.send_revival_notification(message, sound, source, flashwindow)
+		return ghost
+
+
+/mob/dead/observer/proc/send_revival_notification(message, sound, atom/source, flashwindow)
+	if(flashwindow)
+		window_flash(client)
+	if(message)
+		to_chat(src, span_ghostalert("[message]"))
+		if(source)
+			var/atom/movable/screen/alert/A = throw_alert("[REF(source)]_revival", /atom/movable/screen/alert/revival)
+			if(A)
+				var/ui_style = client?.prefs?.read_preference(/datum/preference/choiced/ui_style)
+				if(ui_style)
+					A.icon = ui_style2icon(ui_style)
+				A.desc = message
+				var/old_layer = source.layer
+				var/old_plane = source.plane
+				source.layer = FLOAT_LAYER
+				source.plane = FLOAT_PLANE
+				A.add_overlay(source)
+				source.layer = old_layer
+				source.plane = old_plane
+	to_chat(src, span_ghostalert("<a href='byond://?src=[REF(src)];reenter=1'>(Click to re-enter)</a>"))
+	if(sound)
+		SEND_SOUND(src, sound(sound))
+
+
+//GHOSTS
+//TODO: expand this system to replace the pollCandidates/CheckAntagonist/"choose quickly"/etc Yes/No messages
+/atom/movable/screen/alert/revival
+	name = "Revival"
+	desc = "Someone is trying to revive you. Re-enter your corpse if you want to be revived!"
+	icon_state = "template"
+	timeout = 300
+
+/atom/movable/screen/alert/revival/Click()
+	. = ..()
+	if(!.)
+		return
+	var/mob/dead/observer/dead_owner = owner
+	dead_owner.reenter_corpse()

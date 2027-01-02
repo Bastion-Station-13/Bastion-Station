@@ -194,25 +194,12 @@
 		organ = null
 		return
 	var/mob/living/carbon/human/organ_receiver = target
-	var/succeed = FALSE
-	if(organ_receiver.surgeries.len)
-		for(var/datum/surgery/procedure as anything in organ_receiver.surgeries)
-			if(procedure.location != organ.zone)
-				continue
-			if(!istype(procedure, /datum/surgery/organ_manipulation))
-				continue
-			var/datum/surgery_step/surgery_step = procedure.get_surgery_step()
-			if(!istype(surgery_step, /datum/surgery_step/manipulate_organs))
-				continue
-			succeed = TRUE
-			break
-	if(succeed)
-		var/list/organs_to_boot_out = organ_receiver.get_organ_slot(organ.slot)
-		for(var/obj/item/organ/organ_evacced as anything in organs_to_boot_out)
-			if(organ_evacced.organ_flags & ORGAN_UNREMOVABLE)
-				continue
-			organ_evacced.Remove(target)
-			organ_evacced.forceMove(get_turf(target))
+	var/obj/item/bodypart/limb = organ_receiver.get_bodypart(deprecise_zone(organ.zone))
+	var/needed_states = SURGERY_SKIN_OPEN|SURGERY_ORGANS_CUT
+	if(limb && LIMB_HAS_BONES(limb) && (organ.zone == BODY_ZONE_CHEST || organ.slot == ORGAN_SLOT_BRAIN))
+		needed_states |= SURGERY_BONE_SAWED
+	var/obj/item/organ/old_organ = organ_receiver.get_organ_slot(organ.slot)
+	if(limb && LIMB_HAS_SURGERY_STATE(limb, needed_states) && !(old_organ?.organ_flags & ORGAN_UNREMOVABLE))
 		organ.Insert(target)
 	else
 		organ.forceMove(drop_location())
@@ -397,33 +384,31 @@
 
 /obj/item/surgical_processor/mod/preloaded
 	loaded_surgeries = list(
-		/datum/surgery/advanced/pacify,
-		/datum/surgery/healing/combo/upgraded/femto,
-		/datum/surgery/advanced/brainwashing,
-		/datum/surgery/advanced/bioware/nerve_splicing,
-		/datum/surgery/advanced/bioware/nerve_grounding,
-		/datum/surgery/advanced/bioware/vein_threading,
-		/datum/surgery/advanced/bioware/muscled_veins,
-		/datum/surgery/advanced/bioware/ligament_hook,
-		/datum/surgery/advanced/bioware/ligament_reinforcement,
-		/datum/surgery/advanced/bioware/cortex_imprint,
-		/datum/surgery/advanced/bioware/cortex_folding,
+		/datum/surgery_operation/organ/pacify,
+		/datum/surgery_operation/basic/tend_wounds/combo/upgraded/master,
+		/datum/surgery_operation/organ/brainwash,
+		/datum/surgery_operation/limb/bioware/nerve_splicing,
+		/datum/surgery_operation/limb/bioware/nerve_grounding,
+		/datum/surgery_operation/limb/bioware/vein_threading,
+		/datum/surgery_operation/limb/bioware/muscled_veins,
+		/datum/surgery_operation/limb/bioware/ligament_hook,
+		/datum/surgery_operation/limb/bioware/ligament_reinforcement,
+		/datum/surgery_operation/limb/bioware/cortex_imprint,
+		/datum/surgery_operation/limb/bioware/cortex_folding,
 	)
 
 /obj/item/surgical_processor/cmo // Include the weaker surgeries in the given research unless we have mutiple surgeries showing up.
 	desc = "A handheld version of the surgical processor module, functioning as what is effectively advanced surgical drapes.\nUse on an operating computer to download the surgeries on it.\n<center><b>These are your surgical drapes.</center></b>"
 	loaded_surgeries = list(
-		/datum/surgery/healing/burn/upgraded,
-		/datum/surgery/healing/burn/upgraded/femto,
-		/datum/surgery/healing/brute/upgraded,
-		/datum/surgery/healing/brute/upgraded/femto,
-		/datum/surgery/robot_healing/upgraded,
-		/datum/surgery/robot_healing/experimental,
-		/datum/surgery/healing/combo,
-		/datum/surgery/healing/combo/upgraded,
-		/datum/surgery/blood_filter/upgraded,
-		/datum/surgery/blood_filter/femto,
-		/datum/surgery/advanced/lobotomy,
-		/datum/surgery/advanced/dna_recovery,
-		/datum/surgery/advanced/wing_reconstruction,
+		/datum/surgery_operation/basic/tend_wounds/upgraded,
+		/datum/surgery_operation/basic/tend_wounds/upgraded/master,
+		/datum/surgery_operation/basic/robot_repair/upgraded,
+		/datum/surgery_operation/basic/robot_repair/upgraded/experimental,
+		/datum/surgery_operation/basic/tend_wounds/combo,
+		/datum/surgery_operation/basic/tend_wounds/combo/upgraded,
+		/datum/surgery_operation/limb/filter_blood/upgraded,
+		/datum/surgery_operation/limb/filter_blood/upgraded/femto,
+		/datum/surgery_operation/organ/lobotomy,
+		/datum/surgery_operation/limb/dna_recovery,
+		/datum/surgery_operation/organ/fix_wings,
 	)

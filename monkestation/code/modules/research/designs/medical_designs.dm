@@ -26,12 +26,12 @@
 /datum/design/surgery/healing/filter_upgrade
 	name = "Filter Blood Upgrade"
 	desc = "Newfound knowledge allows us to remove the effect of toxins on the body whenever filtering someone's blood."
-	surgery = /datum/surgery/blood_filter/upgraded
+	surgery = /datum/surgery_operation/limb/filter_blood/upgraded
 	id = "surgery_filter_upgrade"
 
 /datum/design/surgery/healing/filter_upgrade_2
 	name = "Filter Blood Upgrade"
-	surgery = /datum/surgery/blood_filter/femto
+	surgery = /datum/surgery_operation/limb/filter_blood/upgraded/femto
 	id = "surgery_filter_upgrade_femto"
 
 /datum/design/surgical_glove
@@ -49,35 +49,35 @@
 /datum/design/surgery/robot_healing // Apparently this helps the code not scream looking at other examples?
 	name = "Repair Robotic Limbs"
 	desc = "A surgical procedure that provides highly effective repairs and maintenance to robotic limbs."
-	surgery = /datum/surgery/robot_healing
+	surgery = /datum/surgery_operation/basic/robot_repair
 	id = "surgery_heal_robot_base"
 	research_icon_state = "surgery_chest"
 
 /datum/design/surgery/robot_healing/upgraded
 	name = "Repair Robotic Limbs (Physical) Upgrade"
 	desc = "A surgical procedure that provides highly effective repairs and maintenance to robotic limbs. Is somewhat more efficient when the patient is severely damaged."
-	surgery = /datum/surgery/robot_healing/upgraded
+	surgery = /datum/surgery_operation/basic/robot_repair/upgraded
 	id = "surgery_heal_robot_upgrade"
 	research_icon_state = "surgery_chest"
 
 /datum/design/surgery/robot_healing/upgraded_2
 	name = "Repair Robotic Limbs (Physical) Upgrade"
 	desc = "A surgical procedure that quickly provides highly effective repairs and maintenance to robotic limbs. Is moderately more efficient when the patient is severely damaged."
-	surgery = /datum/surgery/robot_healing/experimental
+	surgery = /datum/surgery_operation/basic/robot_repair/upgraded/experimental
 	id = "surgery_heal_robot_upgrade_femto"
 	research_icon_state = "surgery_chest"
 
 /datum/design/surgery/robot_toxheal
 	name = "Clear Corrosive Buildup (Repair Toxins)"
 	desc = "A procedure that removes corrosion and chemical buildup on mechanical components inside of a deactivated synthetic chassis."
-	surgery = /datum/surgery/robot_tox_clean
+	surgery = /datum/surgery_operation/limb/clean_corrosion
 	id = "surgery_heal_robot_toxin"
 	research_icon_state = "surgery_chest"
 
 /datum/design/surgery/robot_oxyheal
 	name = "Clean Components of Debris (Repair Suffocation)"
 	desc = "A procedure that clears the debris from ventilation and temperature regulation systems in a mechanical chassis."
-	surgery = /datum/surgery/robot_oxy_clean
+	surgery = /datum/surgery_operation/limb/clear_debris
 	id = "surgery_heal_robot_oxy"
 	research_icon_state = "surgery_chest"
 
@@ -131,7 +131,7 @@
 	name = "DNA Recovery"
 	desc = "A surgical procedure which involves using rezadone to salvage a single strand of DNA from the patient, allowing them to be cloned."
 	id = "surgery_dna_recovery"
-	surgery = /datum/surgery/advanced/dna_recovery
+	surgery = /datum/surgery_operation/limb/dna_recovery
 	research_icon_state = "surgery_head"
 
 /datum/design/cyberimp_meson

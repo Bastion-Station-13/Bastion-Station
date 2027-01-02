@@ -74,38 +74,32 @@
 	return ..()
 
 /datum/unit_test/prosthetic_item_surgery
-	var/datum/surgery_step/add_prosthetic/step
 
 /datum/unit_test/prosthetic_item_surgery/Run()
-	step = new
-	var/mob/living/carbon/human/user = allocate(/mob/living/carbon/human/consistent)
+	var/datum/surgery_operation/prosthetic_replacement/operation = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
 
 	var/obj/item/normal = allocate(/obj/item/crowbar)
 	normal.w_class = WEIGHT_CLASS_NORMAL
-	TEST_ASSERT(step.tool_check(user, normal), "An item of a normal size was not accepted")
+	TEST_ASSERT(UNLINT(operation.tool_check(normal)), "An item of a normal size was not accepted")
 
 	var/obj/item/tiny = allocate(/obj/item/pen)
-	TEST_ASSERT(!step.tool_check(user, tiny), "A tiny item was accepted")
+	TEST_ASSERT(!UNLINT(operation.tool_check(tiny)), "A tiny item was accepted")
 
 	var/obj/item/huge = allocate(/obj/item/crowbar)
 	huge.w_class = WEIGHT_CLASS_HUGE
-	TEST_ASSERT(!step.tool_check(user, huge), "A huge item was accepted")
+	TEST_ASSERT(!UNLINT(operation.tool_check(huge)), "A huge item was accepted")
 
 	var/obj/item/chainsaw/chainsaw = allocate(/obj/item/chainsaw)
-	TEST_ASSERT(step.tool_check(user, chainsaw), "The chainsaw was not accepted")
+	TEST_ASSERT(UNLINT(operation.tool_check(chainsaw)), "The chainsaw was not accepted")
 
 	var/obj/item/nullrod/chainsaw/rod = allocate(/obj/item/nullrod/chainsaw)
-	TEST_ASSERT(!step.tool_check(user, rod), "An abstract item was accepted")
+	TEST_ASSERT(!UNLINT(operation.tool_check(rod)), "An abstract item was accepted")
 
 	// anything on the anti-drop blacklist is refused, whatever its size
 	for(var/blacklisted_type in ANTI_DROP_BLACKLIST())
 		var/obj/item/blacklisted = allocate(blacklisted_type)
 		blacklisted.w_class = WEIGHT_CLASS_NORMAL
-		TEST_ASSERT(!step.tool_check(user, blacklisted), "[blacklisted_type] is on the anti-drop blacklist but was accepted")
-
-/datum/unit_test/prosthetic_item_surgery/Destroy()
-	QDEL_NULL(step)
-	return ..()
+		TEST_ASSERT(!UNLINT(operation.tool_check(blacklisted)), "[blacklisted_type] is on the anti-drop blacklist but was accepted")
 
 /datum/unit_test/prosthetic_item_chainsaw
 
@@ -168,14 +162,15 @@
 	var/datum/component/item_as_prosthetic_limb/limb_comp = arm.GetComponent(/datum/component/item_as_prosthetic_limb)
 	TEST_ASSERT_EQUAL(limb_comp.drop_prob, 80, "The chance of falling off is not what the surgery sets")
 
-	var/datum/surgery_step/secure_arbitrary_prosthetic/step = new
+	var/datum/surgery_operation/limb/secure_arbitrary_prosthetic/operation = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
+	arm.add_surgical_state(SURGERY_PROSTHETIC_UNSECURED)
 	var/obj/item/stack/medical/suture/suture = allocate(/obj/item/stack/medical/suture)
 	var/suture_amount = suture.amount
-	TEST_ASSERT(step.success(human, human, active.body_zone, suture, null), "Securing the arm failed")
+	UNLINT(operation.success(arm, human, suture, list()))
+	TEST_ASSERT(!LIMB_HAS_SURGERY_STATE(arm, SURGERY_PROSTHETIC_UNSECURED), "The arm is still unsecured")
 	TEST_ASSERT_EQUAL(limb_comp.drop_prob, 0, "A secured arm can still fall off")
 	TEST_ASSERT_EQUAL(suture.amount, suture_amount - 1, "Securing the arm did not use up one of the sutures")
 	TEST_ASSERT_EQUAL(arm.GetComponent(/datum/component/item_as_prosthetic_limb), limb_comp, "Securing the arm made a second prosthetic component")
-	qdel(step)
 
 /datum/unit_test/prosthetic_item_attach
 
@@ -184,21 +179,17 @@
 	var/mob/living/carbon/human/patient = allocate(/mob/living/carbon/human/consistent)
 	var/obj/item/crowbar = allocate(/obj/item/crowbar)
 	crowbar.w_class = WEIGHT_CLASS_NORMAL
-	var/datum/surgery/prosthetic_replacement/surgery = new
-	var/datum/surgery_step/add_prosthetic/step = new
+	var/datum/surgery_operation/prosthetic_replacement/operation = GLOB.operations.operations_by_typepath[__IMPLIED_TYPE__]
 
 	patient.get_bodypart(BODY_ZONE_R_ARM).drop_limb()
 	user.put_in_active_hand(crowbar)
-	TEST_ASSERT(step.success(user, patient, BODY_ZONE_R_ARM, crowbar, surgery), "Attaching the item failed")
+	UNLINT(operation.success(patient.get_bodypart(BODY_ZONE_CHEST), user, crowbar, list("[OPERATION_TARGET_ZONE]" = BODY_ZONE_R_ARM)))
 
 	var/obj/item/bodypart/arm = patient.get_bodypart(BODY_ZONE_R_ARM)
 	TEST_ASSERT_NOTNULL(arm, "The patient has no arm after the item was attached")
 	TEST_ASSERT(arm.bodypart_flags & BODYPART_PSEUDOPART, "The new arm is not a pseudopart")
 	TEST_ASSERT_EQUAL(patient.get_item_for_held_index(arm.held_index), crowbar, "The item is not in the hand of the new arm")
 	TEST_ASSERT(!user.is_holding(crowbar), "The surgeon is still holding the item")
-	TEST_ASSERT(/datum/surgery_step/secure_arbitrary_prosthetic in surgery.steps, "The step to secure the item was not added")
+	TEST_ASSERT(LIMB_HAS_SURGERY_STATE(arm, SURGERY_PROSTHETIC_UNSECURED), "The item cannot be secured")
 	var/datum/component/item_as_prosthetic_limb/limb_comp = arm.GetComponent(/datum/component/item_as_prosthetic_limb)
 	TEST_ASSERT_EQUAL(limb_comp.drop_prob, 80, "The item has the wrong chance of falling off")
-
-	qdel(surgery)
-	qdel(step)

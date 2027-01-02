@@ -65,7 +65,7 @@ const ExperimentStageRow = (props) => {
 
 export const TechwebServer = (props) => {
   const { act, data } = useBackend();
-  const { techwebs } = props;
+  const { techwebs, can_select = true } = props;
 
   return techwebs.map((server, index) => (
     <Box key={index} m={1} className="ExperimentTechwebServer__Web">
@@ -77,18 +77,20 @@ export const TechwebServer = (props) => {
         <Flex.Item className="ExperimentTechwebServer__WebName">
           {server.web_id} / {server.web_org}
         </Flex.Item>
-        <Flex.Item>
-          <Button
-            onClick={() =>
-              server.selected
-                ? act('clear_server')
-                : act('select_server', { ref: server.ref })
-            }
-            content={server.selected ? 'Disconnect' : 'Connect'}
-            backgroundColor={server.selected ? 'good' : 'rgba(0, 0, 0, 0.4)'}
-            className="ExperimentTechwebServer__ConnectButton"
-          />
-        </Flex.Item>
+        {can_select && (
+          <Flex.Item>
+            <Button
+              onClick={() =>
+                server.selected
+                  ? act('clear_server')
+                  : act('select_server', { ref: server.ref })
+              }
+              content={server.selected ? 'Disconnect' : 'Connect'}
+              backgroundColor={server.selected ? 'good' : 'rgba(0, 0, 0, 0.4)'}
+              className="ExperimentTechwebServer__ConnectButton"
+            />
+          </Flex.Item>
+        )}
       </Flex>
       <Box className="ExperimentTechwebServer__WebContent">
         <span>
@@ -180,7 +182,7 @@ export const ExperimentConfigure = (props) => {
 
 export const Experiment = (props) => {
   const { act, data } = useBackend();
-  const { exp } = props;
+  const { exp, can_select = true } = props;
   const { name, description, tag, selected, progress, performance_hint, ref } =
     exp;
 
@@ -189,9 +191,10 @@ export const Experiment = (props) => {
       <Button
         fluid
         onClick={() =>
-          selected
+          can_select &&
+          (selected
             ? act('clear_experiment')
-            : act('select_experiment', { ref: ref })
+            : act('select_experiment', { ref: ref }))
         }
         backgroundColor={selected ? 'good' : '#40628a'}
         bold

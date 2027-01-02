@@ -84,6 +84,7 @@
 	icon_state = "alien_chest"
 	limb_id = BODYPART_ID_ALIEN
 	bodytype = BODYTYPE_ALIEN | BODYTYPE_ORGANIC
+	biological_state = BIO_STANDARD_ALIEN
 	bodyshape = BODYSHAPE_HUMANOID
 	is_dimorphic = FALSE
 	should_draw_greyscale = FALSE
@@ -128,6 +129,7 @@
 	icon_state = "alien_l_arm"
 	limb_id = BODYPART_ID_ALIEN
 	bodytype = BODYTYPE_ALIEN | BODYTYPE_ORGANIC
+	biological_state = BIO_STANDARD_ALIEN
 	bodyshape = BODYSHAPE_HUMANOID
 	px_x = 0
 	px_y = 0
@@ -161,6 +163,7 @@
 	icon_state = "alien_r_arm"
 	limb_id = BODYPART_ID_ALIEN
 	bodytype = BODYTYPE_ALIEN | BODYTYPE_ORGANIC
+	biological_state = BIO_STANDARD_ALIEN
 	bodyshape = BODYSHAPE_HUMANOID
 	px_x = 0
 	px_y = 0
@@ -286,6 +289,7 @@
 	icon_state = "alien_l_leg"
 	limb_id = BODYPART_ID_ALIEN
 	bodytype = BODYTYPE_ALIEN | BODYTYPE_ORGANIC
+	biological_state = BIO_STANDARD_ALIEN
 	bodyshape = BODYSHAPE_HUMANOID
 	px_x = 0
 	px_y = 0
@@ -383,6 +387,7 @@
 	icon_state = "alien_r_leg"
 	limb_id = BODYPART_ID_ALIEN
 	bodytype = BODYTYPE_ALIEN | BODYTYPE_ORGANIC
+	biological_state = BIO_STANDARD_ALIEN
 	bodyshape = BODYSHAPE_HUMANOID
 	px_x = 0
 	px_y = 0

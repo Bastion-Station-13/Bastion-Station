@@ -149,11 +149,11 @@
 	name = "Advanced Surgery Disk"
 	desc = "A disk that contains advanced surgery procedures, must be loaded into an Operating Console."
 	surgeries = list(
-		/datum/surgery/advanced/lobotomy,
-		/datum/surgery/advanced/bioware/vein_threading,
-		/datum/surgery/advanced/bioware/nerve_splicing,
-		/datum/surgery/healing/combo/upgraded, // monkestation edit: Fixed surgeries
-		/datum/surgery/advanced/pacify, // monkestation edit: Fixed surgeries
+		/datum/surgery_operation/organ/lobotomy,
+		/datum/surgery_operation/limb/bioware/vein_threading,
+		/datum/surgery_operation/limb/bioware/nerve_splicing,
+		/datum/surgery_operation/basic/tend_wounds/combo/upgraded, // monkestation edit: Fixed surgeries
+		/datum/surgery_operation/organ/pacify, // monkestation edit: Fixed surgeries
 	)
 
 

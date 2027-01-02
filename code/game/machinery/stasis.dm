@@ -34,6 +34,7 @@
 	. = ..()
 	if(op_computer && op_computer.sbed == src)
 		op_computer.sbed = null
+		op_computer.swap_patient(patient, null)
 
 /obj/machinery/stasis/examine(mob/user)
 	. = ..()
@@ -126,11 +127,13 @@
 	ADD_TRAIT(target, TRAIT_TUMOR_SUPPRESSED, TRAIT_GENERIC)
 	target.extinguish_mob()
 	update_use_power(ACTIVE_POWER_USE)
+	op_computer?.swap_patient(patient, occupant)
 	patient = occupant
 
 /obj/machinery/stasis/proc/thaw_them(mob/living/target)
 	target.remove_status_effect(/datum/status_effect/grouped/stasis, STASIS_MACHINE_EFFECT)
 	REMOVE_TRAIT(target, TRAIT_TUMOR_SUPPRESSED, TRAIT_GENERIC)
+	op_computer?.swap_patient(patient, null)
 	patient = null
 	if(target == occupant)
 		update_use_power(IDLE_POWER_USE)
