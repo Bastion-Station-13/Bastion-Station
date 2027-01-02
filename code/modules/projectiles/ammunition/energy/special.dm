@@ -81,6 +81,15 @@
 	e_cost = 0 // Can't use the macro
 	fire_sound = 'sound/items/weapons/gun/revolver/shot_alt.ogg'
 
+/obj/item/ammo_casing/energy/mothroach
+	name = "mothroach gun shooty"
+	desc = "mothmothmothmothmothmoth"
+	projectile_type = /obj/projectile/bullet/pellet/beeshot/mothroach
+	select_name = "mothroach"
+	e_cost = 0
+	fire_sound = 'sound/mobs/humanoids/moth/scream_moth.ogg'
+	harmful = FALSE
+
 /obj/item/ammo_casing/energy/fisher
 	projectile_type = /obj/projectile/energy/fisher
 	select_name = "light-buster"
