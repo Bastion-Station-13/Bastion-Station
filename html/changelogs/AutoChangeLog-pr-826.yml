@@ -1,0 +1,4 @@
+author: "JupiterJaeden"
+delete-after: True
+changes:
+  - rscadd: "Prisoner lockers in the brig now start with a radio headset for easy issuing to prisoners."

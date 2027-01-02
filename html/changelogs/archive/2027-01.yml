@@ -1,0 +1,69 @@
+2027-01-01:
+  Absolucy:
+  - rscadd: Most clothes should actually cover the parts of the body their sprites
+      imply they cover - i.e, morningstar coats don't cover literally nothing anymore
+  - bugfix: Goliath cloaks actually provide armor now.
+  AitorLogedo:
+  - bugfix: Cortical borers no longer freeze to death inside a cold corpse sitting
+      in a warm room
+  EnterTheJake:
+  - bugfix: Masks no longer shift out of place or lag behind when a lizard turns.
+  - bugfix: Throwing a sledgehammer now tells you why you're slowed down, instead
+      of telling your target.
+  - balance: Lone Operative now requires 30 or more players, and Junior Lone Operative
+      can only spawn between 10 and 29 players.
+  - balance: Neither Lone Operative can spawn below 10 players.
+  - bugfix: Trash tanks no longer become indestructible when they run out of health.
+  - bugfix: Trash tank armor plating now actually protects the tank.
+  - bugfix: Deep-fried pets no longer come back alive after being eaten.
+  - bugfix: The Experi-Scanner can scan tables and bags without combat mode when your
+      selected experiment needs them.
+  - bugfix: Pride's mirror no longer drops you into a chasm if you cancel without
+      changing anything.
+  - spellcheck: Fixed some typos in the nuclear operative roundend report.
+  EnterTheJake, Ghom:
+  - bugfix: Broken suit sensors can be repaired with cable on bunny suits and other
+      uniforms with pockets.
+  - bugfix: Accessories can be attached to bunny suits with a left click.
+  EnterTheJake, MrMelbert:
+  - bugfix: Spray bottles can be put in chem dispensers again.
+  HIDgamer:
+  - admin: Full ticket text, asay and mentorhelps can be relayed to Discord
+  - admin: Discord chat can be relayed to asay
+  - bugfix: Closing tickets from Discord works
+  - server: New CHANNEL_AHELP_LOG, CHANNEL_ASAY_LOG and DISCORD_ config options
+  JupiterJaeden:
+  - qol: You can now open storage containers with right click normally while holding
+      the forensic scanner.
+  Longestarmlonglaw:
+  - bugfix: Fixed crafting frag-12 bullets using more acid than normal
+  - code_imp: Also added a new var called "exact_reagents" in the crafting menu. making
+      a crafting recipe only accept listed reagents and no other subtypes.
+  Runian:
+  - map: Deletes an unconnected scrubber pipe in PubbyStation's HFR room.
+  SyncIt21, EnterTheJake:
+  - bugfix: The destructive analyzer now accepts radio jammers and other items that
+      used to interact with it instead.
+2027-01-02:
+  Aliceee2ch:
+  - bugfix: Using a wrench or crowbar on the ectoscopic sniffer no longer damages
+      it outside of combat mode.
+  - bugfix: Omega soap and homemade soap now sell for their own prices in cargo instead
+      of the regular soap price.
+  EnterTheJake:
+  - bugfix: Being picked up while polymorphed no longer deletes you.
+  - spellcheck: Raw crab and raw pork cutlets no longer have "raw" in their name twice.
+  - bugfix: The rapid construction fabricator accepts material sheets again when it
+      isn't linked to an ore silo.
+  - bugfix: Breath masks and tanks attached to operating tables no longer disappear
+      when the table is deconstructed or destroyed.
+  - spellcheck: The chicken grinder no longer calls itself a gibber.
+  - bugfix: Dullahans no longer get gibbed when their limbs are regenerated, such
+      as by the changeling's Regenerate or an admin heal.
+  - bugfix: Connecting a pipe to a line that was just broken no longer makes gas vanish
+      and cause a runtime.
+  Mantlecrawler:
+  - rscadd: Bananadine, a new chemical that can be found in banana peels when grinded
+  - rscadd: A bunch of new clown themed hallucinations
+  SmArtKar:
+  - bugfix: Recalling a lantern wisp now properly removes its effects from you.
