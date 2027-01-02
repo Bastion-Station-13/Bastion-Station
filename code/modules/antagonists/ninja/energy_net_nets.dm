@@ -22,21 +22,40 @@
 	can_buckle = TRUE
 	buckle_lying = 0
 	buckle_prevents_pull = TRUE
+	/// Reference to the mob we have entangled
+	var/mob/living/trapped
 
-/obj/structure/energy_net/Initialize(mapload)
+/obj/structure/energy_net/Initialize(mapload, _trapped)
 	. = ..()
 	// ninja gets a version without the alpha 1 pixels, so they can easily hit the person inside
 	var/image/ninja_appearance = image('icons/effects/effects.dmi', src, "energynet_clickthru", initial(layer))
 	SET_PLANE_EXPLICIT(ninja_appearance, initial(plane), src)
 	add_alt_appearance(/datum/atom_hud/alternate_appearance/basic/has_antagonist, "energynet_clickthru", ninja_appearance, /datum/antagonist/ninja)
+	src.trapped = _trapped
+
+	RegisterSignal(trapped, COMSIG_LIVING_RESIST, PROC_REF(start_resist))
 
 /obj/structure/energy_net/play_attack_sound(damage, damage_type = BRUTE, damage_flag = 0)
 	if(damage_type == BRUTE || damage_type == BURN)
 		playsound(src, 'sound/items/weapons/slash.ogg', 80, TRUE)
 
+/obj/structure/energy_net/proc/start_resist()
+	SIGNAL_HANDLER
+	if(isnull(trapped))
+		return
+
+	INVOKE_ASYNC(src, PROC_REF(do_resist))
+	return COMPONENT_RESIST_ATTEMPTED
+
+/obj/structure/energy_net/proc/do_resist()
+	to_chat(trapped, span_notice("You start breaking out of the energy net..."))
+	if(do_after(trapped, 2.5 SECONDS, target = trapped))
+		to_chat(trapped, span_notice("You break out of the energy net!"))
+		qdel(src)
+
 /obj/structure/energy_net/atom_destruction(damage_flag)
-	for(var/mob/recovered_mob as anything in buckled_mobs)
-		recovered_mob.visible_message(span_notice("[recovered_mob] is recovered from the energy net!"), span_notice("You are recovered from the energy net!"), span_hear("You hear a grunt."))
+	if(!isnull(trapped))
+		trapped.visible_message(span_notice("[trapped] is recovered from the energy net!"), span_notice("You are recovered from the energy net!"), span_hear("You hear a grunt."))
 	return ..()
 
 /obj/structure/energy_net/attack_paw(mob/user, list/modifiers)

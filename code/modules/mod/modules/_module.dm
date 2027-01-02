@@ -38,6 +38,8 @@
 	var/list/incompatible_modules = list()
 	/// Cooldown after use
 	var/cooldown_time = 0
+	/// TRUE if the cooldown is triggered on module activation, FALSE otherwise
+	var/cooldown_on_activate = TRUE
 	/// The mouse button needed to use this module
 	var/used_signal
 	/// Are all parts needed active- have we ran on_part_activation
@@ -162,7 +164,8 @@
 			update_signal(used_button)
 			balloon_alert(mod.wearer, "[src] activated, [used_button]-click to use")
 	active = TRUE
-	COOLDOWN_START(src, cooldown_timer, cooldown_time)
+	if(cooldown_on_activate)
+		COOLDOWN_START(src, cooldown_timer, cooldown_time)
 	SEND_SIGNAL(src, COMSIG_MODULE_ACTIVATED)
 	on_activation()
 	update_clothing_slots()
