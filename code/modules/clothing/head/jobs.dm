@@ -106,26 +106,28 @@
 
 //Captain: This is no longer space-worthy
 /datum/armor/hats_caphat
-	melee = 25
-	bullet = 15
+	melee = 40
+	bullet = 30
 	laser = 25
 	energy = 35
 	bomb = 25
+	bio = 10
 	fire = 50
-	acid = 50
-	wound = 5
+	acid = 60
+	wound = 10
 
 /obj/item/clothing/head/hats/caphat/parade
 	name = "captain's parade cap"
 	desc = "Worn only by Captains with an abundance of class."
 	icon_state = "capcap"
 	dog_fashion = null
+	icon = ""
 
-/obj/item/clothing/head/caphat/beret
+/obj/item/clothing/head/hats/caphat/beret
 	name = "captain's beret"
 	desc = "For the Captains known for their sense of fashion."
 	icon = 'icons/map_icons/clothing/head/_head.dmi'
-	SETUP_MAP_ICONS("beret_badge", "/obj/item/clothing/head/caphat/beret")
+	SETUP_MAP_ICONS("beret_badge", "/obj/item/clothing/head/hats/caphat/beret")
 	greyscale_config = /datum/greyscale_config/beret_badge
 	greyscale_config_worn = /datum/greyscale_config/beret_badge/worn
 	greyscale_colors = "#41579a#e6a345"
@@ -134,7 +136,6 @@
 	name = "captain's campaign hat"
 	desc = "For the Captains who do not shy away from action. Uses reinforced fabric to offer sufficient protection."
 	icon_state = "caphelmet"
-	armor_type = /datum/armor/vest_capcarapace
 	dog_fashion = null
 
 //Head of Personnel

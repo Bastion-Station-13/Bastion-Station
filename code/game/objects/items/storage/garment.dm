@@ -38,7 +38,7 @@
 	new /obj/item/clothing/neck/cloak/cap(src)
 	new /obj/item/clothing/shoes/laceup(src)
 	new /obj/item/clothing/shoes/jackboots(src)
-	new /obj/item/clothing/head/caphat/beret(src)
+	new /obj/item/clothing/head/hats/caphat/beret(src)
 	new /obj/item/clothing/head/hats/caphat/armored(src)
 
 /obj/item/storage/bag/garment/hos
@@ -56,7 +56,7 @@
 	new /obj/item/clothing/suit/armor/hos/hos_formal(src)
 	new /obj/item/clothing/suit/armor/hos/trenchcoat/winter(src)
 	new /obj/item/clothing/suit/armor/hos/trenchcoat/pimpcoat(src)
-	new /obj/item/clothing/suit/armor/vest/leather(src)
+	new /obj/item/clothing/suit/armor/hos/trenchcoat/leather(src)
 	new /obj/item/clothing/glasses/hud/security/sunglasses/eyepatch(src)
 	new /obj/item/clothing/glasses/hud/security/sunglasses/gars/giga(src)
 	new /obj/item/clothing/head/hats/hos/cap(src)

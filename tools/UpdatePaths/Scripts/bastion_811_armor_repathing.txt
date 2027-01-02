@@ -1,0 +1,2 @@
+/obj/item/clothing/suit/armor/vest/leather : /obj/item/clothing/suit/armor/hos/trenchcoat/leather{@OLD}
+/obj/item/clothing/head/caphat/beret : /obj/item/clothing/head/hats/caphat/beret{@OLD}
