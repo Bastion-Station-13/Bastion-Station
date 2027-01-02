@@ -40,7 +40,7 @@
 	AddComponent(/datum/component/stationloving, !fake)
 
 	if(!fake)
-		AddComponent(/datum/component/keep_me_secure, CALLBACK(src, PROC_REF(secured_process)), CALLBACK(src, PROC_REF(unsecured_process)))
+		AddComponent(/datum/component/keep_me_secure, CALLBACK(src, PROC_REF(secured_process)) , CALLBACK(src, PROC_REF(unsecured_process)), 15)
 		SSpoints_of_interest.make_point_of_interest(src)
 		//MONKESTATION EDIT START
 		unsecured_timer = new(src)
@@ -50,6 +50,7 @@
 		GLOB.nuke_disk_list += src
 		//MONKESTATION EDIT STOP
 	else
+		// Ensure fake disks still have examine text, but dont actually do anything
 		AddComponent(/datum/component/keep_me_secure)
 
 /obj/item/disk/nuclear/proc/secured_process(last_move)
@@ -71,12 +72,11 @@
 
 	unsecured_time += 2 SECONDS // Yes two.
 	if(unsecured_time == junior_lone_operative_trigger_time && can_trigger_junior_operative)
-		var/datum/round_event_control/loneopflavor
-		if(prob(50))
-			loneopflavor = SSevents.control_by_type[/datum/round_event_control/operative]
-		else
+		var/player_count = SSgamemode.get_correct_popcount()
+		var/datum/round_event_control/loneopflavor = SSevents.control_by_type[/datum/round_event_control/operative]
+		if(player_count < loneopflavor.min_players)
 			loneopflavor = SSevents.control_by_type[/datum/round_event_control/junior_lone_operative]
-		if(istype(loneopflavor) && loneopflavor.get_occurrences() < loneopflavor.max_occurrences)
+		if(player_count >= loneopflavor.min_players && loneopflavor.get_occurrences() < loneopflavor.max_occurrences)
 			force_event(loneopflavor.type, "the nuke disk being unsecured for [round((unsecured_time/600), 1)] minutes")
 		else
 			junior_lone_operative_trigger_time += 5 MINUTES

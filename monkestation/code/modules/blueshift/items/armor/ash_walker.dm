@@ -173,6 +173,7 @@
 	name = "tanned hide"
 	desc = "The tanned hide of some brown furred creature."
 	icon_state = "mantle_liz"
+	body_parts_covered = CHEST
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
 
 /obj/item/clothing/suit/ashwalkermantle/cape
@@ -181,6 +182,7 @@
 	name = "brown leather cape"
 	desc = "An ash coated cloak."
 	icon_state = "desertcloak"
+	body_parts_covered = CHEST|ARMS
 	supports_variations_flags = CLOTHING_DIGITIGRADE_VARIATION_NO_NEW_ICON
 
 /obj/item/clothing/neck/cloak/tribalmantle
@@ -229,6 +231,7 @@
 	name = "ash covered leaves"
 	desc = "Green leaves coated with a thick layer of ash. Praise the Nercopolis."
 	icon_state = "tribal_m"
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS
 
 /obj/item/clothing/under/costume/gladiator/ash_walker/yellow
 	icon = 'monkestation/code/modules/blueshift/icons/uniforms.dmi'
@@ -250,6 +253,7 @@
 	name = "decorated ash walker rags"
 	desc = "Rags from Lavaland, drenched with ash, it has fine jewel coated bones sewn around the neck. This one seems to be for the shaman of a tribe. Praise the Nercopolis."
 	icon_state = "shamanrags"
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS
 
 /obj/item/clothing/under/costume/gladiator/ash_walker/robe
 	icon = 'monkestation/code/modules/blueshift/icons/uniforms.dmi'
@@ -257,6 +261,7 @@
 	name = "ash walker robes"
 	desc = "A robe from the ashlands. This one seems to be for ...Everyone, really. Praise the Nercopolis."
 	icon_state = "robe_liz"
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS
 
 /obj/item/clothing/under/costume/gladiator/ash_walker/tribal
 	icon = 'monkestation/code/modules/blueshift/icons/uniforms.dmi'
@@ -264,6 +269,7 @@
 	name = "ash walker tin"
 	desc = "Thin tin bolted over poorly tanned leather."
 	icon_state = "tribal"
+	body_parts_covered = CHEST|GROIN|LEGS|ARMS
 
 /obj/item/clothing/under/costume/gladiator/ash_walker/white
 	icon = 'monkestation/code/modules/blueshift/icons/uniforms.dmi'
@@ -296,7 +302,7 @@
 #define LANGUAGE_TRANSLATOR "translator"
 /obj/item/clothing/neck/necklace/ashwalker
 	name = "ashen necklace"
-	desc = "A necklace crafted from ash, connected to the Necropolis through the core of a Legion. This imbues overdwellers with an unnatural understanding of Ashtongue, the native language of Lavaland, while worn."
+	desc = "A decorative necklace crafted from ash, connected to the Necropolis through the core of a Legion."
 	icon = 'monkestation/code/modules/blueshift/icons/obj/clothing/neck.dmi'
 	icon_state = "ashnecklace"
 	worn_icon = 'monkestation/code/modules/blueshift/icons/mob/clothing/neck.dmi'
@@ -305,7 +311,7 @@
 
 /obj/item/clothing/neck/necklace/ashwalker/cursed
 	name = "cursed ashen necklace"
-	desc = "A necklace crafted from ash, connected to the Necropolis through the core of a Legion. This imbues overdwellers with an unnatural understanding of Ashtongue, the native language of Lavaland, while worn. Cannot be removed!"
+	desc = "A decorative necklace crafted from ash, connected to the Necropolis through the core of a Legion. Cannot be removed!"
 
 /obj/item/clothing/neck/necklace/ashwalker/cursed/Initialize(mapload)
 	. = ..()
@@ -317,14 +323,12 @@
 	if(!ishuman(user))
 		return
 	if(slot & ITEM_SLOT_NECK)
-		user.grant_language(/datum/language/ashtongue, source = LANGUAGE_TRANSLATOR)
-		to_chat(user, span_boldnotice("Slipping the necklace on, you feel the insidious creep of the Necropolis enter your bones, and your very shadow. You find yourself with an unnatural knowledge of Ashtongue; but the amulet's eye stares at you."))
+		to_chat(user, span_boldnotice("Slipping the necklace on, you feel the insidious creep of the Necropolis enter your bones, and your very shadow. The amulet's eye stares at you."))
 
 /obj/item/clothing/neck/necklace/ashwalker/dropped(mob/user)
 	. = ..()
 	if(!ishuman(user))
 		return
 	var/mob/living/carbon/human/H = user
-	if(H.get_item_by_slot(ITEM_SLOT_NECK) == src && !QDELETED(src)) //This can be called as a part of destroy
-		user.remove_language(/datum/language/ashtongue, source = LANGUAGE_TRANSLATOR)
-		to_chat(user, span_boldnotice("You feel the alien mind of the Necropolis lose its interest in you as you remove the necklace. The eye closes, and your mind does as well, losing its grasp of Ashtongue."))
+	if(H.get_item_by_slot(ITEM_SLOT_NECK) == src && !QDELETED(src)) //This can be called as a part of destroying the necklace, so we need to check if it is still in the neck slot.
+		to_chat(user, span_boldnotice("You feel the alien mind of the Necropolis lose its interest in you as you remove the necklace. The eye closes, and your mind does as well."))
