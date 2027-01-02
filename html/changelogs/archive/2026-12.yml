@@ -599,3 +599,6 @@
       picks roundstart antagonists (bumped from 1/3rd previously)
   notghosti:
   - bugfix: Fixed typo in borer inhabit host abliity
+2026-12-30:
+  HIDgamer:
+  - bugfix: hard delete flaky test failure
