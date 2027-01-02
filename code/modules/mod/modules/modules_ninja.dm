@@ -13,6 +13,7 @@
 	use_energy_cost = DEFAULT_CHARGE_DRAIN * 10
 	incompatible_modules = list(/obj/item/mod/module/stealth)
 	cooldown_time = 5 SECONDS
+	cooldown_on_activate = FALSE //Only triggered on de-activation
 	required_slots = list(ITEM_SLOT_HEAD|ITEM_SLOT_MASK, ITEM_SLOT_OCLOTHING|ITEM_SLOT_ICLOTHING, ITEM_SLOT_GLOVES, ITEM_SLOT_FEET)
 	/// Whether or not the cloak turns off on bumping.
 	var/bumpoff = TRUE
@@ -24,14 +25,18 @@
 		RegisterSignal(mod.wearer, COMSIG_LIVING_MOB_BUMP, PROC_REF(unstealth), override = TRUE)
 	RegisterSignal(mod.wearer, COMSIG_HUMAN_MELEE_UNARMED_ATTACK, PROC_REF(on_unarmed_attack), override = TRUE)
 	RegisterSignal(mod.wearer, COMSIG_ATOM_BULLET_ACT, PROC_REF(on_bullet_act), override = TRUE)
-	RegisterSignals(mod.wearer, list(COMSIG_MOB_ITEM_ATTACK, COMSIG_ATOM_ATTACKBY, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_HITBY, COMSIG_ATOM_HULK_ATTACK, COMSIG_ATOM_ATTACK_PAW, COMSIG_CARBON_CUFF_ATTEMPTED), PROC_REF(unstealth), override = TRUE)
+	RegisterSignals(mod.wearer, list(COMSIG_MOB_ITEM_ATTACK, COMSIG_MOB_THROW, COMSIG_ATOM_ATTACKBY, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_HITBY, COMSIG_ATOM_HULK_ATTACK, COMSIG_ATOM_ATTACK_PAW, COMSIG_CARBON_CUFF_ATTEMPTED, COMSIG_NINJA_INVIS_END), PROC_REF(unstealth), override = TRUE)
 	animate(mod.wearer, alpha = stealth_alpha, time = 1.5 SECONDS)
 	drain_power(use_energy_cost)
+
+/obj/item/mod/module/stealth/deactivate(display_message, deleting)
+	COOLDOWN_START(src, cooldown_timer, cooldown_time)
+	. = ..()
 
 /obj/item/mod/module/stealth/on_deactivation(display_message = TRUE, deleting = FALSE)
 	if(bumpoff)
 		UnregisterSignal(mod.wearer, COMSIG_LIVING_MOB_BUMP)
-	UnregisterSignal(mod.wearer, list(COMSIG_HUMAN_MELEE_UNARMED_ATTACK, COMSIG_MOB_ITEM_ATTACK, COMSIG_ATOM_ATTACKBY, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_HITBY, COMSIG_ATOM_HULK_ATTACK, COMSIG_ATOM_ATTACK_PAW, COMSIG_CARBON_CUFF_ATTEMPTED))
+	UnregisterSignal(mod.wearer, list(COMSIG_HUMAN_MELEE_UNARMED_ATTACK, COMSIG_MOB_ITEM_ATTACK, COMSIG_MOB_THROW, COMSIG_ATOM_ATTACKBY, COMSIG_ATOM_ATTACK_HAND, COMSIG_ATOM_BULLET_ACT, COMSIG_ATOM_HITBY, COMSIG_ATOM_HULK_ATTACK, COMSIG_ATOM_ATTACK_PAW, COMSIG_CARBON_CUFF_ATTEMPTED, COMSIG_NINJA_INVIS_END))
 	animate(mod.wearer, alpha = 255, time = 1.5 SECONDS)
 
 /obj/item/mod/module/stealth/proc/unstealth(datum/source)
@@ -56,20 +61,18 @@
 		return
 	unstealth(source)
 
-//Advanced Cloaking - Doesn't turf off on bump, less power drain, more stealthy.
+//Advanced Cloaking - less power drain, more stealthy.
 /obj/item/mod/module/stealth/ninja
 	name = "MOD advanced cloaking module"
 	desc = "The latest in stealth technology, this module is a definite upgrade over previous versions. \
-		The field has been tuned to be even more responsive and fast-acting, with enough stability to \
-		continue operation of the field even if the user bumps into others. \
+		The field has been tuned to be even more responsive and fast-acting, \
+		and provides even more concealment. \
 		The power draw has been reduced drastically, making this perfect for activities like \
 		standing near sentry turrets for extended periods of time."
 	icon_state = "cloak_ninja"
-	bumpoff = FALSE
 	stealth_alpha = 20
 	active_power_cost = DEFAULT_CHARGE_DRAIN
 	use_energy_cost = DEFAULT_CHARGE_DRAIN * 5
-	cooldown_time = 3 SECONDS
 
 /obj/item/mod/module/stealth/myststranger
 	name = "MOD V.A.N.I.S.H. module"
@@ -278,12 +281,13 @@
 	icon_state = "emp_pulse"
 	module_type = MODULE_USABLE
 	use_energy_cost = DEFAULT_CHARGE_DRAIN * 10
-	cooldown_time = 8 SECONDS
+	cooldown_time = 30 SECONDS
 
 /obj/item/mod/module/emp_shield/pulse/on_use()
 	playsound(src, 'sound/effects/empulse.ogg', 60, TRUE)
 	empulse(src, heavy_range = 4, light_range = 6)
 	drain_power(use_energy_cost)
+	SEND_SIGNAL(mod.wearer, COMSIG_NINJA_INVIS_END)
 
 /// Ninja Status Readout - Like the normal status display (see the base type), but with a clock.
 /obj/item/mod/module/status_readout/ninja
@@ -310,6 +314,7 @@
 	use_energy_cost = DEFAULT_CHARGE_DRAIN * 6
 	incompatible_modules = list(/obj/item/mod/module/energy_net)
 	cooldown_time = 5 SECONDS
+	cooldown_on_activate = FALSE //Only triggered when a net is actually fired
 	required_slots = list(ITEM_SLOT_GLOVES)
 	/// List of all energy nets this module made.
 	var/list/energy_nets = list()
@@ -330,6 +335,7 @@
 	playsound(src, 'sound/items/weapons/punchmiss.ogg', 25, TRUE)
 	INVOKE_ASYNC(net, TYPE_PROC_REF(/obj/projectile, fire))
 	drain_power(use_energy_cost)
+	SEND_SIGNAL(mod.wearer, COMSIG_NINJA_INVIS_END)
 
 /obj/item/mod/module/energy_net/proc/add_net(obj/structure/energy_net/net)
 	energy_nets += net
@@ -367,7 +373,7 @@
 		return
 	if(locate(/obj/structure/energy_net) in get_turf(target))
 		return
-	var/obj/structure/energy_net/net = new /obj/structure/energy_net(target.drop_location())
+	var/obj/structure/energy_net/net = new /obj/structure/energy_net(target.drop_location(), target)
 	var/obj/item/mod/module/energy_net/module = net_module?.resolve()
 	if(module)
 		module.add_net(net)

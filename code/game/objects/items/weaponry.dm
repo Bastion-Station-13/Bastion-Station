@@ -435,6 +435,18 @@ for further reading, please see: https://github.com/tgstation/tgstation/pull/301
 	custom_materials = list(/datum/material/iron= SMALL_MATERIAL_AMOUNT * 5, /datum/material/glass= SMALL_MATERIAL_AMOUNT * 5)
 	resistance_flags = FIRE_PROOF
 
+/obj/item/throwing_star/ranged_interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if(user.throw_item(interacting_with))
+		return ITEM_INTERACT_SUCCESS
+	else
+		return NONE
+
+/obj/item/throwing_star/interact_with_atom(atom/interacting_with, mob/living/user, list/modifiers)
+	if (iscarbon(interacting_with))
+		if(user.throw_item(interacting_with))
+			return ITEM_INTERACT_SUCCESS
+	return ..()
+
 /datum/embedding/throwing_star
 	pain_mult = 4
 	embed_chance = 100
