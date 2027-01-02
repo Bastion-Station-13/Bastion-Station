@@ -74,19 +74,6 @@
 	contains = list(/obj/item/storage/pill_bottle/naturalbait)
 	crate_name = "fishing bait crate"
 
-/datum/supply_pack/imports/dumpstercorpse
-	name = "A....Dumpster?"
-	desc = "Why does it smell so bad...."
-	cost = CARGO_CRATE_VALUE * 5
-	contains = list(/mob/living/carbon/human)
-	crate_name = "putrid dumpster"
-	crate_type = /obj/structure/closet/crate/trashcart
-
-/datum/supply_pack/imports/dumpstercorpse/generate()
-	. = ..()
-	var/mob/living/carbon/human/corpse = locate() in .
-	corpse.death()
-
 /datum/supply_pack/imports/error
 	name = "NULL_ENTRY"
 	desc = "(*!&@#OKAY, OPERATIVE, WE SEE HOW MUCH MONEY YOU'RE FLAUNTING. FINE. HAVE THIS, AND GOOD LUCK PUTTING IT TOGETHER!#@*$"
