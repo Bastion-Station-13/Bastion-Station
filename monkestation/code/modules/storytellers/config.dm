@@ -2,22 +2,27 @@
 // Point Gain Multipliers
 /datum/config_entry/number/mundane_point_gain_multiplier
 	default = 1
+	integer = FALSE
 	min_val = 0
 
 /datum/config_entry/number/moderate_point_gain_multiplier
 	default = 1
+	integer = FALSE
 	min_val = 0
 
 /datum/config_entry/number/major_point_gain_multiplier
 	default = 1
+	integer = FALSE
 	min_val = 0
 
 /datum/config_entry/number/roleset_point_gain_multiplier
 	default = 1
+	integer = FALSE
 	min_val = 0
 
 /datum/config_entry/number/roleset_roundstart_point_multiplier
 	default = 1
+	integer = FALSE
 	min_val = 0
 
 // Minimum population

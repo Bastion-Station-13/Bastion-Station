@@ -13,7 +13,7 @@
 	//Yes, because this is a direct sub-type of functional wings, this means its stored on body, and yes, this means if one or both of the arms are dismembered, there will be floating feathers/wings.
 	//However, there is no "both arms" storage, and having one for each arm is sort of inefficient. Leaving very few methods that could fix this, most of which are harder than what I can do or necessitate a refactor of code. Too Bad!
 
-/obj/item/organ/external/wings/functional/arm_wings/can_fly(mob/living/carbon/human/human)
+/obj/item/organ/external/wings/functional/arm_wings/can_fly(mob/living/carbon/human/human, taking_off = FALSE)
 	if(HAS_TRAIT(human, TRAIT_RESTRAINED))
 		to_chat(human, span_warning("You are restrained! You cannot fly!"))
 		return FALSE
@@ -86,7 +86,11 @@
 
 /datum/bodypart_overlay/mutant/wings/functional/arm_wings
 	feature_key = "arm_wings"
-	layers = EXTERNAL_BEHIND | EXTERNAL_ADJACENT | EXTERNAL_FRONT
+	layers = list(
+		EXTERNAL_BEHIND = BODY_BEHIND_LAYER,
+		EXTERNAL_ADJACENT = BODY_ADJ_LAYER,
+		EXTERNAL_FRONT = BODY_FRONT_LAYER,
+	)
 	color_source = ORGAN_COLOR_OVERRIDE
 
 	///Feature render key for opened arm wings

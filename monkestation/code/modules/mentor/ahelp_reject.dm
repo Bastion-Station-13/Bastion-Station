@@ -37,6 +37,7 @@
 	message_admins(msg)
 	log_admin_private(msg)
 	AddInteraction("Told to mentorhelp by [key_name].", "Sent to mentor help")
+	relay_action("sent to mentorhelp", key_name)
 	Close(silent = TRUE)
 
 #undef CHECK_AHELP_ACTIVE
