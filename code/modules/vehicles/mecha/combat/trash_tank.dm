@@ -15,7 +15,7 @@
 	internal_damage_threshold = 60 //Its got shitty durability
 	var/crushdmglower = 2
 	var/crushdmgupper = 5
-	wreckage = /obj/structure/closet/crate/trashcart
+	wreckage = null
 	mech_type = EXOSUIT_MODULE_TRASHTANK
 	equip_by_category = list(
 		MECHA_L_ARM = null,
@@ -49,6 +49,10 @@
 	fire = 70
 	acid = 60
 
+/obj/vehicle/sealed/mecha/trash_tank/atom_destruction(damage_flag)
+	new /obj/structure/closet/crate/trashcart(drop_location())
+	return ..()
+
 /obj/vehicle/sealed/mecha/trash_tank/proc/upgrade()
 	name = "up-armoured trash tank"
 	desc = "A trash-cart converted into some sort of improvised tank, with tracks thrown together out of spare conveyor belts and a turret made out of some disposals equipment. By some miracle, it does run. Additional applique armour has been bolted onto it."
@@ -56,7 +60,7 @@
 	base_icon_state = "trash_tank-armoured"
 	update_appearance()
 
-	armor_type = /datum/armor/scrap_tank/uparmoured
+	set_armor(/datum/armor/scrap_tank/uparmoured)
 
 
 /obj/vehicle/sealed/mecha/trash_tank/Moved(atom/old_loc, movement_dir, forced, list/old_locs, momentum_change = TRUE)

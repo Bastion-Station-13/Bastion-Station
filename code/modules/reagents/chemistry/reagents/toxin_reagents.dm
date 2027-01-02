@@ -310,6 +310,39 @@
 	..()
 	. = TRUE
 
+/datum/reagent/toxin/bananadine
+	name = "Bananadine"
+	description = "A humourous hallucinogen, commonly found in banana peels."
+	color = "#f9fd02"
+	toxpwr = 0
+	taste_description = "banana"
+	creation_purity = REAGENT_STANDARD_PURITY
+	purity = REAGENT_STANDARD_PURITY
+	ph = 6
+	chemical_flags = REAGENT_CAN_BE_SYNTHESIZED
+	addiction_types = list(/datum/addiction/hallucinogens = 18)  //7.2 per 2 seconds
+	var/clown_hallucinations = list(
+		/datum/hallucination/fake_item/pie_cannon,
+		/datum/hallucination/fake_item/bike_horn/gold,
+		/datum/hallucination/fake_item/bike_horn,
+		/datum/hallucination/fake_sound/normal/honk,
+		/datum/hallucination/your_mother/your_clowner,
+		/datum/hallucination/delusion/preset/clown,
+	)
+
+/datum/reagent/toxin/bananadine/on_mob_life(mob/living/carbon/metabolizer, seconds_per_tick, times_fired)
+	if(SPT_PROB(25, seconds_per_tick))
+		metabolizer.adjust_hallucinations(6 SECONDS * REM * seconds_per_tick)
+	else if(SPT_PROB(40, seconds_per_tick))
+		var/hallucination = pick(clown_hallucinations)
+		metabolizer.cause_hallucination(hallucination, "Caused by chemical bananadine")
+
+	if(SPT_PROB(10, seconds_per_tick))
+		to_chat(metabolizer, span_clown("You crave pie"))
+
+	metabolizer.adjust_drugginess_up_to(10 SECONDS * REM * seconds_per_tick, 1 MINUTES)
+	return ..()
+
 /datum/reagent/toxin/mindbreaker
 	name = "Mindbreaker Toxin"
 	description = "A powerful hallucinogen. Not a thing to be messed with. For some mental patients. it counteracts their symptoms and anchors them to reality."
