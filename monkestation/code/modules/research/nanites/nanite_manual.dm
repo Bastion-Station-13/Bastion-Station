@@ -36,11 +36,11 @@ That is all of it. You wire programs together by giving one program's Sent Code 
 
 A sensor checks something about the host, like their health, blood, nutrition, species, consciousness or the health of one organ.
 
-- **Sent Code (Signal)** is sent once when the check starts being true.
-- **Sent Code (Signal, Inverted)** is sent once when it stops being true.
-- **Sent Code (Trigger)** and **(Trigger, Inverted)** are only sent when the sensor itself gets triggered, one for a true check and one for a false check.
+- **Sent Code** is sent once when the check starts being true.
+- **Sent Code (Inverted)** is sent once when it stops being true.
+- Triggering a sensor sends the Sent Code for a true check and the inverted one for a false check.
 
-Voice sensors are the exception. They don't wait for a change and have no trigger codes, they send their Sent Code every time they hear their phrase and the inverted one for anything else they hear.
+Voice sensors are the exception. They don't wait for a change, they send their Sent Code every time they hear their phrase and the inverted one for anything else they hear.
 
 ## Rules
 
