@@ -24,8 +24,6 @@
 	W.registered_name = H.real_name
 	W.update_label()
 	W.update_icon()
-
-	var/obj/item/radio/headset/R = H.ears
 	..()
 
 /datum/outfit/centcom/spec_ops/elite
