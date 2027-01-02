@@ -33737,12 +33737,19 @@
 /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4,
 /turf/open/floor/iron/dark,
 /area/station/service/chapel/monastery)
+<<<<<<< HEAD
 "jtP" = (
 /obj/effect/turf_decal/trimline/purple/filled/line{
 	dir = 5
 	},
 /turf/open/floor/iron/white,
 /area/station/science/lobby)
+=======
+"jua" = (
+/obj/machinery/computer/extract_orders/directional/east,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
+>>>>>>> b00e6132 (adds a proper xenobio extract request console! (#12960))
 "jur" = (
 /obj/effect/turf_decal/trimline/brown/filled/line,
 /obj/effect/turf_decal/siding/thinplating{
@@ -48707,6 +48714,16 @@
 	},
 /turf/open/floor/iron,
 /area/station/engineering/atmos)
+<<<<<<< HEAD
+=======
+"obb" = (
+/obj/effect/turf_decal/trimline/purple/filled/line{
+	dir = 5
+	},
+/obj/machinery/computer/extract_requests,
+/turf/open/floor/iron/white,
+/area/station/science/lobby)
+>>>>>>> b00e6132 (adds a proper xenobio extract request console! (#12960))
 "obh" = (
 /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{
 	dir = 8
@@ -49675,6 +49692,10 @@
 "osk" = (
 /turf/closed/wall,
 /area/station/maintenance/department/eva)
+"osm" = (
+/obj/machinery/computer/extract_orders/directional/west,
+/turf/open/floor/iron/white,
+/area/station/science/xenobiology)
 "oss" = (
 /obj/structure/mirror/directional/east,
 /obj/structure/sink/directional/west,
@@ -128032,7 +128053,7 @@ nme
 pbt
 xcM
 dtN
-whn
+osm
 whn
 tjz
 asv
@@ -128546,7 +128567,7 @@ kkL
 pbt
 dQK
 dtN
-whn
+jua
 whn
 gLA
 asv
