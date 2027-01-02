@@ -26504,7 +26504,7 @@
 	department = "Law Office";
 	name = "Law Office Requests Console"
 	},
-/obj/structure/aquarium/lawyer,
+/obj/item/fish_tank/lawyer,
 /turf/open/floor/carpet/blue,
 /area/station/service/lawoffice)
 "faz" = (
@@ -117766,8 +117766,8 @@
 "wAB" = (
 /obj/structure/table/wood/fancy/green,
 /obj/machinery/computer/security/telescreen/entertainment/directional/north,
-/obj/item/fish_feed,
-/obj/item/fish_feed{
+/obj/item/reagent_containers/cup/fish_feed,
+/obj/item/reagent_containers/cup/fish_feed{
 	pixel_y = 9
 	},
 /turf/open/floor/wood/parquet,
