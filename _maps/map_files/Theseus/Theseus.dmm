@@ -4,7 +4,8 @@
 /obj/machinery/requests_console/auto_name/directional/north,
 /obj/machinery/quantumpad{
 	map_pad_id = "123tele";
-	map_pad_link_id = "321tele"
+	map_pad_link_id = "321tele";
+	name = "teleporter to radio satellite"
 	},
 /turf/open/floor/carpet/grimey,
 /area/station/service/library)
@@ -136,7 +137,8 @@
 	},
 /obj/machinery/quantumpad{
 	map_pad_id = "321tele";
-	map_pad_link_id = "123tele"
+	map_pad_link_id = "123tele";
+	name = "teleporter to station"
 	},
 /turf/open/floor/iron/dark,
 /area/station/service/library/upper)
@@ -13234,11 +13236,12 @@
 /area/station/maintenance/port/lesser)
 "dUh" = (
 /obj/structure/sign/calendar/directional/south,
-/obj/machinery/disposal/bin,
-/obj/structure/disposalpipe/trunk{
-	dir = 4
-	},
 /obj/structure/window/spawner/directional/west,
+/obj/structure/chair/comfy/brown/ntr{
+	dir = 8;
+	pixel_x = 3;
+	pixel_y = 0
+	},
 /turf/open/floor/wood/parquet,
 /area/station/command/heads_quarters/nt_rep)
 "dUq" = (
@@ -46568,9 +46571,6 @@
 	dir = 1
 	},
 /obj/structure/table/wood/fancy/green,
-/obj/structure/disposalpipe/segment{
-	dir = 4
-	},
 /obj/machinery/fax{
 	fax_name = "Consultant's Office";
 	name = "Consultant's Fax Machine";
@@ -67772,10 +67772,11 @@
 /turf/open/floor/iron/dark,
 /area/station/engineering/atmos)
 "tEu" = (
-/obj/structure/disposalpipe/segment{
-	dir = 10
-	},
 /obj/machinery/duct,
+/obj/machinery/disposal/bin,
+/obj/structure/disposalpipe/trunk{
+	dir = 2
+	},
 /turf/open/floor/wood/parquet,
 /area/station/command/heads_quarters/nt_rep)
 "tEB" = (
