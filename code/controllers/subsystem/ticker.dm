@@ -349,7 +349,6 @@ SUBSYSTEM_DEF(ticker)
 			to_chat(world, span_info(holiday.greet()))
 
 	PostSetup()
-	INVOKE_ASYNC(Tracy, TYPE_PROC_REF(/datum/tracy, flush)) // monkestation edit: byond-tracy
 
 	Master.clear_profiler()
 
@@ -1115,8 +1114,6 @@ SUBSYSTEM_DEF(ticker)
 /datum/controller/subsystem/ticker/proc/declare_completion(was_forced = END_ROUND_AS_NORMAL)
 	set waitfor = FALSE
 
-	INVOKE_ASYNC(Tracy, TYPE_PROC_REF(/datum/tracy, flush))
-
 	for(var/datum/callback/roundend_callbacks as anything in round_end_events)
 		roundend_callbacks.InvokeAsync()
 	LAZYCLEARLIST(round_end_events)
@@ -1252,7 +1249,6 @@ SUBSYSTEM_DEF(ticker)
 	request.begin_async()
 
 /datum/controller/subsystem/ticker/proc/standard_reboot()
-	Tracy.flush()
 	if(ready_for_reboot)
 		if(GLOB.station_was_nuked)
 			Reboot("Station destroyed by Nuclear Device.", "nuke")
