@@ -29973,10 +29973,6 @@
 	},
 /turf/open/floor/mineral/plastitanium,
 /area/centcom/central_command_areas/adminroom)
-"pLV" = (
-/obj/structure/lattice,
-/turf/closed/indestructible/riveted,
-/area/centcom/central_command_areas/adminroom)
 "pMg" = (
 /obj/effect/turf_decal/siding/dark{
 	dir = 4
@@ -50152,7 +50148,7 @@ aaa
 aaa
 aaa
 aaa
-pLV
+kpH
 kpH
 kpH
 kpH
